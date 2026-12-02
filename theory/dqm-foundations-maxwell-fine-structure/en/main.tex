@@ -7,12 +7,12 @@
 \usepackage{hyperref}
 
 \hypersetup{
-  colorlinks=true,
-  linkcolor=blue!70!black,
-  citecolor=blue!70!black,
-  urlcolor=blue!70!black,
-  pdftitle={Foundations of Discrete Quantum Mechanics (DQM): Dimensional Uniqueness 1 + 2^d = d^2 (d = 3), Symplectic Verlet Dynamics on Z_512, Born's Rule, and the Fine-Structure Constant in Lean 4},
-  pdfauthor={Dmitrii A. Karataev}
+ colorlinks=true,
+ linkcolor=blue!70!black,
+ citecolor=blue!70!black,
+ urlcolor=blue!70!black,
+ pdftitle={Foundations of Discrete Quantum Mechanics (DQM): Dimensional Uniqueness 1 + 2^d = d^2 (d = 3), Symplectic Verlet Dynamics on Z_512, Born's Rule, and the Fine-Structure Constant in Lean 4},
+ pdfauthor={Dmitrii A. Karataev}
 }
 
 \theoremstyle{plain}
@@ -24,7 +24,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Foundations of Discrete Quantum Mechanics (DQM):\\ Dimensional Uniqueness $1 + 2^d = d^2$ ($d = 3$), Symplectic Verlet Dynamics on $\mathbb{Z}_{512}$, Born's Rule, and the Fine-Structure Constant $\alpha_{\mathrm{fs}}^{-1}$ in Lean~4}}
+\title{\textbf{Foundations of Discrete Quantum Mechanics (DQM):\\ Dimensional Uniqueness \gls{symb:auto:mb88d36d9} (\gls{symb:auto:m92d322b1}), Symplectic Verlet Dynamics on \gls{symb:Z512}, Born's Rule, and the Fine-Structure Constant \gls{symb:auto:m6a3020c9} in Lean~4}}
 \author{Dmitrii A.~Karataev\thanks{AI-Guiders Research (\url{https://github.com/AI-Guiders}). Formal Lean~4 verification and analytical development were conducted in partnership with \emph{Luch} (AI research partner, AI-Guiders). Licensed under strong reciprocal Copyleft: text and tables under Creative Commons Attribution-ShareAlike 4.0 International (\texttt{CC-BY-SA-4.0}); Lean~4 proof code under GNU General Public License v3.0 or later (\texttt{GPL-3.0-or-later}).}}
 \date{2026}
 
@@ -32,501 +32,501 @@
 \maketitle
 
 \begin{abstract}
-In this foundational paper of Discrete Quantum Mechanics (DQM), we construct a local reversible cellular automaton over a two-sorted model-theoretic structure $\langle\mathcal{M},\mathcal{T};\,\pi_{M\to T},\,\iota_{T\to M}\rangle$ in the sense of A.\,I.~Mal'cev (\emph{Algebraic Systems}), where the \textbf{discrete $M$-carrier} is the countable inductive family of integer phase rings $\mathbb{Z}_{4Q}$ over $\mathbb{Z}^d$ and the \textbf{continuous $T$-carrier} is the continuum sort of observable fields, trajectories, and Riemann integrals. Indivisible elementary volume occupancy (a particle occupies an entire elementary cell volume and cannot occupy it partially, yielding $1$ indivisible central self-occupancy state) and gapless space-filling packing of all cells along the axis count $d$ ($2^d$ contiguous signed octants) yield $1 + 2^d$ indivisible cell branching states. Their bijective closure against the $d^2$ ordered axial transition pairs yields the Catalan--Mih\u{a}ilescu Diophantine equation $1 + 2^d = d^2$, uniquely selecting spatial dimension $d = 3$, register width $9$ bits, phase ring modulus $N_{\mathrm{ring}}(3) = 512$, vacuum amplitude quantum $\mu_{\mathrm{vac}}(3) = 1$, quarter-period $Q_\square(3) = 128$, Pauli ceiling $\Phi_{\mathrm{Pauli}}(3) = 256$, and bisector step $K_P(3) = 64$.
+In this foundational paper of Discrete Quantum Mechanics (DQM), we construct a local reversible cellular automaton over a two-sorted model-theoretic structure \gls{symb:auto:m1fa6f097} in the sense of A.\,I.~Mal'cev (\emph{Algebraic Systems}), where the \textbf{discrete \gls{symb:Mlayer}-carrier} is the countable inductive family of integer phase rings \gls{symb:Z4Q} over \gls{symb:Zd} and the \textbf{continuous \gls{symb:Ttemp}-carrier} is the continuum sort of observable fields, trajectories, and Riemann integrals. Indivisible elementary volume occupancy (a particle occupies an entire elementary cell volume and cannot occupy it partially, yielding 1 indivisible central self-occupancy state) and gapless space-filling packing of all cells along the axis count \gls{symb:dimD} (\gls{symb:auto:md51f2c42} contiguous signed octants) yield \gls{symb:auto:m328a4a4c} indivisible cell branching states. Their bijective closure against the \gls{symb:auto:m1d5a1be9} ordered axial transition pairs yields the Catalan and Mih\u{a}ilescu Diophantine equation \gls{symb:auto:mb88d36d9}, uniquely selecting spatial dimension \gls{symb:auto:m92d322b1}, register width 9 bits, phase ring modulus \gls{symb:auto:m4c7607ff}, vacuum amplitude quantum \gls{symb:auto:m7691cfac}, quarter-period \gls{symb:auto:mcc4f6340}, Pauli ceiling \gls{symb:auto:meb72e1cb}, and bisector step \gls{symb:auto:mf57a3b34}.
 
-We prove that unit symplectic Jacobian, time-reversal symmetry, and global clock-shift invariance uniquely fix the two-step Verlet evolution law on the $72$-bit cell register $B_2(3) = 72$, while second-moment isotropy and planar $4$-cycle closure in the Moore cube uniquely select the $12$-vertex cuboctahedron $O_2(3)$ ($13$-node causal core $B_1(3)$). Euclidean division of phase differences modulo $512$ splits the dynamics into a wave remainder and a corpuscular carry, deriving Born's rule $P(\mu) = \mu^2/512$ deterministically, discrete Maxwell--Faraday--Gauss electrodynamics, the Heisenberg deadband $\Delta\varphi_{\mathrm{disc}}(3) = 41$ (sub-threshold zero-Landauer-heat corridor and $T$-measurement projection blindness $64\times 81 = 72^2 = 5,184$), the explicit Lie commutator structure constants of the Standard Model gauge algebra $\mathfrak{u}(1)\oplus\mathfrak{su}(2)\oplus\mathfrak{su}(3)$ of dimension $1 + 3 + 8 = 12$ on the clique complex $\mathcal{C}_{13}$, and the four-loop derivation of the inverse fine-structure constant in the field $\mathbb{Q}(\sqrt{2})$ free of transcendental $\pi$: $\alpha_{\mathrm{fs}}^{-1}(3) = 137.035\,999\,187\dots$ ($0.47\,\text{std.\ dev.}$ from CODATA-2022). All theorems are formally verified in \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
+We prove that unit symplectic Jacobian, time-reversal symmetry, and global clock-shift invariance uniquely fix the two-step Verlet evolution law on the 72-bit cell register \gls{symb:auto:m7acb2a31}, while second-moment isotropy and planar 4-cycle closure in the Moore cube uniquely select the 12-vertex cuboctahedron \gls{symb:O2_3} (13-node causal core \gls{symb:B1_3}). Euclidean division of phase differences modulo 512 splits the dynamics into a wave remainder and a corpuscular carry, deriving Born's rule \gls{symb:auto:m66fa1390} deterministically, discrete Maxwell, Faraday, and Gauss electrodynamics, the Heisenberg deadband \gls{symb:auto:mf6128002} (sub-threshold zero-Landauer-heat corridor and \gls{symb:Ttemp}-measurement projection blindness \gls{symb:auto:mbeb91503}), the explicit Lie commutator structure constants of the Standard Model gauge algebra \gls{symb:gSM} of dimension \gls{symb:auto:maf969aa4} on the clique complex \gls{symb:C13}, and the four-loop derivation of the inverse fine-structure constant in the field \gls{symb:Qsqrt2} free of transcendental \gls{symb:auto:pi}: \gls{symb:auto:mfe517f61} (\gls{symb:auto:m47f135d5} from CODATA-2022). All theorems are formally verified in \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
 \end{abstract}
 
-\section{Proof of the Absence of External Memory in Physical Nature and Derivation of Three Spatial Dimensions, the Cuboctahedron \texorpdfstring{$O_2(3)$}{O2(3)}, and Verlet Dynamics}
+\section{Proof of the Absence of External Memory in Physical Nature and Derivation of Three Spatial Dimensions, the Cuboctahedron \gls{symb:O2_3}, and Verlet Dynamics}
 \label{sec:axioms-uniqueness}
 
-In classical theoretical physics, spacetime is traditionally introduced as a pre-existing smooth continuum $\mathbb{R}^{d,1}$ at every point of which fields are specified by real numbers of infinite binary precision. We now show that such a continuum representation implicitly requires an infinite external memory outside physical nature, and we prove rigorously why physical nature cannot possess any external memory.
+In classical theoretical physics, spacetime is traditionally introduced as a pre-existing smooth continuum \gls{symb:Rd1} at every point of which fields are specified by real numbers of infinite binary precision. We now show that such a continuum representation implicitly requires an infinite external memory outside physical nature, and we prove rigorously why physical nature cannot possess any external memory.
 
-\begin{theorem}[Absence of External Memory in Physical Nature and Finiteness of the Indivisible Elementary Cell Register]
+\begin{theorem}[Absence of External Memory in Physical Nature and Finiteness of the Indivisible]
 \label{thm:no-external-memory}
-Let $\mathfrak{U}$ be the totality of physical nature (the closed system of all physically interacting subsystems), and let the elementary cell volume be physically indivisible (a particle occupies an entire elementary cell volume and cannot occupy it partially). Then (\texttt{internal\_\allowbreak observer\_\allowbreak no\_\allowbreak outside\_\allowbreak lattice\_\allowbreak and\_\allowbreak sat\_\allowbreak semantic\_\allowbreak isomorphism\_\allowbreak operator}, \texttt{thm17\_\allowbreak model\_\allowbreak theoretic\_\allowbreak termination\_\allowbreak kernel\_\allowbreak annihilation\_\allowbreak and\_\allowbreak godel\_\allowbreak tarski\_\allowbreak oracle\_\allowbreak necessity}):
+Let \gls{symb:frakU} be the totality of physical nature (the closed system of all physically interacting subsystems), and let the elementary cell volume be physically indivisible (a particle occupies an entire elementary cell volume and cannot occupy it partially). Then:
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
 \item \textbf{Absence of external memory in physical nature:}
-  there exists no storage medium $E_{\mathrm{ext}} \notin \mathfrak{U}$ external to $\mathfrak{U}$ capable of recording, storing, or transmitting the state of any physical cell $S \in \mathfrak{U}$. Every degree of freedom in a hypothetical external kernel $\ker\pi$ outside the carrier identically annihilates in all physical fluxes and observables:
-  \begin{equation}
-    \label{eq:no-ext-memory-kernel}
-    d_1\bigl(r + d_0(\delta\chi)\bigr) \;\equiv\; d_1(r),
-    \qquad
-    d_2\bigl(n + d_1(\delta q)\bigr) \;\equiv\; d_2(n).
-  \end{equation}
+ there exists no storage medium \gls{symb:auto:mdb4c429f} external to \gls{symb:frakU} capable of recording, storing, or transmitting the state of any physical cell \gls{symb:auto:m6e059207}. Every degree of freedom in a hypothetical external kernel \gls{symb:kerPi} outside the carrier identically annihilates in all physical fluxes and observables:
+ \begin{equation}
+ \label{eq:no-ext-memory-kernel}
+ d_1\bigl(r + d_0(\delta\chi)\bigr) \;\equiv\; d_1(r),
+ \qquad
+ d_2\bigl(n + d_1(\delta q)\bigr) \;\equiv\; d_2(n).
+ \end{equation}
 \item \textbf{Finiteness of the single-turn local cell register:}
-  because an indivisible elementary volume contains no infinite sequence of independent sub-cells and no external memory exists outside the medium, the single-turn state of each elementary cell $\mathbf{x} \in \mathbb{Z}^d$ at tick $t \in \mathbb{Z}$ cannot be encoded by an infinite-precision real number ($\aleph_0$ bits), and must instead be encoded by a finite binary word of fixed width $\mathrm{mod\_bits}(d)$ on a cyclic residue ring $\mathbb{Z}_{N_{\mathrm{ring}}(d)}$, where
-  \begin{equation}
-    \label{eq:nring-power-of-two}
-    N_{\mathrm{ring}}(d) \;=\; 2^{\mathrm{mod\_bits}(d)}.
-  \end{equation}
+ because an indivisible elementary volume contains no infinite sequence of independent sub-cells and no external memory exists outside the medium, the single-turn state of each elementary cell \gls{symb:auto:m8b0e45e0} at tick \gls{symb:auto:m350c2cf4} cannot be encoded by an infinite-precision real number (\gls{symb:auto:m8d07f899} bits), and must instead be encoded by a finite binary word of fixed width \gls{symb:auto:m8af889d5} on a cyclic residue ring \gls{symb:ZNring}, where
+ \begin{equation}
+ \label{eq:nring-power-of-two}
+ N_{\mathrm{ring}}(d) \;=\; 2^{\mathrm{mod\_bits}(d)}.
+ \end{equation}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In part~(1), any information transfer between a physical cell $S \in \mathfrak{U}$ and a memory register $E$ is a physical causal interaction; by the interaction-closure of $\mathfrak{U}$, every object physically interacting with $S$ belongs to nature itself ($E \in \mathfrak{U}$) and occupies its own local cells, whereas any non-interacting external degree of freedom in $\ker\pi$ yields identically zero contribution~\eqref{eq:no-ext-memory-kernel} to all observable fluxes by nilpotency $d_1\circ d_0 \equiv 0$ and $d_2\circ d_1 \equiv 0$. In part~(2), storing an arbitrary real number $x \in \mathbb{R}$ requires an actual infinity of independent binary digits ($\aleph_0$ bits), yet by the indivisibility of the elementary volume a particle occupies the entire elementary volume as a whole (so no infinite hierarchy of independent sub-cells exists inside the cell) and no external memory exists outside by part~(1). Therefore, the single-turn cell register is finite of the form~\eqref{eq:nring-power-of-two}.
+In part~(1), any information transfer between a physical cell \gls{symb:auto:m6e059207} and a memory register \gls{symb:auto:energyE} is a physical causal interaction; by the interaction-closure of \gls{symb:frakU}, every object physically interacting with \gls{symb:Scell} belongs to nature itself (\gls{symb:auto:m260419f2}) and occupies its own local cells, whereas any non-interacting external degree of freedom in \gls{symb:kerPi} yields identically zero contribution~\eqref{eq:no-ext-memory-kernel} to all observable fluxes by nilpotency \gls{symb:auto:m7be7e2e9} and \gls{symb:auto:mcaf83d06}. In part~(2), storing an arbitrary real number \gls{symb:auto:mec7e4961} requires an actual infinity of independent binary digits (\gls{symb:auto:m8d07f899} bits), yet by the indivisibility of the elementary volume a particle occupies the entire elementary volume as a whole (so no infinite hierarchy of independent sub-cells exists inside the cell) and no external memory exists outside by part~(1). Therefore, the single-turn cell register is finite of the form~\eqref{eq:nring-power-of-two}.
 \end{proof}
 
 The proven absence of external memory and indivisibility of the elementary cell volume entail a four-step chain of physical deductions:
 \begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=*]
-\item \textbf{The two-sorted carrier structure $\langle\mathcal{M},\mathcal{T};\,\pi_{M\to T},\,\iota_{T\to M}\rangle$ in the sense of A.\,I.~Mal'cev~\cite{Malcev1973}:}
-  \begin{itemize}[leftmargin=*]
-  \item the \textbf{discrete $M$-carrier} $\mathcal{M}$ is the infinite countable inductive family of integer phase rings $\mathbb{Z}_{4Q}$ across all quarter-period scales $Q$, all winding quotients $q\in\mathbb{Z}$, and all lattice nodes $\mathbb{Z}^d$ (with single-turn cell residue register $\mathbb{Z}_{512}$ at scale $K=1$, $Q_\square(3)=128$);
-  \item the \textbf{continuous $T$-carrier} $\mathcal{T}$ is the continuum sort of macroscopic fields, trajectories, and Riemann integrals, linked to $\mathcal{M}$ by the projective Weierstrass lift $\pi_{M\to T}$ and linear retraction $\iota_{T\to M}$.
-  \end{itemize}
+\item \textbf{The two-sorted carrier structure \gls{symb:auto:m1fa6f097} in the sense of A.\,I.~Mal'cev~\cite{Malcev1973}:}
+ \begin{itemize}[leftmargin=*]
+ \item the \textbf{discrete \gls{symb:Mlayer}-carrier} \gls{symb:Mcal} is the infinite countable inductive family of integer phase rings \gls{symb:Z4Q} across all quarter-period scales \gls{symb:auto:mc3156e00}, all winding quotients \gls{symb:auto:m3ec1d5d4}, and all lattice nodes \gls{symb:Zd} (with single-turn cell residue register \gls{symb:Z512} at scale \gls{symb:auto:mf842fff5}, \gls{symb:auto:m5f8f5706});
+ \item the \textbf{continuous \gls{symb:Ttemp}-carrier} \gls{symb:Tcal} is the continuum sort of macroscopic fields, trajectories, and Riemann integrals, linked to \gls{symb:Mcal} by the projective Weierstrass lift \gls{symb:piMT} and linear retraction \gls{symb:iotaTM}.
+ \end{itemize}
 
-\item \textbf{Uniqueness of three spatial dimensions ($d = 3$), the ring $\mathbb{Z}_{512}$, and the vacuum quantum $\mu_{\mathrm{vac}} = 1$.}
-  Consider an elementary cell at $\mathbf{x}\in\mathbb{Z}^d$:
-  \begin{itemize}[leftmargin=*]
-  \item \emph{Indivisible elementary volume occupancy ($+1$ central state):} because a particle occupies the entire elementary volume of a cell, the cell center has a single indivisible self-occupancy state $\mathbf{0} = (0,\dots,0)$ (\texttt{centralOccupancyState d} in \texttt{lean/MtCarrier/Spec.lean});
-  \item \emph{Gapless space-filling packing of all cells ($2^d$ contiguous octants):} each of the $d$ orthogonal axes has two contiguous opposite directions $\{-1,+1\}$, whose $d$-fold product forms $|\texttt{signedOctants}(d)| = 2^d$ signed octants $\{-1,+1\}^d$. Together with the central state, an elementary cell has
-    \begin{equation}
-      \label{eq:cell-branching-states}
-      |\texttt{cellBranchingStates}(d)| \;=\; 1 + 2^d
-    \end{equation}
-    indivisible branching states;
-  \item \emph{Internal axis-transition matrix ($d^2$ pairs):} transferring state across the $d$ orthogonal axes inside the cell is governed by ordered axis pairs $(i,j)\in\{0,\dots,d-1\}^2$, whose cardinality is
-    \begin{equation}
-      \label{eq:axis-transition-pairs}
-      |\texttt{axisTransitionPairs}(d)| \;=\; \mathrm{mod\_bits}(d) \;=\; d^2.
-    \end{equation}
-  \end{itemize}
-  Bijective closure between the cell's branching states~\eqref{eq:cell-branching-states} and its ordered axis-transition pairs~\eqref{eq:axis-transition-pairs} (\texttt{catalan\_lock\_eq\_branching\_axis\_cardinalities}) yields the Catalan--Mih\u{a}ilescu Diophantine equation:
-  \begin{equation}
-    \label{eq:catalan-lock}
-    1 + 2^d \;=\; d^2.
-  \end{equation}
+\item \textbf{Uniqueness of three spatial dimensions (\gls{symb:auto:m92d322b1}), the ring \gls{symb:Z512}, and the vacuum quantum \gls{symb:auto:maca5b2dd}.}
+ Consider an elementary cell at \gls{symb:auto:maf0a5a7f}:
+ \begin{itemize}[leftmargin=*]
+ \item \emph{Indivisible elementary volume occupancy (+1 central state):} because a particle occupies the entire elementary volume of a cell, the cell center has a single indivisible self-occupancy state \gls{symb:auto:mbbe2939f} (\texttt{centralOccupancyState d} in );
+ \item \emph{Gapless space-filling packing of all cells (\gls{symb:auto:md51f2c42} contiguous octants):} each of the \gls{symb:dimD} orthogonal axes has two contiguous opposite directions \gls{symb:auto:m4c5b109f}, whose \gls{symb:dimD}-fold product forms \gls{symb:auto:mcd268b5e} signed octants \gls{symb:auto:mca1380c4}. Together with the central state, an elementary cell has
+ \begin{equation}
+ \label{eq:cell-branching-states}
+ |\texttt{cellBranchingStates}(d)| \;=\; 1 + 2^d
+ \end{equation}
+ indivisible branching states;
+ \item \emph{Internal axis-transition matrix (\gls{symb:auto:m1d5a1be9} pairs):} transferring state across the \gls{symb:dimD} orthogonal axes inside the cell is governed by ordered axis pairs \gls{symb:auto:m551375f3}, whose cardinality is
+ \begin{equation}
+ \label{eq:axis-transition-pairs}
+ |\texttt{axisTransitionPairs}(d)| \;=\; \mathrm{mod\_bits}(d) \;=\; d^2.
+ \end{equation}
+ \end{itemize}
+ Bijective closure between the cell's branching states~\eqref{eq:cell-branching-states} and its ordered axis-transition pairs~\eqref{eq:axis-transition-pairs} yields the Catalan and Mih\u{a}ilescu Diophantine equation:
+ \begin{equation}
+ \label{eq:catalan-lock}
+ 1 + 2^d \;=\; d^2.
+ \end{equation}
 
-\item \textbf{Selection of the $12$-vertex cuboctahedron $O_2(3)$ among Moore cube orbits.}
-  In dimension $d = 3$, the Moore cube $\{-1,0,+1\}^3$ around $(0,0,0)\in\mathbb{Z}^3$ contains $3^3 - 1 = 26$ non-zero neighbors partitioned by squared bond length $|e|_2^2 = e_x^2 + e_y^2 + e_z^2$ into three $O_h$-orbits: $O_1(3)$ ($|e|_2^2 = 1$, $6$ face centers where the mixed fourth moment vanishes and axes are uncoupled), $O_3(3)$ ($|e|_2^2 = 3$, $8$ corner vertices with no planar $4$-cycles in the coordinate planes), and $O_2(3)$ ($|e|_2^2 = 2$, $12$ edge-diagonal neighbors --- the cuboctahedron).
+\item \textbf{Selection of the 12-vertex cuboctahedron \gls{symb:O2_3} among Moore cube orbits.}
+ In dimension \gls{symb:auto:m92d322b1}, the Moore cube \gls{symb:auto:md30b0c81} around \gls{symb:auto:mb1cd3110} contains \gls{symb:auto:m47db0890} non-zero neighbors partitioned by squared bond length \gls{symb:auto:m4ace8ad8} into three \gls{symb:Oh}-orbits: \gls{symb:O1_3} (\gls{symb:auto:ma3bcef95}, 6 face centers where the mixed fourth moment vanishes and axes are uncoupled), \gls{symb:O3_3} (\gls{symb:auto:m8019c1c7}, 8 corner vertices with no planar 4-cycles in the coordinate planes), and \gls{symb:O2_3} (\gls{symb:auto:m0eda0a54}, 12 edge-diagonal neighbors --- the cuboctahedron).
 
-\item \textbf{Selection of the two-step symplectic Verlet recurrence with coefficients $(2,-1)$.}
-  A time-reversible two-tick recurrence on $\mathbb{Z}_{512}$ takes the form
-  \begin{equation}
-    \label{eq:general-two-step}
-    \varphi(t+1) \;\equiv\; \alpha\,\varphi(t) + \beta\,\varphi(t-1) + \Phi_{\mathrm{gate}} \pmod{512}.
-  \end{equation}
-  Symplectic area preservation $\det J = -\beta = +1$ fixes $\beta = -1$, while invariance under global phase shift $\varphi \mapsto \varphi + c$ requires $\alpha + \beta = 1$, fixing $\alpha = 2$.
+\item \textbf{Selection of the two-step symplectic Verlet recurrence with coefficients \gls{symb:auto:m8fcbc9c5}.}
+ A time-reversible two-tick recurrence on \gls{symb:Z512} takes the form
+ \begin{equation}
+ \label{eq:general-two-step}
+ \varphi(t+1) \;\equiv\; \alpha\,\varphi(t) + \beta\,\varphi(t-1) + \Phi_{\mathrm{gate}} \pmod{512}.
+ \end{equation}
+ Symplectic area preservation \gls{symb:auto:m05a4c505} fixes \gls{symb:auto:me73a081e}, while invariance under global phase shift \gls{symb:auto:me75200d9} requires \gls{symb:auto:m636620a5}, fixing \gls{symb:auto:mc23f0822}.
 \end{enumerate}
 
-\begin{theorem}[Dimensional Uniqueness $1 + 2^d = d^2$ ($d = 3$) and the $\mathbb{Z}_{512}$ Ring Constants]
+\begin{theorem}[Dimensional Uniqueness \gls{symb:auto:mb88d36d9} (\gls{symb:auto:m92d322b1}) and the \gls{symb:Z512} Ring Constants]
 \label{thm:d3-uniqueness}
-For $d\in\mathbb{N}$, the register self-closure equation~\eqref{eq:catalan-lock} holds if and only if $d = 3$ (\texttt{catalan\_lock\_iff\_d3}, \texttt{canonical\_d3\_constants}), fixing with zero free parameters:
+For \gls{symb:auto:m66ea2f7d}, the register self-closure equation~\eqref{eq:catalan-lock} holds if and only if \gls{symb:auto:m92d322b1}, fixing with zero free parameters:
 \begin{align}
-  d &= 3, \qquad N_{\mathrm{sq}}(3) = 2d = 6, \qquad N_{\mathrm{tri}}(3) = 2^d = 8, \label{eq:d3-consts-1} \\
-  \mathrm{mod\_bits}(3) &= d^2 = 9, \qquad N_{\mathrm{ring}}(3) = 2^9 = 512, \qquad \mu_{\mathrm{vac}}(3) = d^2 - 2^d = 1, \label{eq:d3-consts-2} \\
-  Q_\square(3) &= 128, \qquad \Phi_{\mathrm{Pauli}}(3) = 256, \qquad K_P(3) = 64. \label{eq:d3-consts-3}
+ d &= 3, \qquad N_{\mathrm{sq}}(3) = 2d = 6, \qquad N_{\mathrm{tri}}(3) = 2^d = 8, \label{eq:d3-consts-1} \\
+ \mathrm{mod\_bits}(3) &= d^2 = 9, \qquad N_{\mathrm{ring}}(3) = 2^9 = 512, \qquad \mu_{\mathrm{vac}}(3) = d^2 - 2^d = 1, \label{eq:d3-consts-2} \\
+ Q_\square(3) &= 128, \qquad \Phi_{\mathrm{Pauli}}(3) = 256, \qquad K_P(3) = 64. \label{eq:d3-consts-3}
 \end{align}
 \end{theorem}
 
 \begin{proof}
-Direct inspection of $1 + 2^d = d^2$ for $d \in \{0, 1, 2, 3, 4\}$ yields:
+Direct inspection of \gls{symb:auto:mb88d36d9} for \gls{symb:auto:m7f2b8a0a} yields:
 \begin{align*}
-  d = 0 &: \quad 1 + 2^0 = 2 \ne 0^2, \\
-  d = 1 &: \quad 1 + 2^1 = 3 \ne 1^2, \\
-  d = 2 &: \quad 1 + 2^2 = 5 \ne 2^2, \\
-  d = 3 &: \quad 1 + 2^3 = 9 = 3^2, \\
-  d = 4 &: \quad 1 + 2^4 = 17 \ne 4^2.
+ d = 0 &: \quad 1 + 2^0 = 2 \ne 0^2, \\
+ d = 1 &: \quad 1 + 2^1 = 3 \ne 1^2, \\
+ d = 2 &: \quad 1 + 2^2 = 5 \ne 2^2, \\
+ d = 3 &: \quad 1 + 2^3 = 9 = 3^2, \\
+ d = 4 &: \quad 1 + 2^4 = 17 \ne 4^2.
 \end{align*}
-For all $d \ge 4$, we prove $2^d \ge d^2$ by induction. At $d = 4$, $2^4 = 16 = 4^2$. Assuming $2^d \ge d^2$ for some $d \ge 4$, we have
+For all \gls{symb:auto:m3e70a093}, we prove \gls{symb:auto:mfce73efd} by induction. At \gls{symb:auto:m330c8072}, \gls{symb:auto:m265453d4}. Assuming \gls{symb:auto:mfce73efd} for some \gls{symb:auto:m3e70a093}, we have
 \begin{equation*}
-  2^{d+1} \;=\; 2\cdot 2^d \;\ge\; 2d^2 \;=\; d^2 + d\cdot d \;\ge\; d^2 + 4d \;>\; d^2 + 2d + 1 \;=\; (d + 1)^2,
+ 2^{d+1} \;=\; 2\cdot 2^d \;\ge\; 2d^2 \;=\; d^2 + d\cdot d \;\ge\; d^2 + 4d \;>\; d^2 + 2d + 1 \;=\; (d + 1)^2,
 \end{equation*}
-whence $1 + 2^d > d^2$ for all $d \ge 4$. Thus $d = 3$ is the unique solution in $\mathbb{N}$. Substituting $d = 3$ gives constants~\eqref{eq:d3-consts-1}--\eqref{eq:d3-consts-3}.
+whence \gls{symb:auto:ma3d2747a} for all \gls{symb:auto:m3e70a093}. Thus \gls{symb:auto:m92d322b1} is the unique solution in \gls{symb:Nset}. Substituting \gls{symb:auto:m92d322b1} gives constants~\eqref{eq:d3-consts-1}--\eqref{eq:d3-consts-3}.
 \end{proof}
 
-\begin{theorem}[Uniqueness of the Symplectic Verlet Law and the Cuboctahedral Coordination Shell $O_2(3)$]
+\begin{theorem}[Uniqueness of the Symplectic Verlet Law and the Cuboctahedral Coordination Shell \gls{symb:O2_3}]
 \label{thm:d3-verlet-cuboct}
-The following uniqueness results hold (\texttt{verlet\_coefficients\_uniqueness\_from\_a13}, \texttt{polar\_step\_reverse\_exact}, \texttt{cuboctahedron\_unique\_isotropic\_shell\_d3}):
+The following uniqueness results hold:
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item Among linear two-step recurrences~\eqref{eq:general-two-step}, unit Jacobian $\det J = -\beta = 1$ and phase-shift invariance $\alpha + \beta = 1$ uniquely fix $(\alpha, \beta) = (2, -1)$:
-  \begin{equation}
-    \label{eq:verlet-law}
-    \Delta^2\varphi(t) \;:=\; \varphi(t+1) - 2\varphi(t) + \varphi(t-1) \;\equiv\; \Phi_{\mathrm{gate}} \pmod{512},
-  \end{equation}
-  forming a time-reversible involution on the $72$-bit two-tick cell space $B_2(3) = 2\times 36 = 72\text{ bits}$.
-\item In the three-dimensional Moore cube $\{-1,0,+1\}^3$, the unique minimal shell satisfying second-moment isotropy
-  \begin{equation}
-    \label{eq:o2-second-moment}
-    \sum_{e\in O_2(3)} e_\alpha e_\beta \;=\; 8\,\delta_{\alpha\beta},
-  \end{equation}
-  planar $4$-cycle closure in $(xy,yz,zx)$, and exact reproduction of the Laplacian on quadratic polynomials is the $12$-vertex cuboctahedron
-  \begin{equation}
-    \label{eq:o2-def}
-    O_2(3) \;=\; \bigl\{\,e\in\{-1,0,+1\}^3 \;\big|\; e_x^2 + e_y^2 + e_z^2 = 2\,\bigr\}
-  \end{equation}
-  with $13$-node causal core $B_1(3) = \{\mathbf{0}\}\cup O_2(3)$ and coordination shell growth $S_k(3) = 10k^2 + 2$ ($12, 42, 92, 162$).
+\item Among linear two-step recurrences~\eqref{eq:general-two-step}, unit Jacobian \gls{symb:auto:m67c0a8d6} and phase-shift invariance \gls{symb:auto:m636620a5} uniquely fix \gls{symb:auto:m19dca60b}:
+ \begin{equation}
+ \label{eq:verlet-law}
+ \Delta^2\varphi(t) \;:=\; \varphi(t+1) - 2\varphi(t) + \varphi(t-1) \;\equiv\; \Phi_{\mathrm{gate}} \pmod{512},
+ \end{equation}
+ forming a time-reversible involution on the 72-bit two-tick cell space \gls{symb:auto:ma6f1aca6}.
+\item In the three-dimensional Moore cube \gls{symb:auto:md30b0c81}, the unique minimal shell satisfying second-moment isotropy
+ \begin{equation}
+ \label{eq:o2-second-moment}
+ \sum_{e\in O_2(3)} e_\alpha e_\beta \;=\; 8\,\delta_{\alpha\beta},
+ \end{equation}
+ planar 4-cycle closure in \gls{symb:auto:m343eb25b}, and exact reproduction of the Laplacian on quadratic polynomials is the 12-vertex cuboctahedron
+ \begin{equation}
+ \label{eq:o2-def}
+ O_2(3) \;=\; \bigl\{\,e\in\{-1,0,+1\}^3 \;\big|\; e_x^2 + e_y^2 + e_z^2 = 2\,\bigr\}
+ \end{equation}
+ with 13-node causal core \gls{symb:auto:m558695c4} and coordination shell growth \gls{symb:auto:mc4e3624a} (\gls{symb:auto:m54e04060}).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In item~(1), the single-tick state transition matrix $(\varphi(t), \varphi(t-1)) \mapsto (\alpha\varphi(t) + \beta\varphi(t-1), \varphi(t))$ has determinant $\det J = \alpha\cdot 0 - \beta\cdot 1 = -\beta$. Setting $-\beta = 1$ gives $\beta = -1$, and $\alpha + \beta = 1$ gives $\alpha = 2$. Swapping $(\varphi(t+1), \varphi(t)) \leftrightarrow (\varphi(t-1), \varphi(t))$ preserves $\varphi(t+1) + \varphi(t-1) \equiv 2\varphi(t) + \Phi_{\mathrm{gate}} \pmod{512}$, establishing time-reversal involution.
+In item~(1), the single-tick state transition matrix \gls{symb:auto:m93c83fa5} has determinant \gls{symb:auto:m225ee3e2}. Setting \gls{symb:auto:m9f62f9b5} gives \gls{symb:auto:me73a081e}, and \gls{symb:auto:m636620a5} gives \gls{symb:auto:mc23f0822}. Swapping \gls{symb:auto:m984dfbf8} preserves \gls{symb:auto:me9c81b41}, establishing time-reversal involution.
 
-In item~(2), $\{-1,0,+1\}^3 \setminus \{\mathbf{0}\}$ partitions into $O_1(3)$ ($6$ vertices), $O_2(3)$ ($12$ vertices), and $O_3(3)$ ($8$ vertices). On $O_1(3)$, the mixed moment $\sum e_x^2 e_y^2 = 0$ leaves coordinate axes uncoupled; on $O_3(3)$, all $8$ vertices have $|e_i| = 1$ in every coordinate, so none lie in the coordinate planes $e_z = 0$, $e_x = 0$, $e_y = 0$. Only $O_2(3)$ contains three equatorial $4$-vertex squares in the coordinate planes and moments $\sum e_i^2 = 8$, $\sum_{i\ne j} e_i^2 e_j^2 = 4$, satisfying~\eqref{eq:o2-second-moment} and $\frac{1}{4}\sum_{e\in O_2(3)}(f(e) - f(\mathbf{0})) = \Delta f(\mathbf{0})$ on all quadratic forms.
+In item~(2), \gls{symb:auto:md89c03f4} partitions into \gls{symb:O1_3} (6 vertices), \gls{symb:O2_3} (12 vertices), and \gls{symb:O3_3} (8 vertices). On \gls{symb:O1_3}, the mixed moment \gls{symb:auto:m88d778e6} leaves coordinate axes uncoupled; on \gls{symb:O3_3}, all 8 vertices have \gls{symb:auto:m0e5853c9} in every coordinate, so none lie in the coordinate planes \gls{symb:auto:m8d56a0b3}, \gls{symb:auto:mb4e7808f}, \gls{symb:auto:m41350e70}. Only \gls{symb:O2_3} contains three equatorial 4-vertex squares in the coordinate planes and moments \gls{symb:auto:mfe9b2225}, \gls{symb:auto:mff3737c6}, satisfying~\eqref{eq:o2-second-moment} and \gls{symb:auto:m5361982a} on all quadratic forms.
 \end{proof}
 
-\section{Deterministic Born's Rule, Heisenberg Deadband \texorpdfstring{$\Delta\varphi_{\mathrm{disc}}=41$}{dphi=41}, Discrete Maxwell Electrodynamics, and \texorpdfstring{$T$}{T}-Layer Projection Blindness \texorpdfstring{$72^2=5\,184$}{72^2=5184}}
+\section{Deterministic Born's Rule, Heisenberg Deadband \gls{symb:auto:m5661cf93}, Discrete Maxwell Electrodynamics, and \gls{symb:Ttemp}-Layer Projection Blindness \gls{symb:auto:m79f2cf08}}
 \label{sec:born-maxwell-heisenberg}
 
-\begin{theorem}[Wave--Particle Quotient--Remainder Splitting, Born's Rule $P(\mu)=\mu^2/512$, and Discrete Maxwell--Gauss--Faraday Laws]
+\begin{theorem}[Wave--Particle Quotient--Remainder Splitting, Born's Rule \gls{symb:auto:m1267c3ca}]
 \label{thm:born-maxwell}
-For $d=3$ on $\mathbb{Z}_{512}$ and $O_2(3)$, the following laws hold (\texttt{quotient\_remainder\_512\_spec}, \texttt{bornClickCountOp}, \texttt{d1\_d0\_zero}, \texttt{discrete\_gauss\_cube\_divergence\_zero}):
+For \gls{symb:auto:m6e65bd21} on \gls{symb:Z512} and \gls{symb:O2_3}, the following laws hold (\texttt{bornClickCountOp}, \texttt{d1\_d0\_zero}):
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item Every phase difference $\delta = \varphi_y - \varphi_x \in (-512, 512)$ splits uniquely as
-  \begin{equation}
-    \label{eq:phase-qr-split}
-    \delta \;=\; 512\,q(\delta) + r(\delta)
-  \end{equation}
-  into a wave remainder $r(\delta) \in (-256, 256]$ and a corpuscular carry $q(\delta) \in \{-1, 0, +1\}$. For an incident wave of integer amplitude $\mu \in \{0, \dots, 16\}$ ($\Phi_{\mathrm{wave}} = \mu^2 \le 256$) on a detector of uniform background phase $\varphi_{\mathrm{bg}} \in \{0, \dots, 511\}$, the number of background states triggering a carry click $q(\varphi_{\mathrm{bg}} + \mu^2) = 1$ is identically equal to the squared amplitude:
-  \begin{equation}
-    \label{eq:born-rule-exact}
-    N_{\mathrm{clicks}}(\mu) \;\equiv\; \mu^2 \;=\; |\psi|^2,
-    \qquad
-    P(\mu) \;=\; \frac{N_{\mathrm{clicks}}(\mu)}{512} \;=\; \frac{\mu^2}{512}.
-  \end{equation}
-\item Around any closed $4$-cycle face $f$, the circulation of wave remainders is quantized by the winding number $w_f = -\sum_{e\in\partial f} q_e \in \mathbb{Z}$, and the total vortex flux across the $6$ faces of any closed cube $C_3$ vanishes identically:
-  \begin{align}
-    \sum_{e\in\partial f} r_e &= -512\sum_{e\in\partial f} q_e \;=\; 512\,w_f, \label{eq:maxwell-faraday-circulation} \\
-    \sum_{f\in\partial C_3} w_f &\equiv 0. \label{eq:maxwell-gauss-monopole-free}
-  \end{align}
+\item Every phase difference \gls{symb:auto:m22c70060} splits uniquely as
+ \begin{equation}
+ \label{eq:phase-qr-split}
+ \delta \;=\; 512\,q(\delta) + r(\delta)
+ \end{equation}
+ into a wave remainder \gls{symb:auto:m1b886f8c} and a corpuscular carry \gls{symb:auto:mc66a7471}. For an incident wave of integer amplitude \gls{symb:auto:m262f261c} (\gls{symb:auto:m74121fbd}) on a detector of uniform background phase \gls{symb:auto:m2b4f71c1}, the number of background states triggering a carry click \gls{symb:auto:m858ea9bb} is identically equal to the squared amplitude:
+ \begin{equation}
+ \label{eq:born-rule-exact}
+ N_{\mathrm{clicks}}(\mu) \;\equiv\; \mu^2 \;=\; |\psi|^2,
+ \qquad
+ P(\mu) \;=\; \frac{N_{\mathrm{clicks}}(\mu)}{512} \;=\; \frac{\mu^2}{512}.
+ \end{equation}
+\item Around any closed 4-cycle face \gls{symb:auto:m4a0a1921}, the circulation of wave remainders is quantized by the winding number \gls{symb:auto:m513c3ab5}, and the total vortex flux across the 6 faces of any closed cube \gls{symb:auto:m8bc9c2c8} vanishes identically:
+ \begin{align}
+ \sum_{e\in\partial f} r_e &= -512\sum_{e\in\partial f} q_e \;=\; 512\,w_f, \label{eq:maxwell-faraday-circulation} \\
+ \sum_{f\in\partial C_3} w_f &\equiv 0. \label{eq:maxwell-gauss-monopole-free}
+ \end{align}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In item~(1), adding the incoming phase impulse $\Phi_{\mathrm{wave}} = \mu^2 \in [0, 256]$ to the detector background phase $\varphi_{\mathrm{bg}} \in \{0, 1, \dots, 511\}$ crosses the ring boundary $\varphi_{\mathrm{bg}} + \mu^2 \ge 512$ for exactly the $\mu^2$ values $\varphi_{\mathrm{bg}} \in \{512 - \mu^2, \dots, 511\}$, giving $N_{\mathrm{clicks}}(\mu) = \mu^2$ and $P(\mu) = \mu^2 / 512$.
+In item~(1), adding the incoming phase impulse \gls{symb:auto:m82c82d01} to the detector background phase \gls{symb:auto:m62847d96} crosses the ring boundary \gls{symb:auto:mbcb1c677} for exactly the \gls{symb:auto:m3eef331d} values \gls{symb:auto:m6c414bdb}, giving \gls{symb:auto:m627ccca7} and \gls{symb:auto:mba401950}.
 
-In item~(2), the sum of exact differences $\delta_e = \varphi_y - \varphi_x$ around the closed boundary $\partial f$ telescopes to zero: $\sum_{e\in\partial f} \delta_e = 0$. Substituting~\eqref{eq:phase-qr-split} gives $\sum_{e\in\partial f} r_e + 512\sum_{e\in\partial f} q_e = 0$, proving~\eqref{eq:maxwell-faraday-circulation}. Summing $w_f$ over the $6$ oriented faces of a closed cube $\partial C_3$ traverses each of the $12$ cube edges twice in opposite orientations, canceling identically to~\eqref{eq:maxwell-gauss-monopole-free}.
+In item~(2), the sum of exact differences \gls{symb:auto:m10f21169} around the closed boundary \gls{symb:auto:mc50cde8d} telescopes to zero: \gls{symb:auto:m4c2aaa68}. Substituting~\eqref{eq:phase-qr-split} gives \gls{symb:auto:m1df3013d}, proving~\eqref{eq:maxwell-faraday-circulation}. Summing \gls{symb:auto:mf6cb89ce} over the 6 oriented faces of a closed cube \gls{symb:auto:mb0e04037} traverses each of the 12 cube edges twice in opposite orientations, canceling identically to~\eqref{eq:maxwell-gauss-monopole-free}.
 \end{proof}
 
-\begin{theorem}[Heisenberg Threshold $\Delta\varphi_{\mathrm{disc}}(3)=41$, Zero-Landauer-Heat Sub-Threshold Corridor, and $72^2=5\,184$ Projection Blindness]
+\begin{theorem}[Heisenberg Threshold \gls{symb:auto:mcd57f8ac}, Zero-Landauer-Heat Sub-Threshold Corridor]
 \label{thm:born-heisenberg-maxwell}
-The total phase budget of the $13$-node core $B_1(3)$ with seam allowance $\Delta\varphi_{\mathrm{seam}}(3) = \lfloor 256/12\rfloor = 21$ is divisible by the core node count $N_\varphi(3) = 13$ uniquely at $d = 3$ (for $1 \le d \le 8$, \texttt{heisenberg\_divisibility\_lock\_unique\_d3\_up\_to\_8}, \texttt{a6\_a8\_gate\_pauli\_ceiling\_256\_and\_heisenberg\_deadband\_41}):
+The total phase budget of the 13-node core \gls{symb:B1_3} with seam allowance \gls{symb:auto:mf0296095} is divisible by the core node count \gls{symb:auto:md81e0afd} uniquely at \gls{symb:auto:m92d322b1} (for \gls{symb:auto:m918a9f9f}):
 \begin{equation}
-  \label{eq:heisenberg-533-factorization}
-  N_{\mathrm{ring}}(3) + \Delta\varphi_{\mathrm{seam}}(3) \;=\; 512 + 21 \;=\; 533 \;=\; 13 \times 41 \;=\; N_\varphi(3)\,\Delta\varphi_{\mathrm{disc}}(3),
+ \label{eq:heisenberg-533-factorization}
+ N_{\mathrm{ring}}(3) + \Delta\varphi_{\mathrm{seam}}(3) \;=\; 512 + 21 \;=\; 533 \;=\; 13 \times 41 \;=\; N_\varphi(3)\,\Delta\varphi_{\mathrm{disc}}(3),
 \end{equation}
-fixing the radiation threshold $\Delta\varphi_{\mathrm{disc}}(3) = 41$ and emitted quantum count
+fixing the radiation threshold \gls{symb:auto:mf6128002} and emitted quantum count
 \begin{equation}
-  \label{eq:heisenberg-quantum-count}
-  \hat{n}_E(\Phi) \;=\; \bigl\lfloor |\Phi| / 41 \bigr\rfloor \;\in\; \{0, 1, 2, 3, 4, 5, 6\}
-  \qquad (|\Phi| \le 256).
+ \label{eq:heisenberg-quantum-count}
+ \hat{n}_E(\Phi) \;=\; \bigl\lfloor |\Phi| / 41 \bigr\rfloor \;\in\; \{0, 1, 2, 3, 4, 5, 6\}
+ \qquad (|\Phi| \le 256).
 \end{equation}
-In the sub-threshold corridor $|\Phi| \le 40$, containing $|\mathcal{E}_{\mathrm{Heis}}(3)| = 2\cdot 41 - 1 = 81 = 3^4$ states, logic operations propagate reversibly without radiation ($\hat{n}_E = 0$), while a macroscopic $T$-instrument glues
+In the sub-threshold corridor \gls{symb:auto:ma58ec138}, containing \gls{symb:auto:m2e40c8c8} states, logic operations propagate reversibly without radiation (\gls{symb:auto:m5002b1a5}), while a macroscopic \gls{symb:Ttemp}-instrument glues
 \begin{equation}
-  \label{eq:projection-blindness-5184}
-  K_P(3)\cdot |\mathcal{E}_{\mathrm{Heis}}(3)| \;=\; 64 \times 81 \;=\; 5,184 \;=\; 72^2 \;=\; \bigl(B_2(3)\bigr)^2
+ \label{eq:projection-blindness-5184}
+ K_P(3)\cdot |\mathcal{E}_{\mathrm{Heis}}(3)| \;=\; 64 \times 81 \;=\; 5,184 \;=\; 72^2 \;=\; \bigl(B_2(3)\bigr)^2
 \end{equation}
-deterministic $M$-carrier microstates into a single $T$-macrostate.
+deterministic \gls{symb:Mlayer}-carrier microstates into a single \gls{symb:Ttemp}-macrostate.
 \end{theorem}
 
 \begin{proof}
-At $d = 3$, $N_\varphi(3) = 1 + |V_{O_2}(3)| = 13$ and $\Delta\varphi_{\mathrm{seam}}(3) = \lfloor 256 / 12\rfloor = 21$, so $512 + 21 = 533 = 13 \times 41$. Because $|\Phi| \le \Phi_{\mathrm{Pauli}}(3) = 256$ and $6 \times 41 = 246 \le 256 < 287 = 7 \times 41$, the floor quotient $\lfloor |\Phi|/41\rfloor$ ranges from $0$ to $6$, with $\lfloor |\Phi|/41\rfloor = 0 \iff |\Phi| \le 40$ ($40$ negative, $1$ zero, and $40$ positive states, totaling $81$). Multiplying $81$ sub-threshold states by the octant bisector step $K_P(3) = 64$ yields $64 \times 81 = 8^2 \times 9^2 = 72^2 = 5,184 = (B_2(3))^2$.
+At \gls{symb:auto:m92d322b1}, \gls{symb:auto:mcdae4001} and \gls{symb:auto:m5e78bff1}, so \gls{symb:auto:mec0f60f8}. Because \gls{symb:auto:m6addc66d} and \gls{symb:auto:m1a7c65d3}, the floor quotient \gls{symb:auto:m5ee8a331} ranges from 0 to 6, with \gls{symb:auto:m49bacc77} (40 negative, 1 zero, and 40 positive states, totaling 81). Multiplying 81 sub-threshold states by the octant bisector step \gls{symb:auto:mf57a3b34} yields \gls{symb:auto:m6194c5a3}.
 \end{proof}
 
-\section{Simplicial Clique Complex \texorpdfstring{$\mathcal{C}_{13}$}{C13}, Lie Algebra Commutators of \texorpdfstring{$\mathfrak{u}(1)\oplus\mathfrak{su}(2)\oplus\mathfrak{su}(3)$}{u(1)+su(2)+su(3)}, and Four-Loop Derivation of the Fine-Structure Constant \texorpdfstring{$\alpha_{\mathrm{fs}}^{-1}$}{alpha\_fs\^{}(-1)}}
+\section{Simplicial Clique Complex \gls{symb:C13}, Lie Algebra Commutators of \gls{symb:gSM}, and Four-Loop Derivation of the Fine-Structure Constant \gls{symb:auto:m6a3020c9}}
 \label{sec:sm-alpha}
 
-\begin{theorem}[Clique Complex $\mathcal{C}_{13}$, Matrix Lie Commutators of $\mathfrak{u}(1)\oplus\mathfrak{su}(2)\oplus\mathfrak{su}(3)$, Gaussian Coulomb Prime $\widehat{M}(3)=97$, and Derivation of $\alpha_{\mathrm{fs}}^{-1}$]
+\begin{theorem}[Clique Complex \gls{symb:C13}, Matrix Lie Commutators of \gls{symb:gSM}, Gaussian Coulomb Prime \gls{symb:auto:m9803218f}]
 \label{thm:sm-alpha}
-On the $13$-node causal core $B_1(3) = \{\mathbf{0}\}\cup O_2(3)$, the following structural laws hold (\texttt{gaussian\_coulomb\_lock\_iff\_d3}, \texttt{alpha\_fs\_exact\_z\_sqrt2\_canonical\_form\_and\_floor\_137}, \texttt{sm\_and\_cosmology\_closed\_rational\_operators}):
+On the 13-node causal core \gls{symb:auto:m558695c4}, the following structural laws hold:
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item \textbf{Simplicial topology of $\mathcal{C}_{13}$ and explicit realization of the Lie commutators of $\mathfrak{u}(1)\oplus\mathfrak{su}(2)\oplus\mathfrak{su}(3)$:}
-  the non-empty clique counts of $B_1(3)$ by dimension are $(K_1, K_2, K_3, K_4, K_{\ge 5}) = (13, 36, 32, 8, 0)$ with Euler characteristic
-  \begin{equation}
-    \label{eq:c13-euler-char}
-    \chi(\mathcal{C}_{13}) \;=\; 13 - 36 + 32 - 8 \;=\; 1 \;=\; \mu_{\mathrm{vac}}(3).
-  \end{equation}
-  On the three coordinate planes $(yz, zx, xy)$ of $B_1(3)$, three families of integer $3\times 3$ matrix generators act under the Lie bracket $[A, B] = AB - BA$:
-  \begin{itemize}[leftmargin=*]
-  \item $1$ central $\mathfrak{u}(1)$ global phase-shift generator: the identity matrix $Y_0 = I_3$, commuting with all spatial transitions ($[Y_0, L_k] = 0$, $[Y_0, E_{ab}] = 0$);
-  \item $d = 3$ skew-symmetric generators of $90^\circ$ rotations on the three equatorial square $4$-cycles $(yz, zx, xy)$ of $O_2(3)$:
-    \begin{equation}
-      \label{eq:su2-generators-matrices}
-      L_1 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
-      L_2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{pmatrix}, \qquad
-      L_3 = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},
-    \end{equation}
-    forming the closed Lie algebra $\mathfrak{so}(3) \cong \mathfrak{su}(2)$ with structure constants:
-    \begin{equation}
-      \label{eq:su2-commutators}
-      [L_1, L_2] \;=\; L_3, \qquad
-      [L_2, L_3] \;=\; L_1, \qquad
-      [L_3, L_1] \;=\; L_2;
-    \end{equation}
-  \item $K_4(3) = d^2 - 1 = 8$ traceless Cartan--Weyl generators of $\mathfrak{sl}_3 \cong \mathfrak{su}(3)$ on the three-plane vertex triad of the $8$ tetrahedral $4$-cliques $K_4$ ($6$ off-diagonal inter-plane transition matrices $E_{ab}$ for $a \ne b \in \{1,2,3\}$ and $2$ traceless Cartan diagonal generators $H_1 = E_{11} - E_{22}$, $H_2 = E_{22} - E_{33}$ with $\mathrm{Tr}(H_1) = \mathrm{Tr}(H_2) = 0$), satisfying the Lie commutation relations:
-    \begin{align}
-      [E_{ab}, E_{bc}] &= E_{ac} \qquad (a \ne c), \label{eq:su3-comm-step} \\
-      [E_{12}, E_{21}] &= H_1, \qquad [E_{23}, E_{32}] \;=\; H_2, \qquad [H_1, H_2] \;=\; 0, \label{eq:su3-comm-cartan}
-    \end{align}
-  \end{itemize}
-  yielding the total Standard Model gauge dimension:
-  \begin{equation}
-    \label{eq:sm-gauge-dim-12}
-    \dim\bigl(\mathfrak{u}(1)\oplus\mathfrak{su}(2)\oplus\mathfrak{su}(3)\bigr) \;=\; 1 + 3 + 8 \;=\; 12 \;=\; |V_{O_2}(3)|.
-  \end{equation}
+\item \textbf{Simplicial topology of \gls{symb:C13} and explicit realization of the Lie commutators of \gls{symb:gSM}:}
+ the non-empty clique counts of \gls{symb:B1_3} by dimension are \gls{symb:auto:mec56ffc5} with Euler characteristic
+ \begin{equation}
+ \label{eq:c13-euler-char}
+ \chi(\mathcal{C}_{13}) \;=\; 13 - 36 + 32 - 8 \;=\; 1 \;=\; \mu_{\mathrm{vac}}(3).
+ \end{equation}
+ On the three coordinate planes \gls{symb:auto:m8f191ef4} of \gls{symb:B1_3}, three families of integer \gls{symb:auto:m455948a7} matrix generators act under the Lie bracket \gls{symb:auto:m48550730}:
+ \begin{itemize}[leftmargin=*]
+ \item 1 central \gls{symb:u1} global phase-shift generator: the identity matrix \gls{symb:auto:m79931347}, commuting with all spatial transitions (\gls{symb:auto:m22be14c6}, \gls{symb:auto:m764c1a45});
+ \item \gls{symb:auto:m92d322b1} skew-symmetric generators of \gls{symb:auto:m362ac8c7} rotations on the three equatorial square 4-cycles \gls{symb:auto:m8f191ef4} of \gls{symb:O2_3}:
+ \begin{equation}
+ \label{eq:su2-generators-matrices}
+ L_1 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+ L_2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{pmatrix}, \qquad
+ L_3 = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+ \end{equation}
+ forming the closed Lie algebra \gls{symb:auto:mfcdaa03c} with structure constants:
+ \begin{equation}
+ \label{eq:su2-commutators}
+ [L_1, L_2] \;=\; L_3, \qquad
+ [L_2, L_3] \;=\; L_1, \qquad
+ [L_3, L_1] \;=\; L_2;
+ \end{equation}
+ \item \gls{symb:auto:me359d06d} traceless Cartan--Weyl generators of \gls{symb:auto:maa614106} on the three-plane vertex triad of the 8 tetrahedral 4-cliques \gls{symb:K4} (6 off-diagonal inter-plane transition matrices \gls{symb:auto:m2cc99240} for \gls{symb:auto:m1be6bfa4} and 2 traceless Cartan diagonal generators \gls{symb:auto:mf7f906b4}, \gls{symb:auto:mb250a10c} with \gls{symb:auto:md2572b6e}), satisfying the Lie commutation relations:
+ \begin{align}
+ [E_{ab}, E_{bc}] &= E_{ac} \qquad (a \ne c), \label{eq:su3-comm-step} \\
+ [E_{12}, E_{21}] &= H_1, \qquad [E_{23}, E_{32}] \;=\; H_2, \qquad [H_1, H_2] \;=\; 0, \label{eq:su3-comm-cartan}
+ \end{align}
+ \end{itemize}
+ yielding the total Standard Model gauge dimension:
+ \begin{equation}
+ \label{eq:sm-gauge-dim-12}
+ \dim\bigl(\mathfrak{u}(1)\oplus\mathfrak{su}(2)\oplus\mathfrak{su}(3)\bigr) \;=\; 1 + 3 + 8 \;=\; 12 \;=\; |V_{O_2}(3)|.
+ \end{equation}
 
-\item \textbf{Gaussian Coulomb prime $\widehat{M}(3) = 97$ and four-loop physical-geometric derivation of the fine-structure constant $\alpha_{\mathrm{fs}}^{-1}(d)$ in $\mathbb{Q}(\sqrt{2})$:}
-  the squared Gaussian norm of the elementary cell impedance $Z_{\mathrm{cell}}(d) = d_{\mathrm{in}}(\square) + i\,\mathrm{mod\_bits}(d) \in \mathbb{Z}[i]$ (combining the $d_{\mathrm{in}}(\square) = 4$ edges of a square plaquette with the $\mathrm{mod\_bits}(d) = d^2 = 9$ internal axial transition channels) equals
-  \begin{equation}
-    \label{eq:mhat-97-def}
-    \widehat{M}(d) \;=\; d_{\mathrm{in}}(\square)^2 + \mathrm{mod\_bits}(d)^2 \;=\; 4^2 + 9^2 \;=\; 97,
-  \end{equation}
-  which is prime in $\mathbb{Z}$ and in $\mathbb{Z}[i]$ uniquely at $d = 3$, and added to the sub-threshold Heisenberg deadband half-width $\Delta\varphi_{\mathrm{disc}}(3) - 1 = d_{\mathrm{out}}(E)\,N_{\mathrm{tri}}(3) = 40$ gives the integer floor of the inverse fine-structure constant:
-  \begin{equation}
-    \label{eq:alpha-floor-137}
-    \bigl\lfloor\alpha_{\mathrm{fs}}^{-1}(3)\bigr\rfloor \;=\; \widehat{M}(3) + \bigl(\Delta\varphi_{\mathrm{disc}}(3) - 1\bigr) \;=\; 97 + 40 \;=\; 137 \;=\; Q_\square(3) + \mathrm{mod\_bits}(3) \;=\; 11^2 + 4^2.
-  \end{equation}
-  On the cuboctahedral shell $O_2(d)$ with edge length $|e|_2 = \sqrt{d-1} = \sqrt{2}$ and $N_{\mathrm{tri}}(d) - 1 = 7$ open octants around a source ($1$ octant occupied by the source), the inverse coupling $\alpha_{\mathrm{fs}}^{-1}(d) = T_{\mathrm{vac}}(d) / \Gamma_{\mathrm{em}}(d)$ is the ratio of vacuum transmittance $T_{\mathrm{vac}}(d)$ to the two-step vertex coupling amplitude $\Gamma_{\mathrm{em}}(d)$ across the four successive powers $\widehat{M}(d)^{-1}, \dots, \widehat{M}(d)^{-4}$:
-  \begin{align}
-    \Gamma_{\mathrm{em}}(d) &= \frac{\sqrt{2}}{2\,\widehat{M}(d)} \;+\; \frac{1}{2\bigl(N_{\mathrm{tri}}(d) - 1\bigr)\widehat{M}(d)^2}, \label{eq:alpha-gamma-denom} \\
-    T_{\mathrm{vac}}(d) &= 1 \;-\; \frac{\sqrt{2}}{d_{\mathrm{in}}(\square)\bigl(N_{\mathrm{tri}}(d) - 1\bigr)\widehat{M}(d)^3} \;-\; \frac{N_{\mathrm{tri}}(d)}{\bigl(N_{\mathrm{tri}}(d) - 1\bigr)^2\widehat{M}(d)^4}. \label{eq:alpha-tvac-numer}
-  \end{align}
-  In~\eqref{eq:alpha-gamma-denom}, the $\widehat{M}^{-1}$ term is the one-step projection of a unit quantum along an edge of length $\sqrt{2}$ with direction cosine $1/\sqrt{2} = \sqrt{2}/2$, while the $\widehat{M}^{-2}$ term is the two-step symmetric return flux across the $N_{\mathrm{tri}}(d) - 1 = 7$ open octants; in~\eqref{eq:alpha-tvac-numer}, unit vacuum transmittance is reduced by the three-step closed triangular-plaquette loop (distributed across $d_{\mathrm{in}}(\square) = 4$ plaquette sides and $7$ open octants, order $\widehat{M}^{-3}$) and the four-step closed square-plaquette loop (coupling all $N_{\mathrm{tri}}(d) = 8$ octants across the $(N_{\mathrm{tri}}(d) - 1)^2 = 49$ ordered open-octant pairs, order $\widehat{M}^{-4}$).
+\item \textbf{Gaussian Coulomb prime \gls{symb:auto:me92042ba} and four-loop physical-geometric derivation of the fine-structure constant \gls{symb:auto:m55c34ffa} in \gls{symb:Qsqrt2}:}
+ the squared Gaussian norm of the elementary cell impedance \gls{symb:auto:m95198ca0} (combining the \gls{symb:auto:m90e69aad} edges of a square plaquette with the \gls{symb:auto:med093cf6} internal axial transition channels) equals
+ \begin{equation}
+ \label{eq:mhat-97-def}
+ \widehat{M}(d) \;=\; d_{\mathrm{in}}(\square)^2 + \mathrm{mod\_bits}(d)^2 \;=\; 4^2 + 9^2 \;=\; 97,
+ \end{equation}
+ which is prime in \gls{symb:auto:Z} and in \gls{symb:auto:m2b33a423} uniquely at \gls{symb:auto:m92d322b1}, and added to the sub-threshold Heisenberg deadband half-width \gls{symb:auto:mfa7bbfe4} gives the integer floor of the inverse fine-structure constant:
+ \begin{equation}
+ \label{eq:alpha-floor-137}
+ \bigl\lfloor\alpha_{\mathrm{fs}}^{-1}(3)\bigr\rfloor \;=\; \widehat{M}(3) + \bigl(\Delta\varphi_{\mathrm{disc}}(3) - 1\bigr) \;=\; 97 + 40 \;=\; 137 \;=\; Q_\square(3) + \mathrm{mod\_bits}(3) \;=\; 11^2 + 4^2.
+ \end{equation}
+ On the cuboctahedral shell \gls{symb:O2_d} with edge length \gls{symb:auto:mab5653ee} and \gls{symb:auto:m1633d943} open octants around a source (1 octant occupied by the source), the inverse coupling \gls{symb:auto:md5e167b2} is the ratio of vacuum transmittance \gls{symb:auto:m1ff1b2e9} to the two-step vertex coupling amplitude \gls{symb:auto:mf54db5ea} across the four successive powers \gls{symb:auto:m7d32649c}:
+ \begin{align}
+ \Gamma_{\mathrm{em}}(d) &= \frac{\sqrt{2}}{2\,\widehat{M}(d)} \;+\; \frac{1}{2\bigl(N_{\mathrm{tri}}(d) - 1\bigr)\widehat{M}(d)^2}, \label{eq:alpha-gamma-denom} \\
+ T_{\mathrm{vac}}(d) &= 1 \;-\; \frac{\sqrt{2}}{d_{\mathrm{in}}(\square)\bigl(N_{\mathrm{tri}}(d) - 1\bigr)\widehat{M}(d)^3} \;-\; \frac{N_{\mathrm{tri}}(d)}{\bigl(N_{\mathrm{tri}}(d) - 1\bigr)^2\widehat{M}(d)^4}. \label{eq:alpha-tvac-numer}
+ \end{align}
+ In~\eqref{eq:alpha-gamma-denom}, the \gls{symb:auto:ma3dc2c58} term is the one-step projection of a unit quantum along an edge of length \gls{symb:auto:mbfe16f27} with direction cosine \gls{symb:auto:m27e9a718}, while the \gls{symb:auto:m7b7a294e} term is the two-step symmetric return flux across the \gls{symb:auto:m1633d943} open octants; in~\eqref{eq:alpha-tvac-numer}, unit vacuum transmittance is reduced by the three-step closed triangular-plaquette loop (distributed across \gls{symb:auto:m90e69aad} plaquette sides and 7 open octants, order \gls{symb:auto:mae0aaff1}) and the four-step closed square-plaquette loop (coupling all \gls{symb:auto:m890f8ddb} octants across the \gls{symb:auto:md4b2a385} ordered open-octant pairs, order \gls{symb:auto:m8d698cb1}).
 
-  Multiplying the numerator~\eqref{eq:alpha-tvac-numer} and denominator~\eqref{eq:alpha-gamma-denom} by the common integer denominator $d_{\mathrm{in}}(\square)(N_{\mathrm{tri}}(d) - 1)^2\widehat{M}(d)^4$ yields the exact representation of $\alpha_{\mathrm{fs}}^{-1}(d)$ in $\mathbb{Q}(\sqrt{2})$ free of transcendental $\pi$:
-  \begin{equation}
-    \label{eq:alpha-fs-137}
-    \alpha_{\mathrm{fs}}^{-1}(d) \;=\; \frac{T_{\mathrm{vac}}(d)}{\Gamma_{\mathrm{em}}(d)} \;=\; \frac{A_{\mathrm{den}}(d) + B_{\mathrm{den}}(d)\sqrt{2}}{A_{\mathrm{num}}(d) + B_{\mathrm{num}}(d)\sqrt{2}} \;=\; \frac{P_{\mathrm{rat}}(d) + Q_{\mathrm{rat}}(d)\sqrt{2}}{D_{\mathrm{rat}}(d)},
-  \end{equation}
-  where the integer coefficients at $d = 3$ evaluate to:
-  \begin{align}
-    A_{\mathrm{num}}(3) &= \frac{d_{\mathrm{in}}(\square)}{2}\bigl(N_{\mathrm{tri}}(3) - 1\bigr)\widehat{M}(3)^2 \;=\; 131,726, \label{eq:alpha-anum} \\
-    B_{\mathrm{num}}(3) &= \frac{d_{\mathrm{in}}(\square)}{2}\bigl(N_{\mathrm{tri}}(3) - 1\bigr)^2\widehat{M}(3)^3 \;=\; 89,441,954, \label{eq:alpha-bnum} \\
-    A_{\mathrm{den}}(3) &= d_{\mathrm{in}}(\square)\Bigl(\bigl(N_{\mathrm{tri}}(3) - 1\bigr)^2\widehat{M}(3)^4 - N_{\mathrm{tri}}(3)\Bigr) \;=\; 17,351,739,044, \label{eq:alpha-aden} \\
-    B_{\mathrm{den}}(3) &= -\bigl(N_{\mathrm{tri}}(3) - 1\bigr)\widehat{M}(3) \;=\; -679, \label{eq:alpha-bden}
-  \end{align}
-  giving the numerical value
-  \begin{equation}
-    \label{eq:alpha-numeric-codata}
-    \alpha_{\mathrm{fs}}^{-1}(3) \;=\; \frac{17,351,739,044 - 679\sqrt{2}}{131,726 + 89,441,954\sqrt{2}} \;=\; 137.035\,999\,187\dots
-  \end{equation}
-  (CODATA-2022 experimental value: $137.035\,999\,177(21)$, deviation $0.47$ standard deviations).
+ Multiplying the numerator~\eqref{eq:alpha-tvac-numer} and denominator~\eqref{eq:alpha-gamma-denom} by the common integer denominator \gls{symb:auto:m49e90e87} yields the exact representation of \gls{symb:auto:m55c34ffa} in \gls{symb:Qsqrt2} free of transcendental \gls{symb:auto:pi}:
+ \begin{equation}
+ \label{eq:alpha-fs-137}
+ \alpha_{\mathrm{fs}}^{-1}(d) \;=\; \frac{T_{\mathrm{vac}}(d)}{\Gamma_{\mathrm{em}}(d)} \;=\; \frac{A_{\mathrm{den}}(d) + B_{\mathrm{den}}(d)\sqrt{2}}{A_{\mathrm{num}}(d) + B_{\mathrm{num}}(d)\sqrt{2}} \;=\; \frac{P_{\mathrm{rat}}(d) + Q_{\mathrm{rat}}(d)\sqrt{2}}{D_{\mathrm{rat}}(d)},
+ \end{equation}
+ where the integer coefficients at \gls{symb:auto:m92d322b1} evaluate to:
+ \begin{align}
+ A_{\mathrm{num}}(3) &= \frac{d_{\mathrm{in}}(\square)}{2}\bigl(N_{\mathrm{tri}}(3) - 1\bigr)\widehat{M}(3)^2 \;=\; 131,726, \label{eq:alpha-anum} \\
+ B_{\mathrm{num}}(3) &= \frac{d_{\mathrm{in}}(\square)}{2}\bigl(N_{\mathrm{tri}}(3) - 1\bigr)^2\widehat{M}(3)^3 \;=\; 89,441,954, \label{eq:alpha-bnum} \\
+ A_{\mathrm{den}}(3) &= d_{\mathrm{in}}(\square)\Bigl(\bigl(N_{\mathrm{tri}}(3) - 1\bigr)^2\widehat{M}(3)^4 - N_{\mathrm{tri}}(3)\Bigr) \;=\; 17,351,739,044, \label{eq:alpha-aden} \\
+ B_{\mathrm{den}}(3) &= -\bigl(N_{\mathrm{tri}}(3) - 1\bigr)\widehat{M}(3) \;=\; -679, \label{eq:alpha-bden}
+ \end{align}
+ giving the numerical value
+ \begin{equation}
+ \label{eq:alpha-numeric-codata}
+ \alpha_{\mathrm{fs}}^{-1}(3) \;=\; \frac{17,351,739,044 - 679\sqrt{2}}{131,726 + 89,441,954\sqrt{2}} \;=\; 137.035\,999\,187\dots
+ \end{equation}
+ (CODATA-2022 experimental value: \gls{symb:auto:m1609f493}, deviation 0.47 standard deviations).
 
-\item \textbf{Parabolic $\mathrm{SL}_2(\mathbb{Z})$ Jordan locks and genus-$10$ lift:}
-  integrality of the normalized transition matrices $\widetilde{P}_k = I_2 \pm k N_0 \in \mathrm{SL}_2(\mathbb{Z})$ ($N_0^2 = 0$, \texttt{thm6}, \texttt{thm15}) selects the four canonical Jordan locks $k \in \{6, 12, 15, 40\}$, carving out the Heisenberg boundary $40 \leftrightarrow 41$ and lifting coupled surface-and-volume states ($k = 2 \leftrightarrow k = 3$) onto the $6$-th degree curve of genus $g(6) = 10 \ge 2$ ($\chi(\mathcal{C}_6) = -18 < 0$).
+\item \textbf{Parabolic \gls{symb:SL2Z} Jordan locks and genus-10 lift:}
+ integrality of the normalized transition matrices \gls{symb:auto:me423cf9a} (\gls{symb:auto:me12141d2}, \texttt{thm6}, \texttt{thm15}) selects the four canonical Jordan locks \gls{symb:auto:m4702cac5}, carving out the Heisenberg boundary \gls{symb:auto:m1593c3c4} and lifting coupled surface-and-volume states (\gls{symb:auto:mb2574bfa}) onto the 6-th degree curve of genus \gls{symb:auto:m37e0c14f} (\gls{symb:auto:me956d3bb}).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In item~(1), enumerating complete subgraphs of the $13$-vertex graph $B_1(3)$ yields $13$ vertices ($K_1$), $12$ radial and $24$ surface edges ($K_2 = 36$), $24$ radial triangles and $8$ triangular shell faces ($K_3 = 32$), and $8$ tetrahedral $4$-cliques ($K_4 = 8$, one per octant), giving $\chi(\mathcal{C}_{13}) = 13 - 36 + 32 - 8 = 1$. Direct multiplication of the $3\times 3$ matrices~\eqref{eq:su2-generators-matrices} gives
+In item~(1), enumerating complete subgraphs of the 13-vertex graph \gls{symb:B1_3} yields 13 vertices (\gls{symb:K1}), 12 radial and 24 surface edges (\gls{symb:auto:m53ad657d}), 24 radial triangles and 8 triangular shell faces (\gls{symb:auto:m511307df}), and 8 tetrahedral 4-cliques (\gls{symb:auto:m65fadc53}, one per octant), giving \gls{symb:auto:m844bd478}. Direct multiplication of the \gls{symb:auto:m455948a7} matrices~\eqref{eq:su2-generators-matrices} gives
 \begin{equation*}
-  L_1 L_2 - L_2 L_1 \;=\; \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} - \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \;=\; \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \;=\; L_3,
+ L_1 L_2 - L_2 L_1 \;=\; \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} - \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \;=\; \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \;=\; L_3,
 \end{equation*}
-and cyclically $[L_2, L_3] = L_1$, $[L_3, L_1] = L_2$. For the matrix units $(E_{ab})_{ij} = \delta_{ai}\delta_{bj}$, we have $E_{ab} E_{cd} = \delta_{bc} E_{ad}$, whence $[E_{ab}, E_{bc}] = E_{ac}$ for $a \ne c$ and $[E_{ab}, E_{ba}] = E_{aa} - E_{bb}$, proving~\eqref{eq:su3-comm-step}--\eqref{eq:su3-comm-cartan}.
+and cyclically \gls{symb:auto:m40677283}, \gls{symb:auto:mdfdd1d38}. For the matrix units \gls{symb:auto:m0e01f421}, we have \gls{symb:auto:mf3d6442d}, whence \gls{symb:auto:mf4e2134b} for \gls{symb:auto:m1c3d61d8} and \gls{symb:auto:mf61009ee}, proving~\eqref{eq:su3-comm-step}--\eqref{eq:su3-comm-cartan}.
 
-In item~(2), multiplying each term in~\eqref{eq:alpha-gamma-denom} and~\eqref{eq:alpha-tvac-numer} by $d_{\mathrm{in}}(\square)(N_{\mathrm{tri}}(d)-1)^2\widehat{M}(d)^4$ transforms $\Gamma_{\mathrm{em}}(d)$ into $A_{\mathrm{num}}(d) + B_{\mathrm{num}}(d)\sqrt{2}$ and $T_{\mathrm{vac}}(d)$ into $A_{\mathrm{den}}(d) + B_{\mathrm{den}}(d)\sqrt{2}$ with coefficients~\eqref{eq:alpha-anum}--\eqref{eq:alpha-bden}. Multiplying numerator and denominator of~\eqref{eq:alpha-fs-137} by the conjugate $A_{\mathrm{num}} - B_{\mathrm{num}}\sqrt{2}$ in $\mathbb{Q}(\sqrt{2})$ yields the rationalized form $(P_{\mathrm{rat}} + Q_{\mathrm{rat}}\sqrt{2})/D_{\mathrm{rat}}$ with Pell denominator $D_{\mathrm{rat}} = 2 B_{\mathrm{num}}^2 - A_{\mathrm{num}}^2 > 0$.
+In item~(2), multiplying each term in~\eqref{eq:alpha-gamma-denom} and~\eqref{eq:alpha-tvac-numer} by \gls{symb:auto:mdc564ec8} transforms \gls{symb:auto:mf54db5ea} into \gls{symb:auto:m67a46802} and \gls{symb:auto:m1ff1b2e9} into \gls{symb:auto:m3f124024} with coefficients~\eqref{eq:alpha-anum}--\eqref{eq:alpha-bden}. Multiplying numerator and denominator of~\eqref{eq:alpha-fs-137} by the conjugate \gls{symb:auto:mf15ed57c} in \gls{symb:Qsqrt2} yields the rationalized form \gls{symb:auto:m602bdf11} with Pell denominator \gls{symb:auto:m5d8580a7}.
 \end{proof}
 
-\section{Complete Bottom-Up Ladder From First Vortex Birth (\texorpdfstring{$t = 0 \to 1 \to 2$}{t = 0 -> 1 -> 2}) to Our Time: Baryogenesis, 13-Node Electron Rotor, Particle Spectrum, Nuclei, Planetogenesis, Biosphere, Cortical Column, and Quantum Engineering}
+\section{Complete Bottom-Up Ladder From First Vortex Birth (\gls{symb:auto:mcab4ae43}) to Our Time: Baryogenesis, 13-Node Electron Rotor, Particle Spectrum, Nuclei, Planetogenesis, Biosphere, Cortical Column, and Quantum Engineering}
 \label{sec:complete-bottom-up-ladder}
 
-Having established the cell register $\mathbb{Z}_{512}$, the cuboctahedral shell $O_2(3)$, the Verlet evolution law, the Lie algebra $\mathfrak{u}(1)\oplus\mathfrak{su}(2)\oplus\mathfrak{su}(3)$, and the fine-structure constant $\alpha_{\mathrm{fs}}^{-1}(3)$, we now trace the complete chronological and structural ladder of the model from initial tick $t = 0$ and the first birth of a vortex up to our time.
+Having established the cell register \gls{symb:Z512}, the cuboctahedral shell \gls{symb:O2_3}, the Verlet evolution law, the Lie algebra \gls{symb:gSM}, and the fine-structure constant \gls{symb:auto:m5cf02ddd}, we now trace the complete chronological and structural ladder of the model from initial tick \gls{symb:auto:mfee440f6} and the first birth of a vortex up to our time.
 
-\begin{theorem}[Epochs~0--1 ($t = 0 \to t = 1 \to t = 2$): Catalan Seed $\mathrm{IV}(3) = 263$, First Birth of a $K_3$ Vortex Plaquette, Three Ablation Theorems, Baryogenesis $\eta_B$, and Primordial Nucleosynthesis $Y_p = 45/182$]
+\begin{theorem}[Epochs~0--1 (\gls{symb:auto:m6ab1af96}): Catalan Seed \gls{symb:auto:mb393ea0e}, First Birth of a \gls{symb:K3} Vortex Plaquette]
 \label{thm:first-vortex-birth-iv263}
-On the three-dimensional lattice $\mathbb{Z}^3$ under the field evolution operator $\mathcal{G}_3$ (\texttt{fieldStepOp 3} in \texttt{lean/MtCarrier/WorldTrajectory.lean}), the following exact laws hold (\texttt{a15\_iv263\_unique\_9bit\_catalan\_seed\_decomposition}, \texttt{iv263\_interior\_octant\_silence\_t0}, \texttt{iv263\_flat\_domain\_wall\_asymmetry\_t0}, \texttt{iv263\_central\_k3\_plaquette\_birth\_t0\_t1\_t2}, \texttt{iv263\_full\_3d\_lattice\_t0\_t1\_t2\_census}, \texttt{t2\_vortex\_loop\_census\_and\_eta\_b\_rational}, \texttt{encapsulated\_automaton\_input\_output\_theorem}):
+On the three-dimensional lattice \gls{symb:Z3} under the field evolution operator \gls{symb:G3} (\texttt{fieldStepOp 3} in ), the following exact laws hold:
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item \textbf{Unique 9-bit Catalan seed $\mathrm{IV}(3) = 263$ at $t = 0$:}
-  the sum of the Pauli ceiling $\Phi_{\mathrm{Pauli}}(3) = 256$ and the octant count $N_{\mathrm{tri}}(3) = 8$ minus the central vacuum quantum $\mu_{\mathrm{vac}}(3) = 1$ defines the prime 9-bit seed
-  \begin{equation}
-    \label{eq:iv263-seed-def}
-    \mathrm{IV}(3) \;=\; \Phi_{\mathrm{Pauli}}(3) + N_{\mathrm{tri}}(3) - \mu_{\mathrm{vac}}(3) \;=\; 256 + 8 - 1 \;=\; 263,
-  \end{equation}
-  whose senior bit is $\Phi_{\mathrm{Pauli}}(3) = 256$ and whose lower octant mask is $\mathrm{IV}(3) \bmod 256 = 7 = 2^3 - 1$ (activating $7$ of the $8$ octants inside the nucleation ball $x^2 + y^2 + z^2 \le N_{\mathrm{sq}}(3)^2 = 36$ with amplitude $\mu = 1 + 12 = 13 = N_\varphi(3)$ and background ramp $\varphi_{\mathrm{bg}}(x) = 41(x + 12) \bmod 512$).
+\item \textbf{Unique 9-bit Catalan seed \gls{symb:auto:mb393ea0e} at \gls{symb:auto:mfee440f6}:}
+ the sum of the Pauli ceiling \gls{symb:auto:meb72e1cb} and the octant count \gls{symb:auto:md3ee78cc} minus the central vacuum quantum \gls{symb:auto:m7691cfac} defines the prime 9-bit seed
+ \begin{equation}
+ \label{eq:iv263-seed-def}
+ \mathrm{IV}(3) \;=\; \Phi_{\mathrm{Pauli}}(3) + N_{\mathrm{tri}}(3) - \mu_{\mathrm{vac}}(3) \;=\; 256 + 8 - 1 \;=\; 263,
+ \end{equation}
+ whose senior bit is \gls{symb:auto:meb72e1cb} and whose lower octant mask is \gls{symb:auto:m3bb63343} (activating 7 of the 8 octants inside the nucleation ball \gls{symb:auto:md107d71f} with amplitude \gls{symb:auto:m4e290f8f} and background ramp \gls{symb:auto:mcec122f4}).
 
-\item \textbf{Interior octant silence, flat domain-wall chiral ratchet at $t = 0$, and three ablation theorems:}
-  on the initial field $\Psi^{(0)} = \mathrm{IV}(3)$, inside every uniform octant (at $(2, 2, 2)$) the odd holonomy current vanishes ($\mathcal{Z}_{\mathrm{imag}} = 0$) and the raw gate phase is strictly sub-threshold ($0 < |\Phi_{\mathrm{raw}}| < 41$), so the Heisenberg deadband snaps the gate step to exact zero ($\Phi_{\mathrm{field}}(2,2,2) = 0$, a homeostatic fixed point). Across the flat domain wall $z = 0 \leftrightarrow z = -1$, even holonomies match, odd currents cancel, and floor division (\texttt{fdiv}) generates a non-zero chiral pair sum of gate impulses:
-  \begin{equation}
-    \label{eq:domain-wall-chiral-asymmetry}
-    \Phi_{\mathrm{field}}^{(0)}(0, 2, 2) + \Phi_{\mathrm{field}}^{(0)}(-1, 2, 2) \;=\; -1 \;\ne\; 0.
-  \end{equation}
-  Three ablation theorems (\texttt{ablation\_heisenberg\_threshold\_15\_breaks\_octant\_silence}, \texttt{ablation\_tdiv\_destroys\_domain\_wall\_chiral\_asymmetry}, \texttt{ablation\_no\_denom\_guard\_corrupts\_t2\_vortex\_pair}) prove that: (a)~lowering the Heisenberg threshold from $41$ to $15$ destroys interior octant silence; (b)~replacing \texttt{fdiv} by truncation toward zero \texttt{tdiv} zeroes~\eqref{eq:domain-wall-chiral-asymmetry} and destroys matter--antimatter chiral asymmetry; (c)~removing the vacuum floor $\varepsilon(3) = 8\,192$ from the gate denominator produces a negative denominator $D_{\mathrm{raw}} < 0$ at $t = 1$ in cell $(-2, -1, -1)$ and corrupts vortex birth.
+\item \textbf{Interior octant silence, flat domain-wall chiral ratchet at \gls{symb:auto:mfee440f6}, and three ablation theorems:}
+ on the initial field \gls{symb:auto:mc32e9c73}, inside every uniform octant (at \gls{symb:auto:mf842da57}) the odd holonomy current vanishes (\gls{symb:auto:mce94486e}) and the raw gate phase is strictly sub-threshold (\gls{symb:auto:m50ed3353}), so the Heisenberg deadband snaps the gate step to exact zero (\gls{symb:auto:m18e5bfd0}, a homeostatic fixed point). Across the flat domain wall \gls{symb:auto:m3be36044}, even holonomies match, odd currents cancel, and floor division (\texttt{fdiv}) generates a non-zero chiral pair sum of gate impulses:
+ \begin{equation}
+ \label{eq:domain-wall-chiral-asymmetry}
+ \Phi_{\mathrm{field}}^{(0)}(0, 2, 2) + \Phi_{\mathrm{field}}^{(0)}(-1, 2, 2) \;=\; -1 \;\ne\; 0.
+ \end{equation}
+ Three ablation theorems prove that: (a)~lowering the Heisenberg threshold from 41 to 15 destroys interior octant silence; (b)~replacing \texttt{fdiv} by truncation toward zero \texttt{tdiv} zeroes~\eqref{eq:domain-wall-chiral-asymmetry} and destroys matter--antimatter chiral asymmetry; (c)~removing the vacuum floor \gls{symb:auto:m0a84991c} from the gate denominator produces a negative denominator \gls{symb:auto:m7e0a9863} at \gls{symb:auto:m81980878} in cell \gls{symb:auto:mcdf17d1c} and corrupts vortex birth.
 
-\item \textbf{First birth of a $K_3$ vortex plaquette at $t = 2$, census of $86$ vortex plaquettes, baryogenesis $\eta_B$, and primordial nucleosynthesis (BBN):}
-  at the central trihedral junction $(-1, -1, 0)$, the oriented plaquette winding number is zero at $t = 0$ and $t = 1$, and at the second tick $\Psi^{(2)} = \mathcal{G}_3^{[2]}(\mathrm{IV}(3))$ the Pauli branch jump gives birth to the first unit quantum vortex:
-  \begin{equation}
-    \label{eq:first-vortex-birth-t2}
-    w_{xy}^{(0)}(-1,-1,0) = 0, \qquad
-    w_{xy}^{(1)}(-1,-1,0) = 0, \qquad
-    w_{xy}^{(2)}(-1,-1,0) = +1, \qquad
-    \mathcal{B}_{xy}^{(2)}(-1,-1,0) = 512.
-  \end{equation}
-  The full three-dimensional lattice census at $t = 2$ (\texttt{runFull3DCensusIV263 3}) records the birth of $2 N_\varphi(3) = 26$ vortex plaquettes in the $xy$-plane, $2 N_\varphi(3) = 26$ in the $yz$-plane, and $2 N_\varphi(3) + N_{\mathrm{tri}}(3) = 26 + 8 = 34$ in the $xz$-plane --- a total of
-  \begin{equation}
-    \label{eq:t2-86-vortex-plaquettes}
-    N_{\mathrm{vortex}}^{(t=2)}(3) \;=\; 26 + 26 + 34 \;=\; 86 \;=\; N_{\mathrm{sq}}(3)\,N_\varphi(3) + N_{\mathrm{tri}}(3) \;=\; Z(\mathrm{Rn})
-  \end{equation}
-  vortex plaquettes closed into vortex rings with identically zero magnetic monopole divergence ($\sum_{f\in\partial C_3} w_f = 0$) in every cube of the 3D lattice. The chiral excess of $8$ octants and $\mathrm{mod\_bits}(3)\,d_{\mathrm{out}}(E) = 9\times 5 = 45$ active modes across $2 N_\varphi(3) N_{\mathrm{tri}}(3) = 2\times 13\times 8 = 208$ spinor-octant channels fixes the cosmic baryon asymmetry and the Euclidean division identity for the primordial helium-4 ($^4\mathrm{He}$) mass fraction $Y_p$ in Big Bang Nucleosynthesis (BBN):
-  \begin{equation}
-    \label{eq:eta-b-and-bbn-yp}
-    \eta_B \;=\; \frac{45}{208}\,\alpha_{\mathrm{fs}}^4 \;\approx\; 6.12\times 10^{-10}, \qquad
-    208 \;=\; 4 \times 45 + 28, \qquad
-    Y_p \;=\; \frac{45}{208 - 26} \;=\; \frac{45}{182} \;\approx\; 0.24725.
-  \end{equation}
+\item \textbf{First birth of a \gls{symb:K3} vortex plaquette at \gls{symb:auto:maf03d3aa}, census of 86 vortex plaquettes, baryogenesis \gls{symb:etaB}, and primordial nucleosynthesis (BBN):}
+ at the central trihedral junction \gls{symb:auto:m2e19a660}, the oriented plaquette winding number is zero at \gls{symb:auto:mfee440f6} and \gls{symb:auto:m81980878}, and at the second tick \gls{symb:auto:m904273a1} the Pauli branch jump gives birth to the first unit quantum vortex:
+ \begin{equation}
+ \label{eq:first-vortex-birth-t2}
+ w_{xy}^{(0)}(-1,-1,0) = 0, \qquad
+ w_{xy}^{(1)}(-1,-1,0) = 0, \qquad
+ w_{xy}^{(2)}(-1,-1,0) = +1, \qquad
+ \mathcal{B}_{xy}^{(2)}(-1,-1,0) = 512.
+ \end{equation}
+ The full three-dimensional lattice census at \gls{symb:auto:maf03d3aa} (\texttt{runFull3DCensusIV263 3}) records the birth of \gls{symb:auto:m849d2940} vortex plaquettes in the \gls{symb:xy}-plane, \gls{symb:auto:m849d2940} in the \gls{symb:yz}-plane, and \gls{symb:auto:m9e947386} in the \gls{symb:xz}-plane --- a total of
+ \begin{equation}
+ \label{eq:t2-86-vortex-plaquettes}
+ N_{\mathrm{vortex}}^{(t=2)}(3) \;=\; 26 + 26 + 34 \;=\; 86 \;=\; N_{\mathrm{sq}}(3)\,N_\varphi(3) + N_{\mathrm{tri}}(3) \;=\; Z(\mathrm{Rn})
+ \end{equation}
+ vortex plaquettes closed into vortex rings with identically zero magnetic monopole divergence (\gls{symb:auto:md597535d}) in every cube of the 3D lattice. The chiral excess of 8 octants and \gls{symb:auto:mdd9c5b62} active modes across \gls{symb:auto:m8f7240a3} spinor-octant channels fixes the cosmic baryon asymmetry and the Euclidean division identity for the primordial helium-4 (\gls{symb:auto:m29bf79ca}) mass fraction \gls{symb:Yp} in Big Bang Nucleosynthesis (BBN):
+ \begin{equation}
+ \label{eq:eta-b-and-bbn-yp}
+ \eta_B \;=\; \frac{45}{208}\,\alpha_{\mathrm{fs}}^4 \;\approx\; 6.12\times 10^{-10}, \qquad
+ 208 \;=\; 4 \times 45 + 28, \qquad
+ Y_p \;=\; \frac{45}{208 - 26} \;=\; \frac{45}{182} \;\approx\; 0.24725.
+ \end{equation}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Identity~\eqref{eq:iv263-seed-def} follows from $256 + 8 - 1 = 263 = 256\cdot 1 + 7$. Direct evaluation of $\mathcal{G}_3^{[t]}(\mathrm{IV}(3))$ at $t = 0, 1, 2$ verifies $\Phi_{\mathrm{field}}^{(0)}(2,2,2) = 0$, identity~\eqref{eq:domain-wall-chiral-asymmetry}, vortex birth~\eqref{eq:first-vortex-birth-t2} at $t = 2$, and the census $26 + 26 + 34 = 86$ with zero cube divergence everywhere (\texttt{native\_decide} in \texttt{iv263\_full\_3d\_lattice\_t0\_t1\_t2\_census}). Finally, $2\times 13\times 8 = 208 = 4\times 45 + 28$ and $208 - 2\times 13 = 182$ yield~\eqref{eq:eta-b-and-bbn-yp}.
+Identity~\eqref{eq:iv263-seed-def} follows from \gls{symb:auto:mec3796fe}. Direct evaluation of \gls{symb:auto:mf1bc6221} at \gls{symb:auto:mfbabe324} verifies \gls{symb:auto:m3df84393}, identity~\eqref{eq:domain-wall-chiral-asymmetry}, vortex birth~\eqref{eq:first-vortex-birth-t2} at \gls{symb:auto:maf03d3aa}, and the census \gls{symb:auto:m7109d568} with zero cube divergence everywhere (\texttt{native\_decide} in ). Finally, \gls{symb:auto:mb4a95fed} and \gls{symb:auto:m467ad2a6} yield~\eqref{eq:eta-b-and-bbn-yp}.
 \end{proof}
 
-\begin{theorem}[Floor~1 and Complete Quantization: 13-Node Dressed Electron Rotor, Weyl--Schwinger $PQ$-Fibration, and Quantization of All Eight Physical Observables]
+\begin{theorem}[Floor~1 and Complete Quantization: 13-Node Dressed Electron Rotor]
 \label{thm:electron-rotor-complete-quantization}
-On the causal core $B_1(3) = \{\mathbf{0}\}\cup O_2(3)$ with single-tick spinor bit budget $B_1(3) = d_{\mathrm{in}}(\square)\,\mathrm{mod\_bits}(3) = 4\times 9 = 36$ bits and two-tick dynamical phase-space budget $B_2(3) = 2 B_1(3) = 72$ bits (\texttt{complete\_quantization\_of\_phase\_space\_and\_all\_observables\_operator}, \texttt{elementary\_particles\_electron\_rotor\_clique\_complex\_and\_nucleon\_moments\_operator}):
+On the causal core \gls{symb:auto:m558695c4} with single-tick spinor bit budget \gls{symb:auto:mfb4f7e85} bits and two-tick dynamical phase-space budget \gls{symb:auto:mcc169893} bits:
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item \textbf{Minimum $\varepsilon$-halo dressing radius $R_{\mathrm{dress}} = 1\cdot h_L$ and the $13$-node electron rotor partition $(1 + 1 + 4 + 7 = 13)$:}
-  because the phase step around the $12$-neighbor star exceeds the Heisenberg floor ($512/12 = 42 > 41 = \Delta\varphi_{\mathrm{disc}}(3)$), an elementary unit charge $Q = \pm 1$ cannot occupy a single isolated vertex without exciting its entire first coordination sphere $O_2(3)$ of $12$ neighbors ($R_{\mathrm{dress}} = 1\cdot h_L$). Relative to any reference shell vertex $v_0 = (0, 1, 1) \in O_2(3)$, the $13$ nodes of the dressed electron cluster $B_1(3)$ partition by squared Euclidean distance $|u - v_0|_2^2$ into four layers:
-  \begin{equation}
-    \label{eq:electron-13-partition}
-    N_\varphi(3) \;=\; 1_{\mathrm{core}} \;+\; d_{\mathrm{in}}(V) \;+\; d_{\mathrm{same}}(V) \;+\; d_{\mathrm{out}}(V) \;=\; 1 + 1 + 4 + 7 \;=\; 13,
-  \end{equation}
-  where $1_{\mathrm{core}} = 1$ is the central node $(0,0,0)$, $d_{\mathrm{in}}(V) = 1$ is the vertex $v_0$ itself ($|u - v_0|_2^2 = 0$), $d_{\mathrm{same}}(V) = d_{\mathrm{in}}(\square) = 4$ are the $4$ adjacent shell vertices at $|u - v_0|_2^2 = 2$, and $d_{\mathrm{out}}(V) = N_{\mathrm{tri}}(3) - 1 = 7$ are the $7$ non-adjacent shell vertices at $|u - v_0|_2^2 > 2$.
-\item \textbf{Weyl--Schwinger $PQ$-fibration and complete quantization of all eight physical observables:}
-  every ring phase $\varphi \in \{0, \dots, 511\}$ bijectively decomposes via $\varphi = 64 R + q$ into an octant quantum level $R = \lfloor\varphi / 64\rfloor \in \mathbb{Z}_8$ and a mantissa $q = \varphi \bmod 64 \in \mathbb{Z}_{64}$ ($\mathbb{Z}_{512} \cong \mathbb{Z}_8 \times \mathbb{Z}_{64}$). No continuum observable exists on the $M$-carrier:
-  \begin{itemize}[leftmargin=*]
-  \item configuration and phase-space bit budgets are integers $B_1(3) = 36 = K_2(\mathcal{C}_{13})$ and $B_2(3) = 72$;
-  \item amplitude is bounded below by the vacuum floor $\mu_{\mathrm{vac}}(3) = 1$ and quarter-disk energy density by $K_P(3)^2 = 64^2 = 4\,096 = 2^{12}$;
-  \item emitted energy quanta are integers $\hat{n}_E(\Phi) = \lfloor|\Phi|/41\rfloor \in \{0, 1, 2, 3, 4, 5, 6\}$ with zero fractional emission below $\Delta\varphi_{\mathrm{disc}}(3) = 41$;
-  \item link momentum carry jumps are quantized to $q_e \in \{-1, 0, +1\}$ across all $2 N_{\mathrm{ring}}(3) - 1 = 1\,023$ relative angles;
-  \item plaquette gauge flux is quantized in integer multiples of the ring period $(d_1 r)_f = 512\,w_f$, and the spinor half-turn $+256$ is an exact involution of order $2$ (double cover $4\pi \leftrightarrow 2\times 512 = 1\,024$ ticks);
-  \item on any baryon triangle $K_3$, partitioning an integer cell charge $Q \in \{-1, 0, +1, +2\}$ across $d = 3$ vertices in the Pauli spin ratio $2 : 1$ ($\uparrow\uparrow\downarrow$) yields effective parton charges $q_u = +2/3$ and $q_d = -1/3$, summing to integer baryon charges $p(uud) = +1$, $n(udd) = 0$, $\Delta^{++}(uuu) = +2$, $\Delta^-(ddd) = -1$;
-  \item gravitational node impedance is strictly positive $D(\mathbf{x}) \in [8\,192,\; 833\times 8\,192]$ and Wigner--Seitz macro-cell volume packing is an exact integer cube $N_{\mathrm{pack}}(K) = K^3 \in \mathbb{Z}$.
-  \end{itemize}
+\item \textbf{Minimum \gls{symb:auto:varepsilon}-halo dressing radius \gls{symb:auto:m5fe9e9e6} and the 13-node electron rotor partition \gls{symb:auto:me08f3526}:}
+ because the phase step around the 12-neighbor star exceeds the Heisenberg floor (\gls{symb:auto:m40ae3b30}), an elementary unit charge \gls{symb:auto:m2bedeb81} cannot occupy a single isolated vertex without exciting its entire first coordination sphere \gls{symb:O2_3} of 12 neighbors (\gls{symb:auto:m5fe9e9e6}). Relative to any reference shell vertex \gls{symb:auto:m04ab9005}, the 13 nodes of the dressed electron cluster \gls{symb:B1_3} partition by squared Euclidean distance \gls{symb:auto:m4f419e10} into four layers:
+ \begin{equation}
+ \label{eq:electron-13-partition}
+ N_\varphi(3) \;=\; 1_{\mathrm{core}} \;+\; d_{\mathrm{in}}(V) \;+\; d_{\mathrm{same}}(V) \;+\; d_{\mathrm{out}}(V) \;=\; 1 + 1 + 4 + 7 \;=\; 13,
+ \end{equation}
+ where \gls{symb:auto:mf6a0cf79} is the central node \gls{symb:auto:me8eeeacb}, \gls{symb:auto:mc492cee1} is the vertex \gls{symb:auto:m2ba313ff} itself (\gls{symb:auto:md1739cdc}), \gls{symb:auto:mdfb1cce2} are the 4 adjacent shell vertices at \gls{symb:auto:mf34f16d9}, and \gls{symb:auto:m1e21861d} are the 7 non-adjacent shell vertices at \gls{symb:auto:m0a883adc}.
+\item \textbf{Weyl and Schwinger \gls{symb:auto:mee774cb5}-fibration and complete quantization of all eight physical observables:}
+ every ring phase \gls{symb:auto:m6b26240a} bijectively decomposes via \gls{symb:auto:mc166f585} into an octant quantum level \gls{symb:auto:mec085ce4} and a mantissa \gls{symb:auto:maf21d6c2} (\gls{symb:auto:mebfc3fdc}). No continuum observable exists on the \gls{symb:Mlayer}-carrier:
+ \begin{itemize}[leftmargin=*]
+ \item configuration and phase-space bit budgets are integers \gls{symb:auto:m7aea604c} and \gls{symb:auto:m7acb2a31};
+ \item amplitude is bounded below by the vacuum floor \gls{symb:auto:m7691cfac} and quarter-disk energy density by \gls{symb:auto:mb7ad1c74};
+ \item emitted energy quanta are integers \gls{symb:auto:mfc757dc5} with zero fractional emission below \gls{symb:auto:mf6128002};
+ \item link momentum carry jumps are quantized to \gls{symb:auto:ma7c4289e} across all \gls{symb:auto:m087d5885} relative angles;
+ \item plaquette gauge flux is quantized in integer multiples of the ring period \gls{symb:auto:mf46fec0b}, and the spinor half-turn +256 is an exact involution of order 2 (double cover \gls{symb:auto:m2ea853fc} ticks);
+ \item on any baryon triangle \gls{symb:K3}, partitioning an integer cell charge \gls{symb:auto:md67da383} across \gls{symb:auto:m92d322b1} vertices in the Pauli spin ratio \gls{symb:auto:m84888f79} (\gls{symb:auto:maeed62fc}) yields effective parton charges \gls{symb:auto:mc73f3a34} and \gls{symb:auto:mba4700d0}, summing to integer baryon charges \gls{symb:auto:mb8b67055}, \gls{symb:auto:m701f7079}, \gls{symb:auto:m3d5fcbf7}, \gls{symb:auto:m15a92dc7};
+ \item gravitational node impedance is strictly positive \gls{symb:auto:m07c6e43e} and Wigner--Seitz macro-cell volume packing is an exact integer cube \gls{symb:auto:m0a66ac53}.
+ \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In item~(1), evaluating $|u - (0,1,1)|_2^2$ across the $12$ vertices of $O_2(3)$ yields distance $0$ at $(0,1,1)$ ($1$ vertex), distance $2$ at the $4$ common-triangle neighbors $(\pm 1, 1, 0)$ and $(\pm 1, 0, 1)$ ($4$ vertices), and distances $4, 6, 8$ at the remaining $7$ vertices, giving $1 + 1 + 4 + 7 = 13$. In item~(2), Euclidean division by $K_P(3) = 64$ on $0 \le \varphi < 512 = 8 \times 64$ establishes the bijection $\mathbb{Z}_{512} \cong \mathbb{Z}_8 \times \mathbb{Z}_{64}$, while summing $q_u = +2/3$ and $q_d = -1/3$ over $(uud)$, $(udd)$, $(uuu)$, and $(ddd)$ yields $+3/3 = +1$, $0/3 = 0$, $+6/3 = +2$, and $-3/3 = -1$.
+In item~(1), evaluating \gls{symb:auto:m0800075f} across the 12 vertices of \gls{symb:O2_3} yields distance 0 at \gls{symb:auto:m9b60b416} (1 vertex), distance 2 at the 4 common-triangle neighbors \gls{symb:auto:m5102a63c} and \gls{symb:auto:m42c699d6} (4 vertices), and distances \gls{symb:auto:m01a46d41} at the remaining 7 vertices, giving \gls{symb:auto:m92de05fb}. In item~(2), Euclidean division by \gls{symb:auto:mf57a3b34} on \gls{symb:auto:m411e9253} establishes the bijection \gls{symb:auto:mebfc3fdc}, while summing \gls{symb:auto:mc73f3a34} and \gls{symb:auto:mba4700d0} over \gls{symb:auto:m8def131b}, \gls{symb:auto:m57fe56af}, \gls{symb:auto:mf278bb47}, and \gls{symb:auto:m3a4abe3b} yields \gls{symb:auto:md201d22e}, \gls{symb:auto:m71e98dee}, \gls{symb:auto:ma9a8f6c5}, and \gls{symb:auto:md7056a83}.
 \end{proof}
 
-\begin{theorem}[Floor~2 Complete Standard Model Vortex Atlas on $\mathcal{C}_{13}$: Three Lepton Generations, Koide Law, PMNS/CKM Mixing Matrices, Six Quark Flavors, Electroweak/Higgs Bosons, Nucleon Magnetic Moments, and Weak Decay Channels]
+\begin{theorem}[Floor~2 Complete Standard Model Vortex Atlas on \gls{symb:C13}: Three Lepton Generations]
 \label{thm:complete-sm-particle-atlas}
-On the $13$-node clique complex $\mathcal{C}_{13}$ with geometric sphere ratio $\kappa_{\mathrm{geom}}^2 = R_{\mathrm{in}}^2 / R_{\mathrm{out}}^2 = 1 / |e|_2^2 = 1/2$, single-edge packing quantum $\delta_{\mathrm{pack}} = \kappa_{\mathrm{geom}}^2 / |V_{O_2}(3)| = (1/2)/12 = 1/24$, and electroweak scale $v = r^{-1/2}\alpha_{\mathrm{fs}}^8 E_0$ ($r = \Delta\varphi_{\mathrm{disc}}(3)/N_{\mathrm{ring}}(3) = 41/512$, \texttt{elementary\_particles\_electron\_rotor\_clique\_complex\_and\_nucleon\_moments\_operator}, \texttt{complete\_particle\_spectrum\_quarks\_bosons\_hadrons\_and\_cosmology\_operator}):
+On the 13-node clique complex \gls{symb:C13} with geometric sphere ratio \gls{symb:auto:me9313691}, single-edge packing quantum \gls{symb:auto:m2074bc0b}, and electroweak scale \gls{symb:auto:m92003034} (\gls{symb:auto:m7d99aabc}):
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item \textbf{Three charged lepton generations $(e, \mu, \tau)$, exact Koide invariant $Q_{\mathrm{Koide}} = 2/3$, and PMNS neutrino mixing matrix:}
-  the electron mass is $m_e = \alpha_{\mathrm{fs}}^2 m_H / N_\varphi(3) = \alpha_{\mathrm{fs}}^2 m_H / 13$. Across the $d = 3$ spatial generation stacks $g \in \{0, 1, 2\}$ with spinor bit-register phase offset $\delta_0 = 2/\mathrm{mod\_bits}(3) = 2/9$, the lepton amplitudes $\sqrt{m_g} \propto 1 + \kappa_{\mathrm{geom}}^{-1}\cos(2\pi g/3 + 2/9)$ satisfy the exact Koide ratio
-  \begin{equation}
-    \label{eq:koide-two-thirds}
-    Q_{\mathrm{Koide}}(3) \;=\; \frac{m_e + m_\mu + m_\tau}{\bigl(\sqrt{m_e} + \sqrt{m_\mu} + \sqrt{m_\tau}\bigr)^2} \;=\; \frac{1 + (2\kappa_{\mathrm{geom}}^2)^{-1}}{d} \;=\; \frac{d - 1}{d} \;=\; \frac{2}{3}
-  \end{equation}
-  ($m_\mu / m_e \approx 206.7703$, PDG: $206.7683$; $m_\tau / m_e \approx 3477.47$, PDG: $3477.23$), while the layer fractions of the electron rotor partition $(1, 4, 7)$ in $N_\varphi(3) = 13$ and in the third shell $S_3(3) = 92$ fix the three PMNS neutrino mixing angles:
-  \begin{equation}
-    \label{eq:pmns-angles-exact}
-    \sin^2\theta_{12}^{\mathrm{PMNS}} \;=\; \frac{d_{\mathrm{same}}(V)}{N_\varphi(3)} \;=\; \frac{4}{13}, \qquad
-    \sin^2\theta_{23}^{\mathrm{PMNS}} \;=\; \frac{d_{\mathrm{out}}(V)}{N_\varphi(3)} \;=\; \frac{7}{13}, \qquad
-    \sin^2\theta_{13}^{\mathrm{PMNS}} \;=\; \frac{1 + d_{\mathrm{in}}(V)}{S_3(3)} \;=\; \frac{2}{92} \;=\; \frac{1}{46}.
-  \end{equation}
+\item \textbf{Three charged lepton generations \gls{symb:auto:m852c2678}, exact Koide invariant \gls{symb:auto:m15d60d32}, and PMNS neutrino mixing matrix:}
+ the electron mass is \gls{symb:auto:m57b915f1}. Across the \gls{symb:auto:m92d322b1} spatial generation stacks \gls{symb:auto:m14ee9c27} with spinor bit-register phase offset \gls{symb:auto:mb4c5b216}, the lepton amplitudes \gls{symb:auto:m3bc21df0} satisfy the exact Koide ratio
+ \begin{equation}
+ \label{eq:koide-two-thirds}
+ Q_{\mathrm{Koide}}(3) \;=\; \frac{m_e + m_\mu + m_\tau}{\bigl(\sqrt{m_e} + \sqrt{m_\mu} + \sqrt{m_\tau}\bigr)^2} \;=\; \frac{1 + (2\kappa_{\mathrm{geom}}^2)^{-1}}{d} \;=\; \frac{d - 1}{d} \;=\; \frac{2}{3}
+ \end{equation}
+ (\gls{symb:auto:m2460fe83}, PDG: 206.7683; \gls{symb:auto:m9e61ffbc}, PDG: 3477.23), while the layer fractions of the electron rotor partition \gls{symb:auto:mc5868699} in \gls{symb:auto:md81e0afd} and in the third shell \gls{symb:auto:m65498ce9} fix the three PMNS neutrino mixing angles:
+ \begin{equation}
+ \label{eq:pmns-angles-exact}
+ \sin^2\theta_{12}^{\mathrm{PMNS}} \;=\; \frac{d_{\mathrm{same}}(V)}{N_\varphi(3)} \;=\; \frac{4}{13}, \qquad
+ \sin^2\theta_{23}^{\mathrm{PMNS}} \;=\; \frac{d_{\mathrm{out}}(V)}{N_\varphi(3)} \;=\; \frac{7}{13}, \qquad
+ \sin^2\theta_{13}^{\mathrm{PMNS}} \;=\; \frac{1 + d_{\mathrm{in}}(V)}{S_3(3)} \;=\; \frac{2}{92} \;=\; \frac{1}{46}.
+ \end{equation}
 
-\item \textbf{Three orthogonal color planes on $K_3$, six quark mass steps $(u, d, s, c, b, t)$, and CKM matrix from $\widehat{M}(3) = 4^2 + 9^2 = 97$:}
-  in every radial baryon triangle $K_3 = \{(0,0,0), (0,1,1), (1,0,1)\}$, the three edges $(0,1,1) \in yz$, $(1,0,1) \in xz$, and $(1,-1,0) \in xy$ lie in three mutually orthogonal coordinate planes (the geometric origin of $N_c = d = 3$ quark colors and geometric confinement under vertex pulling). The light current-quark mass ratios to $m_e$ are the squares of the charge numerator $n_u = 2$ and vertex count $d = 3$, whose sum of squares equals the Gaussian Coulomb prime $\widehat{M}(3) = 97$:
-  \begin{align}
-    \frac{m_u}{m_e} &= n_u^2 \;=\; d_{\mathrm{in}}(\square) \;=\; 4, \qquad
-    \frac{m_d}{m_e} \;=\; d^2 \;=\; \mathrm{mod\_bits}(3) \;=\; 9, \qquad
-    \left(\frac{m_u}{m_e}\right)^2 + \left(\frac{m_d}{m_e}\right)^2 \;=\; 4^2 + 9^2 \;=\; 97 \;=\; \widehat{M}(3), \label{eq:quark-ud-97} \\
-    \frac{m_p}{m_s} &= |V_{O_2}(3)| - 2 \;=\; 10, \qquad
-    \frac{m_c}{m_p} \;=\; \frac{d + 1}{d} \;=\; \frac{4}{3}, \qquad
-    \frac{m_b}{\alpha_{\mathrm{fs}}\,v} \;=\; \frac{N_{\mathrm{tri}}(3) - 1}{d} \;=\; \frac{7}{3}, \qquad
-    \left(\frac{m_t^{(\mathrm{bare})}}{v}\right)^2 \;=\; \kappa_{\mathrm{geom}}^2 \;=\; \frac{1}{2}. \label{eq:quark-scbt-ladder}
-  \end{align}
-  Projecting the Gaussian factor $4 + 9i$ of $\widehat{M}(3) = 97$ across the $2 N_\varphi(3) = 26$ spinor states of $B_1(3)$ yields all four Wolfenstein CKM parameters and the cosmic baryon-to-photon asymmetry $\eta_B$:
-  \begin{equation}
-    \label{eq:ckm-wolfenstein-exact}
-    \lambda_{\mathrm{CKM}} \;=\; \frac{d_{\mathrm{out}}(E)(N_{\mathrm{tri}}(3)-1)}{|V_{O_2}(3)|\,N_\varphi(3)} \;=\; \frac{35}{156}, \qquad
-    A_{\mathrm{CKM}} \;=\; \frac{5}{6}, \qquad
-    \bar{\rho} + i\bar{\eta} \;=\; \frac{4 + 9i}{26}, \qquad
-    \eta_B \;=\; \bar{\eta}\,\frac{d_{\mathrm{out}}(E)}{N_{\mathrm{tri}}(3)}\,\alpha_{\mathrm{fs}}^4 \;=\; \frac{45}{208}\,\alpha_{\mathrm{fs}}^4.
-  \end{equation}
+\item \textbf{Three orthogonal color planes on \gls{symb:K3}, six quark mass steps \gls{symb:auto:m20a0a924}, and CKM matrix from \gls{symb:auto:m284e491b}:}
+ in every radial baryon triangle \gls{symb:auto:mc495cffa}, the three edges \gls{symb:auto:m1a04461c}, \gls{symb:auto:me0f03197}, and \gls{symb:auto:m5ac72ca5} lie in three mutually orthogonal coordinate planes (the geometric origin of \gls{symb:auto:m26bee8fa} quark colors and geometric confinement under vertex pulling). The light current-quark mass ratios to \gls{symb:me} are the squares of the charge numerator \gls{symb:auto:mf1fa651a} and vertex count \gls{symb:auto:m92d322b1}, whose sum of squares equals the Gaussian Coulomb prime \gls{symb:auto:me92042ba}:
+ \begin{align}
+ \frac{m_u}{m_e} &= n_u^2 \;=\; d_{\mathrm{in}}(\square) \;=\; 4, \qquad
+ \frac{m_d}{m_e} \;=\; d^2 \;=\; \mathrm{mod\_bits}(3) \;=\; 9, \qquad
+ \left(\frac{m_u}{m_e}\right)^2 + \left(\frac{m_d}{m_e}\right)^2 \;=\; 4^2 + 9^2 \;=\; 97 \;=\; \widehat{M}(3), \label{eq:quark-ud-97} \\
+ \frac{m_p}{m_s} &= |V_{O_2}(3)| - 2 \;=\; 10, \qquad
+ \frac{m_c}{m_p} \;=\; \frac{d + 1}{d} \;=\; \frac{4}{3}, \qquad
+ \frac{m_b}{\alpha_{\mathrm{fs}}\,v} \;=\; \frac{N_{\mathrm{tri}}(3) - 1}{d} \;=\; \frac{7}{3}, \qquad
+ \left(\frac{m_t^{(\mathrm{bare})}}{v}\right)^2 \;=\; \kappa_{\mathrm{geom}}^2 \;=\; \frac{1}{2}. \label{eq:quark-scbt-ladder}
+ \end{align}
+ Projecting the Gaussian factor \gls{symb:auto:m6523fc71} of \gls{symb:auto:me92042ba} across the \gls{symb:auto:m849d2940} spinor states of \gls{symb:B1_3} yields all four Wolfenstein CKM parameters and the cosmic baryon-to-photon asymmetry \gls{symb:etaB}:
+ \begin{equation}
+ \label{eq:ckm-wolfenstein-exact}
+ \lambda_{\mathrm{CKM}} \;=\; \frac{d_{\mathrm{out}}(E)(N_{\mathrm{tri}}(3)-1)}{|V_{O_2}(3)|\,N_\varphi(3)} \;=\; \frac{35}{156}, \qquad
+ A_{\mathrm{CKM}} \;=\; \frac{5}{6}, \qquad
+ \bar{\rho} + i\bar{\eta} \;=\; \frac{4 + 9i}{26}, \qquad
+ \eta_B \;=\; \bar{\eta}\,\frac{d_{\mathrm{out}}(E)}{N_{\mathrm{tri}}(3)}\,\alpha_{\mathrm{fs}}^4 \;=\; \frac{45}{208}\,\alpha_{\mathrm{fs}}^4.
+ \end{equation}
 
 \item \textbf{Proton, neutron, and deuteron magnetic moments, nucleon mass difference, electroweak/Higgs bosons, and weak decay channels:}
-  each of the $d = 3$ vertices of $K_3$ transfers one packing quantum $\delta_{\mathrm{pack}} = 1/24$ to the shell, reducing the isoscalar nucleon spin sum to $1 - 3\delta_{\mathrm{pack}} = 7/8$ and yielding the exact magnetic moments (in nuclear magnetons $\mu_N$), neutron–proton mass difference, axial coupling $g_A$, and open decay channel counts:
-  \begin{align}
-    \frac{\mu_p}{\mu_N} &= d - d_{\mathrm{out}}(E)\,\delta_{\mathrm{pack}} \;=\; 3 - \frac{5}{24} \;=\; \frac{67}{24} \;\approx\; +2.7917 \qquad (\text{PDG: } +2.7928), \label{eq:proton-mag-moment} \\
-    \frac{\mu_n}{\mu_N} &= -2 + 2\,\delta_{\mathrm{pack}} \;=\; -2 + \frac{2}{24} \;=\; -\frac{23}{12} \;\approx\; -1.9167 \qquad (\text{PDG: } -1.9130), \label{eq:neutron-mag-moment} \\
-    \frac{\mu_p + \mu_n}{\mu_N} &= 1 - d\,\delta_{\mathrm{pack}} \;=\; \frac{7}{8} \;=\; 0.8750, \qquad
-    \frac{m_n - m_p}{m_e} \;=\; 2\left(\frac{\mathrm{mod\_bits}(3)}{N_{\mathrm{tri}}(3)}\right)^2 \;=\; \frac{81}{32} \;=\; 2.53125, \label{eq:deuteron-np-diff} \\
-    g_A &= \frac{d_{\mathrm{out}}(E)}{d_{\mathrm{in}}(\square)} + \frac{1}{d\,N_\varphi(3)} \;=\; \frac{5}{4} + \frac{1}{39} \;=\; \frac{199}{156} \;\approx\; 1.27564 \qquad (\text{PDG: } 1.2754), \label{eq:neutron-ga} \\
-    N_{\mathrm{open}}(\mu) &= |V_{O_2}(3)|\bigl(N_{\mathrm{ring}}(3) - N_\varphi(3)\bigr) \;=\; 12 \times 499 \;=\; 5\,988, \qquad
-    N_{\mathrm{open}}(n) \;=\; \frac{N_{\mathrm{HB}}(3)\bigl(|V_{O_2}(3)| - 1\bigr)}{|V_{O_2}(3)|} \;=\; \frac{231}{4}. \label{eq:weak-open-channels}
-  \end{align}
-  In the bosonic and hadron sectors, the tree-level Weinberg angle is $\sin^2\theta_W^{(0)} = d / N_\varphi(3) = 3/13$ ($\cos^2\theta_W^{(0)} = m_W^2/m_Z^2 = 10/13$, radiatively dressed at $M_Z$ to $3/13 + \alpha_{\mathrm{fs}}/16 \approx 0.231225$), the bare Higgs-to-VEV ratio is $m_H^{(\mathrm{bare})}/v = \kappa_{\mathrm{geom}}^2 = 1/2$, and the hadron multiplet dimensions are the baryon octet $N_{\mathrm{tri}}(3) = 8$, baryon decuplet $|V_{O_2}(3)| - 2 = 10$ ($8 + 10 = 18 = Z(\mathrm{Ar})$), and meson nonet $\mathrm{mod\_bits}(3) = 9$.
+ each of the \gls{symb:auto:m92d322b1} vertices of \gls{symb:K3} transfers one packing quantum \gls{symb:auto:mc646dba5} to the shell, reducing the isoscalar nucleon spin sum to \gls{symb:auto:md47f329a} and yielding the exact magnetic moments (in nuclear magnetons \gls{symb:auto:m400c4f53}), neutron–proton mass difference, axial coupling \gls{symb:auto:md3e02130}, and open decay channel counts:
+ \begin{align}
+ \frac{\mu_p}{\mu_N} &= d - d_{\mathrm{out}}(E)\,\delta_{\mathrm{pack}} \;=\; 3 - \frac{5}{24} \;=\; \frac{67}{24} \;\approx\; +2.7917 \qquad (\text{PDG: } +2.7928), \label{eq:proton-mag-moment} \\
+ \frac{\mu_n}{\mu_N} &= -2 + 2\,\delta_{\mathrm{pack}} \;=\; -2 + \frac{2}{24} \;=\; -\frac{23}{12} \;\approx\; -1.9167 \qquad (\text{PDG: } -1.9130), \label{eq:neutron-mag-moment} \\
+ \frac{\mu_p + \mu_n}{\mu_N} &= 1 - d\,\delta_{\mathrm{pack}} \;=\; \frac{7}{8} \;=\; 0.8750, \qquad
+ \frac{m_n - m_p}{m_e} \;=\; 2\left(\frac{\mathrm{mod\_bits}(3)}{N_{\mathrm{tri}}(3)}\right)^2 \;=\; \frac{81}{32} \;=\; 2.53125, \label{eq:deuteron-np-diff} \\
+ g_A &= \frac{d_{\mathrm{out}}(E)}{d_{\mathrm{in}}(\square)} + \frac{1}{d\,N_\varphi(3)} \;=\; \frac{5}{4} + \frac{1}{39} \;=\; \frac{199}{156} \;\approx\; 1.27564 \qquad (\text{PDG: } 1.2754), \label{eq:neutron-ga} \\
+ N_{\mathrm{open}}(\mu) &= |V_{O_2}(3)|\bigl(N_{\mathrm{ring}}(3) - N_\varphi(3)\bigr) \;=\; 12 \times 499 \;=\; 5\,988, \qquad
+ N_{\mathrm{open}}(n) \;=\; \frac{N_{\mathrm{HB}}(3)\bigl(|V_{O_2}(3)| - 1\bigr)}{|V_{O_2}(3)|} \;=\; \frac{231}{4}. \label{eq:weak-open-channels}
+ \end{align}
+ In the bosonic and hadron sectors, the tree-level Weinberg angle is \gls{symb:auto:mc8d91610} (\gls{symb:auto:mc465815f}, radiatively dressed at \gls{symb:auto:m3e3ff34a} to \gls{symb:auto:m9b955494}), the bare Higgs-to-VEV ratio is \gls{symb:auto:m71ec0a6f}, and the hadron multiplet dimensions are the baryon octet \gls{symb:auto:md3ee78cc}, baryon decuplet \gls{symb:auto:md861f61c} (\gls{symb:auto:mdf0b237b}), and meson nonet \gls{symb:auto:m1ff13563}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In item~(1), for $f(g) = 1 + \sqrt{2}\cos(2\pi g/3 + \delta_0)$ across $g \in \{0, 1, 2\}$, the trigonometric identities $\sum_{g=0}^2 \cos(2\pi g/3 + \delta_0) = 0$ and $\sum_{g=0}^2 \cos^2(2\pi g/3 + \delta_0) = 3/2$ give $\sum_{g=0}^2 f(g) = 3$ and $\sum_{g=0}^2 f(g)^2 = 3 + 2\cdot(3/2) = 6$, so $\sum f(g)^2 / (\sum f(g))^2 = 6 / 9 = 2/3$, proving~\eqref{eq:koide-two-thirds} independently of $\delta_0$. Dividing the layer counts $(4, 7, 2)$ from Theorem~\ref{thm:electron-rotor-complete-quantization}(1) by $N_\varphi(3) = 13$ and $S_3(3) = 10\cdot 3^2 + 2 = 92$ yields~\eqref{eq:pmns-angles-exact}.
+In item~(1), for \gls{symb:auto:mf561eabb} across \gls{symb:auto:m14ee9c27}, the trigonometric identities \gls{symb:auto:mea1eeb7d} and \gls{symb:auto:mc0f77364} give \gls{symb:auto:m474c6d8f} and \gls{symb:auto:md72b59aa}, so \gls{symb:auto:m0f084617}, proving~\eqref{eq:koide-two-thirds} independently of \gls{symb:auto:mfe0c4dec}. Dividing the layer counts \gls{symb:auto:md8d155a0} from Theorem~\ref{thm:electron-rotor-complete-quantization}(1) by \gls{symb:auto:md81e0afd} and \gls{symb:auto:mdb43cdf2} yields~\eqref{eq:pmns-angles-exact}.
 
-In item~(2), $4^2 + 9^2 = 16 + 81 = 97 = \widehat{M}(3)$, and reducing $(5\times 7)/(12\times 13) = 35/156$, $10/12 = 5/6$, $(4 + 9i)/(2\times 13) = (4+9i)/26$, and $(9/26)\times(5/8) = 45/208$ establishes~\eqref{eq:quark-ud-97}--\eqref{eq:ckm-wolfenstein-exact}. In item~(3), $3 - 5/24 = 67/24$, $-2 + 2/24 = -23/12$, $67/24 - 46/24 = 21/24 = 7/8$, $2\times 81/64 = 81/32$, $5/4 + 1/39 = 199/156$, $12\times(512 - 13) = 5\,988$, and $(63\times 11)/12 = 231/4$ establish~\eqref{eq:proton-mag-moment}--\eqref{eq:weak-open-channels}.
+In item~(2), \gls{symb:auto:mc03c3943}, and reducing \gls{symb:auto:mc11fa648}, \gls{symb:auto:m055f8ab8}, \gls{symb:auto:mb64f5756}, and \gls{symb:auto:mbe0fae7f} establishes~\eqref{eq:quark-ud-97}--\eqref{eq:ckm-wolfenstein-exact}. In item~(3), \gls{symb:auto:m3f8dbfdc}, \gls{symb:auto:mdcdcc92b}, \gls{symb:auto:m50ccb1fd}, \gls{symb:auto:m268c525c}, \gls{symb:auto:m64d10ff2}, \gls{symb:auto:m3841c059}, and \gls{symb:auto:m31b12a5a} establish~\eqref{eq:proton-mag-moment}--\eqref{eq:weak-open-channels}.
 \end{proof}
 
-\begin{theorem}[Floors~3--8 Complete Ascent: Hydrogen Atom, Gravitation Without Singularities or Dark Matter, Periodic Table and Superheavy Island $N=184$, $587\times$ Catalysis, Cooper Pairing, Molecular Biophysics, and Silicon Quantum Photovoltaics]
+\begin{theorem}[Floors~3--8 Complete Ascent: Hydrogen Atom]
 \label{thm:floors-3-to-8-complete-ascent}
-Ascending from the nucleonic scale to macroscopic matter and living systems, the following closed operator laws hold (\texttt{no\_dark\_matter\_and\_vacuum\_holonomy\_halo}, \texttt{generative\_periodic\_table\_feynman\_core\_limits\_and\_end\_to\_end\_dna\_genesis}, \texttt{superheavy\_synthesis\_recipes\_and\_uranium\_shell\_transfer\_to\_island\_184}, \texttt{coherent\_cuboctahedron\_barrier\_collapse\_587x}, \texttt{generative\_materials\_cooper\_pairing\_and\_superconductor\_shells\_operator}, \texttt{universal\_cosmobiology\_three\_planetary\_windows\_operator}, \texttt{closed\_form\_organism\_genesis\_in\_environment\_operator}):
+Ascending from the nucleonic scale to macroscopic matter and living systems, the following closed operator laws hold:
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item \textbf{Infrared $\alpha_{\mathrm{fs}}$-ladder, Hydrogen atom binding energy ($k = 9$), and link-speed entanglement ($c_0 = \sqrt{2}c$):}
-  successive powers of $\alpha_{\mathrm{fs}}$ link the Planck cell to the electroweak scale $v \propto \alpha_{\mathrm{fs}}^8$, the proton Compton step $N_p \propto \alpha_{\mathrm{fs}}^{-9}$, the electron Compton step $N_c \propto 13\,\alpha_{\mathrm{fs}}^{-10}$, and the Hydrogen first Bohr radius $N_{a0} = \mathrm{round}(N_c / \alpha_{\mathrm{fs}}) \propto \alpha_{\mathrm{fs}}^{-11}$ with ground-state binding energy
-  \begin{equation}
-    \label{eq:hydrogen-binding-energy}
-    \frac{\mathrm{BE}_{\mathrm{H}}}{E_0} \;=\; \frac{\alpha_{\mathrm{fs}}}{2\,\kappa_{\mathrm{geom}}\,N_{a0}} \;\approx\; \frac{1}{2\,\widehat{M}(3)\,N_{a0}} \qquad (\mathrm{BE}_{\mathrm{H}} \approx 13.667\text{ eV}).
-  \end{equation}
-  Along the diagonal edges of $O_2(3)$ of length $|e|_2 = \sqrt{2}\,h_L$, phase holonomy propagates at the link ceiling $c_0 = \sqrt{2}\,c$ ($(c_0/c)^2 = d - 1 = 2$), enforcing the quantum Tsirelson correlation bound $2\sqrt{2}$, critical Bohm hydrodynamic Mach number $\mathrm{Ma}_{\mathrm{crit}} = \sqrt{2}$, and minimum shear-viscosity-to-entropy ratio $(\eta/s)_{\min} = \Delta\varphi_{\mathrm{disc}}(3)/N_{\mathrm{ring}}(3) = 41/512$.
+\item \textbf{Infrared \gls{symb:auto:alphaFs}-ladder, Hydrogen atom binding energy (\gls{symb:auto:m1f006031}), and link-speed entanglement (\gls{symb:auto:mc57413b0}):}
+ successive powers of \gls{symb:auto:alphaFs} link the Planck cell to the electroweak scale \gls{symb:auto:m997fc07a}, the proton Compton step \gls{symb:auto:me32d7450}, the electron Compton step \gls{symb:auto:mbe9ea6df}, and the Hydrogen first Bohr radius \gls{symb:auto:m44c54ff0} with ground-state binding energy
+ \begin{equation}
+ \label{eq:hydrogen-binding-energy}
+ \frac{\mathrm{BE}_{\mathrm{H}}}{E_0} \;=\; \frac{\alpha_{\mathrm{fs}}}{2\,\kappa_{\mathrm{geom}}\,N_{a0}} \;\approx\; \frac{1}{2\,\widehat{M}(3)\,N_{a0}} \qquad (\mathrm{BE}_{\mathrm{H}} \approx 13.667\text{ eV}).
+ \end{equation}
+ Along the diagonal edges of \gls{symb:O2_3} of length \gls{symb:auto:m8f9baf11}, phase holonomy propagates at the link ceiling \gls{symb:auto:mb594d8f8} (\gls{symb:auto:m7b989009}), enforcing the quantum Tsirelson correlation bound \gls{symb:auto:m5b9c82ac}, critical Bohm hydrodynamic Mach number \gls{symb:auto:me6ad5525}, and minimum shear-viscosity-to-entropy ratio \gls{symb:auto:m0aaeb580}.
 
-\item \textbf{Refractive gravitation without $1/0$ singularities ($D_{\max} = 833\varepsilon$), Gauss--Green compression series, cavitated hypernuclei, neutron-pasta phases, and Voronoi $16/3$ halo without dark matter (\texttt{shell\_compression\_gauss\_flux\_limit\_and\_pauli\_rebound\_operator}, \texttt{gauss\_green\_compression\_series\_denominators\_and\_rational\_bounds}, \texttt{post\_island\_cavitated\_hypernuclei\_neutron\_pasta\_and\_nonsingular\_black\_hole\_core}):}
-  the local gate impedance $D(\mathbf{x}) = \varepsilon(3) + Q_\square(3)\mu(\mathbf{x})^2 + \mu(\mathbf{x})\sum_{e\in O_2(3)}\mu(\mathbf{x}+e)\mathcal{C}_3(\Delta\varphi_e)$ is bounded for all states between the vacuum floor $\varepsilon(3) = K_P(3) Q_\square(3) = 8\,192$ and the Pauli stasis ceiling
-  \begin{equation}
-    \label{eq:pauli-stasis-ceiling-833}
-    D_{\max}(3) \;=\; \bigl(1 + N_\varphi(3)\,K_P(3)\bigr)\,\varepsilon(3) \;=\; (1 + 13\times 64)\times 8\,192 \;=\; 833\,\varepsilon(3) \;=\; 6\,823\,936,
-  \end{equation}
-  where $833 = 7^2\times 17$, while at the Pauli horizon $\Delta\varphi = 256$ ($\Phi_{\mathrm{Pauli}} = 6\times 41 + 10$) radial current vanishes ($\mathcal{S}_3(256) = 0$) and the bit-reversible Verlet step preserves all information without loss (resolving the Hawking information paradox and eliminating $1/0$ curvature singularities). The Gauss inter-sphere edge count between spheres $k-1$ and $k$ is $E(k-1\leftrightarrow k) = 12(k^3 - (k-1)^3)$ ($\sum_{k=1}^K E(k-1\leftrightarrow k) = 12 K^3$), generating the seven canonical Gauss--Green shell-compression denominators $m^3 - (m-1)^3 \in \{1, 7, 19, 37, 61, 91, 127 = Q_\square - 1\}$ for $m = 1,\dots,7$. Above the central-node cavitation threshold $Z_{\mathrm{Dirac}}^{(k=0)} = 3\times 41 = 123$ ($u_0 \equiv 0$), the hollow first sphere $S_1$ remains stable up to $Z_{\mathrm{hollow},S_1} = 10\times 3^3 = 270 = \Phi_{\mathrm{Pauli}} + Z(\mathrm{Si})$, the fourth sphere is $S_4(3) = 2\times 3^4 = 162 = 2\times 9^2$, and under external gravitational confinement a neutron-star crust traverses the three topological ``nuclear pasta'' phases ($\chi_{\mathrm{2D}} = 2$ ``gnocchi'' $\to \chi_{\mathrm{2D}} = 0$ ``spaghetti'' $\to \chi_{\mathrm{2D}} = 41$ $6$-layer ``lasagna'' with $V = 42, E = 147$). The ratio of the $2^{d_{\mathrm{in}}(\square)} = 16$ boolean face states to the $d = 3$ spatial axes yields the vacuum Voronoi holonomy halo ratio and total-to-baryonic matter ratio without dark-matter particles:
-  \begin{equation}
-    \label{eq:voronoi-halo-16-3}
-    \frac{\Omega_{\mathrm{halo}}}{\Omega_b} \;=\; \frac{2^{d_{\mathrm{in}}(\square)}}{d} \;=\; \frac{16}{3} \;\approx\; 5.333, \qquad
-    \frac{\Omega_{\mathrm{halo}} + \Omega_b}{\Omega_b} \;=\; \frac{16 + 3}{3} \;=\; \frac{19}{3} \;=\; \frac{N_\varphi(3) + N_{\mathrm{sq}}(3)}{d}.
-  \end{equation}
+\item \textbf{Refractive gravitation without \gls{symb:auto:m940549e9} singularities (\gls{symb:auto:ma3a1700c}), Gauss--Green compression series, cavitated hypernuclei, neutron-pasta phases, and Voronoi \gls{symb:auto:mb2ff430d} halo without dark matter:}
+ the local gate impedance \gls{symb:auto:ma5a98948} is bounded for all states between the vacuum floor \gls{symb:auto:m394c10e5} and the Pauli stasis ceiling
+ \begin{equation}
+ \label{eq:pauli-stasis-ceiling-833}
+ D_{\max}(3) \;=\; \bigl(1 + N_\varphi(3)\,K_P(3)\bigr)\,\varepsilon(3) \;=\; (1 + 13\times 64)\times 8\,192 \;=\; 833\,\varepsilon(3) \;=\; 6\,823\,936,
+ \end{equation}
+ where \gls{symb:auto:m1e050187}, while at the Pauli horizon \gls{symb:auto:md93de861} (\gls{symb:auto:m00982da9}) radial current vanishes (\gls{symb:auto:me55dd786}) and the bit-reversible Verlet step preserves all information without loss (resolving the Hawking information paradox and eliminating \gls{symb:auto:m940549e9} curvature singularities). The Gauss inter-sphere edge count between spheres \gls{symb:auto:m4136a771} and \gls{symb:auto:m13fbd79c} is \gls{symb:auto:ma393c5f3} (\gls{symb:auto:m2a73dff2}), generating the seven canonical Gauss--Green shell-compression denominators \gls{symb:auto:m2609d326} for \gls{symb:auto:m8a6833ee}. Above the central-node cavitation threshold \gls{symb:auto:m7805e89a} (\gls{symb:auto:mcfc3f0aa}), the hollow first sphere \gls{symb:S1} remains stable up to \gls{symb:auto:m82fcda88}, the fourth sphere is \gls{symb:auto:m813e2944}, and under external gravitational confinement a neutron-star crust traverses the three topological ``nuclear pasta'' phases (\gls{symb:auto:m5776ee12} ``gnocchi'' \gls{symb:auto:mf9148913} ``spaghetti'' \gls{symb:auto:meeb3e1f3} 6-layer ``lasagna'' with \gls{symb:auto:ma7ee91e6}). The ratio of the \gls{symb:auto:m35d61e59} boolean face states to the \gls{symb:auto:m92d322b1} spatial axes yields the vacuum Voronoi holonomy halo ratio and total-to-baryonic matter ratio without dark-matter particles:
+ \begin{equation}
+ \label{eq:voronoi-halo-16-3}
+ \frac{\Omega_{\mathrm{halo}}}{\Omega_b} \;=\; \frac{2^{d_{\mathrm{in}}(\square)}}{d} \;=\; \frac{16}{3} \;\approx\; 5.333, \qquad
+ \frac{\Omega_{\mathrm{halo}} + \Omega_b}{\Omega_b} \;=\; \frac{16 + 3}{3} \;=\; \frac{19}{3} \;=\; \frac{N_\varphi(3) + N_{\mathrm{sq}}(3)}{d}.
+ \end{equation}
 
-\item \textbf{Periodic Table through Period~8, four physical termination limits, two-shell Uranium transfer to the Island of Stability $N = 184$, complete Planetogenesis law across all 6 disk zones, $587\times$ catalysis, and Cooper-pair $2e$ revival (\texttt{planetogenesis\_all\_planetary\_cores\_and\_mantle\_invariants\_operator}):}
-  subshell capacities $(s, p, d, f) = (2, 6, 10, 14)$ and Madelung period lengths $L_p = 2\lfloor(p+2)/2\rfloor^2$ generate the noble-gas closures $Z \in \{2, 10, 18, 36, 54, 86 = 6\cdot 13 + 8, 118\}$, the $19 = 2 + 14 + 3 = N_\varphi + N_{\mathrm{sq}}$ Period-8 elements up to the Feynman limit, and the strict hierarchy of physical termination limits of the Periodic Table:
-  \begin{equation}
-    \label{eq:periodic-table-limits-chain}
-    Z(\mathrm{Pb})=82 < Z(\mathrm{U})=92 < Z(\mathrm{Fl})=114 < Z(\mathrm{Og})=118 < Z(\mathrm{Ubn})=120 < Z_{\mathrm{Dirac}}^{(0)}=123 < Z_{\mathrm{fiss}}=126 < Z_{\mathrm{Feyn}}=137 < Z_{\mathrm{QED}}=172..173 < N_{\mathrm{island}}=184.
-  \end{equation}
-  Hot-fusion synthesis of $Z = 119$ ($\mathrm{Uue}$) and $Z = 120$ ($\mathrm{Ubn}$) proceeds via $\mathrm{Ti}_{22}+\mathrm{Bk}_{97}=119$, $\mathrm{V}_{23}+\mathrm{Cm}_{96}=119$, $\mathrm{Ti}_{22}+\mathrm{Cf}_{98}=120$, $\mathrm{Cr}_{24}+\mathrm{Cm}_{96}=120$, $\mathrm{Fe}_{26}+\mathrm{Pu}_{94}=120$, while in a two-uranium collision $^{238}_{92}\mathrm{U}_{146} + {}^{238}_{92}\mathrm{U}_{146}$ ($Z(\mathrm{U}) = 92 = S_3(3)$, $N(\mathrm{U}) = 146 = S_1 + S_2 + S_3 = 147 - 1$) peeling off the two inner neutron spheres $2(S_1 + S_2) = 2\times 54 = 2 Z(\mathrm{Xe})$ leaves the exact magic island neutron count $2 S_3(3) = 184 = N_{\mathrm{island}}$ for the doubly-magic peaks $^{298}_{114}\mathrm{Fl}_{184}$, $^{304}_{120}\mathrm{Ubn}_{184}$, and $^{310}_{126}\mathrm{Ubh}_{184}$.
+\item \textbf{Periodic Table through Period~8, four physical termination limits, two-shell Uranium transfer to the Island of Stability \gls{symb:auto:mc013c913}, complete Planetogenesis law across all 6 disk zones, \gls{symb:auto:mc8dd3db8} catalysis, and Cooper-pair \gls{symb:auto:m9d782183} revival:}
+ subshell capacities \gls{symb:auto:m788b48fa} and Madelung period lengths \gls{symb:auto:m0aae89a4} generate the noble-gas closures \gls{symb:auto:ma14a3eee}, the \gls{symb:auto:md18cd1a9} Period-8 elements up to the Feynman limit, and the strict hierarchy of physical termination limits of the Periodic Table:
+ \begin{equation}
+ \label{eq:periodic-table-limits-chain}
+ Z(\mathrm{Pb})=82 < Z(\mathrm{U})=92 < Z(\mathrm{Fl})=114 < Z(\mathrm{Og})=118 < Z(\mathrm{Ubn})=120 < Z_{\mathrm{Dirac}}^{(0)}=123 < Z_{\mathrm{fiss}}=126 < Z_{\mathrm{Feyn}}=137 < Z_{\mathrm{QED}}=172..173 < N_{\mathrm{island}}=184.
+ \end{equation}
+ Hot-fusion synthesis of \gls{symb:auto:m41847176} (\gls{symb:auto:md02c1c47}) and \gls{symb:auto:meb215662} (\gls{symb:auto:m51f0ccef}) proceeds via \gls{symb:auto:m6c786056}, \gls{symb:auto:m857add52}, \gls{symb:auto:m49b8253f}, \gls{symb:auto:m85f5cf6a}, \gls{symb:auto:m77c20cea}, while in a two-uranium collision \gls{symb:auto:mc4e28567} (\gls{symb:auto:mad09eb3b}, \gls{symb:auto:ma32b0cfe}) peeling off the two inner neutron spheres \gls{symb:auto:md50cc84b} leaves the exact magic island neutron count \gls{symb:auto:macf41dae} for the doubly-magic peaks \gls{symb:auto:md039cdab}, \gls{symb:auto:m861b7eaf}, and \gls{symb:auto:m570d71ac}.
 
-  In a protoplanetary disk, the planetogenesis operator classifies all $6$ condensation zones of planetary cores and mantles by closed cuboctahedron shells: (I)~gas giants and brown dwarfs: $Z(\mathrm{H+He}) = 3 = d$, $Z(\mathrm{Li+B}) = 3 + 5 = 8 = Z(\mathrm{O})$; (II)~superionic ice giants and cryogenic ices: $Z(\mathrm{CH_4}) = Z(\mathrm{NH_3}) = Z(\mathrm{H_2O}) = 10 = Z(\mathrm{Ne})$ and $Z(\mathrm{N_2}) = Z(\mathrm{CO}) = 14 = Z(\mathrm{Si})$; (III)~carbide exoplanets: $Z(\mathrm{SiC}) = 14 + 6 = 20 = Z(\mathrm{Ca})$; (IV)~iron--nickel cores and silicate mantle differentiation: $Z(\mathrm{Fe}) = 26 = 2 N_\varphi(3) = Z(\mathrm{Mg}) + Z(\mathrm{Si}) = 2 Z(\mathrm{Al})$ and $Z(\mathrm{Ni}) = 28 = 2 Z(\mathrm{Si}) = Z(\mathrm{Mg}) + Z(\mathrm{S})$; (V)~eutectic sulfide/silicide cores and deep-mantle carbonates on the second sphere $S_2(3) = 42$: $Z(\mathrm{FeS}) = Z(\mathrm{NiSi}) = Z(\mathrm{MgCO_3}) = 42 = Z(\mathrm{Mo})$; (VI)~refractory corundum cores, perovskite mantle, and chondritic olivine: $Z(\mathrm{MgSiO_3}) = Z(\mathrm{Al_2O_3}) = 50$ (magic shell $50$), $Z(\mathrm{Mg_2SiO_4}) = 50 + 20 = 70 = K_P(3) + 6$, and the radiogenic geodynamo engine $^{238}_{92}\mathrm{U}_{146} \to {}^{208}_{82}\mathrm{Pb}_{126}$ ($Z(\mathrm{Pb}) = 2\times 41 = 82$, $N(\mathrm{Pb}) = 2\times 63 = 126$, $A(\mathrm{Pb}) = 2\times 8\times 13 = 208$). Phase-locking all $12$ beams of $O_2(3)$ at $A_{\mathrm{coh}}(3) = 139$ ($\mathcal{C}_3(139) = -11$) collapses the barrier impedance by
-  \begin{equation}
-    \label{eq:barrier-collapse-587}
-    \left\lfloor\frac{D_{\max}(3)}{D_{\mathrm{coh}}(3)}\right\rfloor \;=\; \left\lfloor\frac{6\,823\,936}{11\,616}\right\rfloor \;=\; 587 \;=\; 512 + 3\times 5^2,
-  \end{equation}
-  while a spin-singlet Cooper pair $2e$ achieves full Aharonov--Bohm revival $\mathcal{C}_3(2\times 256) = +128$ at the Pauli half-turn $\Phi_{\mathrm{Pauli}} = 256$ with superconductor shell closures $Z(\mathrm{TiNi}) = 50$, $Z(\mathrm{MgB_2}) = 22$, $Z(\mathrm{CuO_2}) = 45$, $Z(\mathrm{CaCuO_2}) = 65$, and $Z(\mathrm{FeS}) = 42$.
+ In a protoplanetary disk, the planetogenesis operator classifies all 6 condensation zones of planetary cores and mantles by closed cuboctahedron shells: (I)~gas giants and brown dwarfs: \gls{symb:auto:m79a96819}, \gls{symb:auto:mf99c9265}; (II)~superionic ice giants and cryogenic ices: \gls{symb:auto:md080fa41} and \gls{symb:auto:m3a4ee8fa}; (III)~carbide exoplanets: \gls{symb:auto:m488eb5e3}; (IV)~iron--nickel cores and silicate mantle differentiation: \gls{symb:auto:m80ca4072} and \gls{symb:auto:m1f0fb71a}; (V)~eutectic sulfide/silicide cores and deep-mantle carbonates on the second sphere \gls{symb:auto:ma487c7f7}: \gls{symb:auto:m8a836983}; (VI)~refractory corundum cores, perovskite mantle, and chondritic olivine: \gls{symb:auto:mce36860a} (magic shell 50), \gls{symb:auto:m2d083bdb}, and the radiogenic geodynamo engine \gls{symb:auto:m1bd8f183} (\gls{symb:auto:m627ce98b}, \gls{symb:auto:m5ed6d83b}, \gls{symb:auto:m12781795}). Phase-locking all 12 beams of \gls{symb:O2_3} at \gls{symb:auto:mbb658f1d} (\gls{symb:auto:m883f1825}) collapses the barrier impedance by
+ \begin{equation}
+ \label{eq:barrier-collapse-587}
+ \left\lfloor\frac{D_{\max}(3)}{D_{\mathrm{coh}}(3)}\right\rfloor \;=\; \left\lfloor\frac{6\,823\,936}{11\,616}\right\rfloor \;=\; 587 \;=\; 512 + 3\times 5^2,
+ \end{equation}
+ while a spin-singlet Cooper pair \gls{symb:auto:m9d782183} achieves full Aharonov--Bohm revival \gls{symb:auto:m59afe378} at the Pauli half-turn \gls{symb:auto:m59cb1192} with superconductor shell closures \gls{symb:auto:m0a1dff0f}, \gls{symb:auto:m97fd686a}, \gls{symb:auto:mc9d1ea22}, \gls{symb:auto:mc8d904e7}, and \gls{symb:auto:m087c5d7a}.
 
-\item \textbf{Universal cosmobiology across three planetary windows ($441 : 126 : 63 = 7 : 2 : 1$), autonomous discovery of 6 bio-metals, 400-junction DNA frame protection, end-to-end ``phenotype $\to$ DNA $\to$ protein $\to$ organ'' compiler, multi-regime allometry, cortical column, cross-floor shell isomorphism, and silicon photovoltaics ($120 + 8 = 128$):}
-  the hydrogen-bond divisor $N_{\mathrm{HB}}(3) = K_P(3) - 1 = 63 = 7\times 9$ defines three planetary life windows $m_{\mathrm{env}} \in \{-1, 0, +1\}$ with photon resonance steps $(7 N_{\mathrm{HB}}, 2 N_{\mathrm{HB}}, 1 N_{\mathrm{HB}}) = (441 = 3\times 147, 126, 63) = 7 : 2 : 1$ and membrane thicknesses $(32, 72 = B_2(3), 84 = 2 S_2(3))$; the peptide link closes $Z(\mathrm{CN}) = 13 = N_\varphi(3)$, the silazane link closes $Z(\mathrm{SiN}) = 21 = S_2(3)/2$, and the $\{111\}$ aromatic rings of benzene and borazine close the second sphere $Z(\mathrm{C_6H_6}) = Z(\mathrm{B_3N_3H_6}) = 42 = S_2(3)$. The operator \texttt{discoverBioMetalInCageOp} autonomously discovers the six metalloenzyme cofactor metals across the Periodic Table by closing the coordination cages of tetrapyrrole $Z(\mathrm{N_4}) = 28$, hexahistidine $Z(\mathrm{N_6}) = 42$, and tetrathiolate $Z(\mathrm{S_4}) = 64$: magnesium $\mathrm{Mg}_{12}$ in chlorophyll ($\mathrm{MgN_4} = 40 = \Delta\varphi_{\mathrm{disc}} - 1$), cobalt $\mathrm{Co}_{27}$ in vitamin $\mathrm{B}_{12}$ ($\mathrm{CoN_4} = 55 = B_2(3)$), nickel $\mathrm{Ni}_{28}$ in coenzyme $\mathrm{F}_{430}$ ($\mathrm{NiN_4} = 56 = 2\times 28$, as well as cryogenic $\mathrm{C_2H_2 + Ni} = 14 + 28 = 42 = S_2$ and thermophilic $\mathrm{NiS_4} = 92 = S_3$), iron $\mathrm{Fe}_{26}$ in oxyhemoglobin ($\mathrm{FeN_4O_2} = 70 = 64 + 6$) and respiratory clusters ($\mathrm{FeS} = 42 = S_2$), zinc $\mathrm{Zn}_{30}$ in transcription zinc fingers ($\mathrm{ZnS_2N_2} = 76 = 64 + 12$), and molybdenum $\mathrm{Mo}_{42}$ in hyperthermophilic centers ($\mathrm{MoS_4} = 106 = 64 + 42$).
+\item \textbf{Universal cosmobiology across three planetary windows (\gls{symb:auto:mb676f879}), autonomous discovery of 6 bio-metals, 400-junction DNA frame protection, end-to-end ``phenotype \gls{symb:auto:mc13147a1} DNA \gls{symb:auto:mc13147a1} protein \gls{symb:auto:mc13147a1} organ'' compiler, multi-regime allometry, cortical column, cross-floor shell isomorphism, and silicon photovoltaics (\gls{symb:auto:m2a74babd}):}
+ the hydrogen-bond divisor \gls{symb:auto:m175f3928} defines three planetary life windows \gls{symb:auto:m7684136e} with photon resonance steps \gls{symb:auto:m2e27290f} and membrane thicknesses \gls{symb:auto:m87359039}; the peptide link closes \gls{symb:auto:mf6e20cba}, the silazane link closes \gls{symb:auto:m3d1e8ae0}, and the \gls{symb:auto:m1778cd99} aromatic rings of benzene and borazine close the second sphere \gls{symb:auto:m43df0c2b}. The operator \texttt{discoverBioMetalInCageOp} autonomously discovers the six metalloenzyme cofactor metals across the Periodic Table by closing the coordination cages of tetrapyrrole \gls{symb:auto:m440f638c}, hexahistidine \gls{symb:auto:m081c5279}, and tetrathiolate \gls{symb:auto:me625fab6}: magnesium \gls{symb:auto:md6f79e05} in chlorophyll (\gls{symb:auto:me5cb1c94}), cobalt \gls{symb:auto:m3ccfe8b3} in vitamin \gls{symb:auto:m51c4bcaa} (\gls{symb:auto:m426a8837}), nickel \gls{symb:auto:mfeb0ce88} in coenzyme \gls{symb:auto:mc6e7b0ec} (\gls{symb:auto:m3a07c9e5}, as well as cryogenic \gls{symb:auto:mdd769964} and thermophilic \gls{symb:auto:m45c2a587}), iron \gls{symb:auto:mfd1c2878} in oxyhemoglobin (\gls{symb:auto:m651b3e2a}) and respiratory clusters (\gls{symb:auto:m5e852b28}), zinc \gls{symb:auto:ma4f95574} in transcription zinc fingers (\gls{symb:auto:mc8a76b74}), and molybdenum \gls{symb:auto:me2662aaf} in hyperthermophilic centers (\gls{symb:auto:m97542739}).
 
-  All $20$ canonical keto-parity amino-acid triplet codons invert on $\mathbb{Z}_4^3$ ($4^3 = 64 \to 20 + 1$, nucleosome wrap $147\text{ bp}$), all $20\times 20 = 400$ codon junctions are immune to out-of-frame $\mathrm{ATG}$ start codons, cotranslational protein folding across $K_4$ slots runs in linear time $\le 3L = O(L) \in \mathbf{P}$, and \texttt{compilePhenotypeToDnaSequenceOp} compiles a target organ topology $\chi_{\mathrm{target}} \in \{2, 0, 41\}$ into a 6-nucleotide DNA sequence that translates into protein and folds the 3D tissue across all three planetary windows (with reversible therapeutic redifferentiation via counter-phase Markov-blanket streams and $\mathrm{CpG} \leftrightarrow \mathrm{TpG}$ epigenetic reset). Metabolic allometry exponents $(k - 1)/k$ at transport branching rank $k \in \{3, 4, 5\}$ yield the Rubner ($2/3$), Kleiber ($3/4$), and avian ($4/5$) regimes, while the $6$-layer neocortical column ($V = S_2(3) = 42$, $E = V_{O_2}(3,3) = 147$, $\chi = E - V - K_P(3) = 147 - 42 - 64 = 41 = \Delta\varphi_{\mathrm{disc}}(3)$) triples ($\times d = 3$) the homeostatic lifetime cycle budget (\texttt{corticalLongevityMultiplierOp}). Meanwhile, the six canonical cuboctahedron invariants $\{2, 8, 26, 41, 42, 147\}$ link the quantum, nuclear, planetary, and biological floors by a universal shell isomorphism (\texttt{cross\_floor\_shell\_closure\_isomorphism\_operator}), and in singlet-fission silicon photovoltaics pairing tetracene ($Z = 120$) with a coordinate-octet bridge ($Z = 8$) locks onto the quarter-turn saddle $120 + 8 = 128 = Q_\square(3)$, splitting a $441\text{ nm}$ blue photon into two $882\text{ nm}$ triplets ($1^4 + 5^4 + 4^4 = 882$) inside the zero-heat Heisenberg corridor $|\Delta\varphi| \le 40 < 41$.
+ All 20 canonical keto-parity amino-acid triplet codons invert on \gls{symb:auto:ma86220e7} (\gls{symb:auto:m7f28718c}, nucleosome wrap \gls{symb:auto:me3d7cbaa}), all \gls{symb:auto:ma568e147} codon junctions are immune to out-of-frame \gls{symb:auto:me5ec662b} start codons, cotranslational protein folding across \gls{symb:K4} slots runs in linear time \gls{symb:auto:m169adbff}, and \texttt{compilePhenotypeToDnaSequenceOp} compiles a target organ topology \gls{symb:auto:m843dd981} into a 6-nucleotide DNA sequence that translates into protein and folds the 3D tissue across all three planetary windows (with reversible therapeutic redifferentiation via counter-phase Markov-blanket streams and \gls{symb:auto:ma9468318} epigenetic reset). Metabolic allometry exponents \gls{symb:auto:m9789a4e3} at transport branching rank \gls{symb:auto:m8c6ac35e} yield the Rubner (\gls{symb:auto:ma8792c02}), Kleiber (\gls{symb:auto:mcc80df1f}), and avian (\gls{symb:auto:mb298eb30}) regimes, while the 6-layer neocortical column (\gls{symb:auto:m421c3347}, \gls{symb:auto:m290b9ccc}, \gls{symb:auto:m745439e2}) triples (\gls{symb:auto:m5e224982}) the homeostatic lifetime cycle budget (\texttt{corticalLongevityMultiplierOp}). Meanwhile, the six canonical cuboctahedron invariants \gls{symb:auto:m0d5f2aba} link the quantum, nuclear, planetary, and biological floors by a universal shell isomorphism, and in singlet-fission silicon photovoltaics pairing tetracene (\gls{symb:auto:meb215662}) with a coordinate-octet bridge (\gls{symb:auto:m121ed875}) locks onto the quarter-turn saddle \gls{symb:auto:mca5aa501}, splitting a \gls{symb:auto:mff2d7966} blue photon into two \gls{symb:auto:mb8ba6cdd} triplets (\gls{symb:auto:m394804a9}) inside the zero-heat Heisenberg corridor \gls{symb:auto:md06fef8e}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In item~(1), virial balance on the lattice Coulomb potential $V(N) = -\alpha_{\mathrm{fs}} E_0 / (\kappa_{\mathrm{geom}} N)$ at orbit radius $N_{a0}$ gives $\mathrm{BE}_{\mathrm{H}} = \frac{1}{2}|V(N_{a0})| = \alpha_{\mathrm{fs}} E_0 / (2\kappa_{\mathrm{geom}} N_{a0})$. In item~(2), at maximum Pauli antiphase $\Delta\varphi_e = 256$ ($\mathcal{C}_3(256) = -128$) and $\mu = K_P(3) = 64$, the guarded gate denominator reaches $(1 + 13\times 64)\varepsilon(3) = 833\varepsilon(3) = 6\,823\,936$, while $2^4 / 3 = 16/3$ and $(16 + 3)/3 = 19/3 = (13 + 6)/3$. In item~(3), evaluating $D_{\mathrm{coh}}(3)$ at $\Delta\varphi_e = 139$ ($\mathcal{C}_3(139) = 128 - 139 = -11$) gives $D_{\mathrm{coh}}(3) = 8\,192 + 64^2(128 - 12\times 11) - 13\,184 = 11\,616$ and $\lfloor 6\,823\,936 / 11\,616\rfloor = 587$; for a Cooper pair, $\mathcal{C}_3(2\times 128) = \mathcal{C}_3(256) = -128$ and $\mathcal{C}_3(2\times 256) = \mathcal{C}_3(512) = \mathcal{C}_3(0) = +128$. In item~(4), $21^2 = 441 = 7\times 63$, $1 + 12 + 42 + 92 = 147$, $147 - 42 - 64 = 41$, $120 + 8 = 128$, and $1^4 + 5^4 + 4^4 = 1 + 625 + 256 = 882$.
+In item~(1), virial balance on the lattice Coulomb potential \gls{symb:auto:mcb197ca3} at orbit radius \gls{symb:auto:maee33e8d} gives \gls{symb:auto:mbd125d9a}. In item~(2), at maximum Pauli antiphase \gls{symb:auto:m5d4a0524} (\gls{symb:auto:m3cbd7114}) and \gls{symb:auto:m00efb8a1}, the guarded gate denominator reaches \gls{symb:auto:mdca7e9a7}, while \gls{symb:auto:madd1a530} and \gls{symb:auto:md8c9f56b}. In item~(3), evaluating \gls{symb:auto:m8cf344c1} at \gls{symb:auto:m2944a689} (\gls{symb:auto:m73d2b50c}) gives \gls{symb:auto:me56ac542} and \gls{symb:auto:m5e2d094c}; for a Cooper pair, \gls{symb:auto:mfd5ff96a} and \gls{symb:auto:m7eafe547}. In item~(4), \gls{symb:auto:m0a74381e}, \gls{symb:auto:m0dac86de}, \gls{symb:auto:m8006a913}, \gls{symb:auto:m2a74babd}, and \gls{symb:auto:m7545aa57}.
 \end{proof}
 
-\section{Two-Sorted Projection--Retraction Correspondence of Carriers \texorpdfstring{$\langle\mathcal{M},\mathcal{T}\rangle$}{<M,T>}: Three-Law Integer Newtonian Mechanics on \texorpdfstring{$O_2(3)\times\mathbb{Z}_{512}$}{O2(3) x Z512} and Five Consequences of Lattice Discreteness}
+\section{Two-Sorted Projection--Retraction Correspondence of Carriers \gls{symb:auto:m71ba06c5}: Three-Law Integer Newtonian Mechanics on \gls{symb:auto:m244a9a95} and Five Consequences of Lattice Discreteness}
 \label{sec:newtonian-homeomorphism}
 
-The central structural consequence of Theorems~\ref{thm:d3-uniqueness}--\ref{thm:sm-alpha} is that \textbf{all branches of fundamental physics, chemistry, molecular biology, and engineering reduce via the two-sorted projection--retraction correspondence of carriers $\langle\mathcal{M},\mathcal{T};\,\pi_{M\to T},\,\iota_{T\to M}\rangle$ to classic three-law Newtonian mechanics in exact integers on the cuboctahedral lattice $O_2(3)\times\mathbb{Z}_{512}$}:
+The central structural consequence of Theorems~\ref{thm:d3-uniqueness}--\ref{thm:sm-alpha} is that \textbf{all branches of fundamental physics, chemistry, molecular biology, and engineering reduce via the two-sorted projection--retraction correspondence of carriers \gls{symb:auto:m1fa6f097} to classic three-law Newtonian mechanics in exact integers on the cuboctahedral lattice \gls{symb:auto:m244a9a95}}:
 \begin{enumerate}[label=\textbf{Newton's Law \Roman*.},leftmargin=*]
-\item \textbf{Law of Inertia in the Sub-Threshold Gear Backlash ($|\Delta\varphi|\le 40 < 41 \implies \Phi_{\mathrm{rad}} = 0$):}
-  when net supra-threshold torque vanishes, $\Delta^2\varphi(t) = 0 \implies \Delta\varphi(t) = v_0 = \mathrm{const}$ and $\varphi(t) = \varphi_0 + v_0 t$ (\texttt{thm1}, \texttt{thm36}). Stationary atomic orbits, superconductivity, ballistic excitons, and reversible Channel-1 logic gates move by pure inertia without radiation or Landauer heat ($\hat{n}_E = 0$).
-\item \textbf{Symplectic Second-Order Dynamics with Variable Node Inertia ($\Delta^2\varphi = \lfloor N_{\mathrm{torque}}/D(\mathbf{x})\rfloor$):}
-  the unique time-reversible second-order update~\eqref{eq:verlet-law} is Newton's Second Law $a = \lfloor F/m\rfloor$ on $\mathbb{Z}_{512}$, where the node impedance $D(\mathbf{x})\in[8\,192,\; 833\times 8\,192]$ acts as local rotational inertia.
-\item \textbf{Action--Reaction Anti-Symmetry Across All 12 Cuboctahedral Shafts ($\mathcal{S}_3(-\Delta\varphi) = -\mathcal{S}_3(\Delta\varphi)$):}
-  by oddness of the sine projection (\texttt{odd\_holonomy\_current\_pairwise\_conservation\_all\_512}), pairwise torques between any two neighboring nodes sum identically to zero ($F_{\mathbf{x}\to\mathbf{y}} + F_{\mathbf{y}\to\mathbf{x}} \equiv 0$), directly enforcing momentum, angular-momentum, and charge conservation as well as $d_1\circ d_0 \equiv 0$ and $d_2\circ d_1 \equiv 0$.
+\item \textbf{Law of Inertia in the Sub-Threshold Gear Backlash (\gls{symb:auto:m4afe2e1d}):}
+ when net supra-threshold torque vanishes, \gls{symb:auto:mf08e7f4b} and \gls{symb:auto:m85595650} (\texttt{thm1}, \texttt{thm36}). Stationary atomic orbits, superconductivity, ballistic excitons, and reversible Channel-1 logic gates move by pure inertia without radiation or Landauer heat (\gls{symb:auto:m5002b1a5}).
+\item \textbf{Symplectic Second-Order Dynamics with Variable Node Inertia (\gls{symb:auto:mf9b43915}):}
+ the unique time-reversible second-order update~\eqref{eq:verlet-law} is Newton's Second Law \gls{symb:auto:m32f71c2c} on \gls{symb:Z512}, where the node impedance \gls{symb:auto:med686377} acts as local rotational inertia.
+\item \textbf{Action--Reaction Anti-Symmetry Across All 12 Cuboctahedral Shafts (\gls{symb:auto:m851d8cae}):}
+ by oddness of the sine projection, pairwise torques between any two neighboring nodes sum identically to zero (\gls{symb:auto:mb627b122}), directly enforcing momentum, angular-momentum, and charge conservation as well as \gls{symb:auto:m7be7e2e9} and \gls{symb:auto:mcaf83d06}.
 \end{enumerate}
 
-All seemingly non-Newtonian phenomena of 20th-century continuum theories (CQM, SR, GR, QFT) arise not from the failure of Newton's three laws, but from \textbf{five mechanical properties of the discrete lattice $O_2(3)\times\mathbb{Z}_{512}$}, summarized in Table~\ref{tab:newtonian-homeomorphism}.
+All seemingly non-Newtonian phenomena of 20th-century continuum theories (CQM, SR, GR, QFT) arise not from the failure of Newton's three laws, but from \textbf{five mechanical properties of the discrete lattice \gls{symb:auto:m244a9a95}}, summarized in Table~\ref{tab:newtonian-homeomorphism}.
 
 \begin{table}[htbp]
 \centering
-\caption{Two-sorted projection--retraction correspondence $\langle\mathcal{M},\mathcal{T}\rangle$: reduction of continuum physical and engineering postulates to three-law integer Newtonian mechanics on $O_2(3)\times\mathbb{Z}_{512}$.}
+\caption{Two-sorted projection--retraction correspondence \gls{symb:auto:m71ba06c5}: reduction of continuum physical and engineering postulates to three-law integer Newtonian mechanics on \gls{symb:auto:m244a9a95}.}
 \label{tab:newtonian-homeomorphism}
 \footnotesize
 \begin{tabular}{@{}p{0.20\textwidth}p{0.36\textwidth}p{0.39\textwidth}@{}}
@@ -556,44 +556,44 @@ Shell closures ($S_k=10k^2+2$, $\mathcal{C}_{13}$) generate the Periodic Table; 
 \end{tabular}
 \end{table}
 
-\begin{theorem}[Scale Cancellation $A = K\cdot h_L$, Integer Voronoi Hausdorff Dimension $D_H = 3$ of the Bulk Carrier, and Sub-Cubic Natural Fractal Cascades $D_H = \ln N_{\mathrm{sub}}/\ln K < 3$]
+\begin{theorem}[Scale Cancellation \gls{symb:auto:me0d9f311}, Integer Voronoi Hausdorff Dimension \gls{symb:auto:m2cbd4261} of the Bulk Carrier]
 \label{thm:scale-cancellation-fractals}
-Under coarse-graining to any coherent macro-floor with edge step $A = K\cdot h_L$ ($K\in\mathbb{N}$, \texttt{scale\_invariance\_of\_holonomy\_and\_gate\_operators}, \texttt{scale\_cancellation\_voronoi\_hausdorff\_and\_fractal\_subcascades}, and \texttt{cross\_floor\_shell\_closure\_isomorphism\_operator}):
+Under coarse-graining to any coherent macro-floor with edge step \gls{symb:auto:me0d9f311} (\gls{symb:auto:m8ebe9270}, and ):
 \begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
-\item \textbf{Exact $K^2$ cancellation in Newton's Second Law and action invariance $s_{\mathrm{floor}}(K) = s_0$:}
-  under floor rescaling $(\mu,\Sigma\mu)\mapsto(K\mu,K\Sigma\mu)$ and $(\zeta_r,\zeta_i)\mapsto(K^2\zeta_r,K^2\zeta_i)$, both the torque numerator and the inertia denominator in $\Delta^2\varphi = \lfloor N_{\mathrm{torque}}/D(\mathbf{x})\rfloor$ are homogeneous of degree~$2$ in~$K$:
-  \begin{equation}
-    \label{eq:scale-k2-cancel}
-    N_{\mathrm{torque}}^{(K)}\cdot D^{(1)} \;\equiv\; N_{\mathrm{torque}}^{(1)}\cdot D^{(K)},
-  \end{equation}
-  while the conjugate momentum step $\Delta p(K) = p_0/K$ preserves the elementary action quantum $s_{\mathrm{floor}}(K) = \Delta p(K)\cdot(K h_L) = s_0 = \hbar/2$ and the 9-bit ring $\mathbb{Z}_{512}$ across all scale floors $K$.
-\item \textbf{Space-filling Voronoi self-similarity of the vacuum carrier ($D_H = d = 3$):}
-  a macro Wigner--Seitz rhombic dodecahedron of edge $A = K\cdot h_L$ contains $N_{\mathrm{pack}}(d,K) = K^d$ elementary cells, satisfying exact multiplicative self-similarity $N_{\mathrm{pack}}(d,K_1 K_2) = N_{\mathrm{pack}}(d,K_1)\,N_{\mathrm{pack}}(d,K_2)$ with integer Moran--Hausdorff similarity dimension $D_H^{(\mathrm{bulk})} = \ln(K^3)/\ln K = 3$, preserving Gauss's law and $1/R^2$ force laws in vacuum.
-\item \textbf{Origin of natural fractals as sub-cubic selection sub-cascades ($1 < N_{\mathrm{sub}} < K^3 \implies 0 < D_H = \ln N_{\mathrm{sub}}/\ln K < 3$):}
-  whenever local automaton rules restrict active sub-nodes at scale factor~$K$ to $N_{\mathrm{sub}} < K^3$ (leaving a non-empty excised void complement $K^3 - N_{\mathrm{sub}} > 0$), iterated nesting across $m$ floors yields a porous discrete fractal with $N_{\mathrm{sub}}^m < K^{3m}$ active nodes and fractional Moran--Hausdorff dimension $D_H = \ln N_{\mathrm{sub}}/\ln K < 3$:
-  \begin{itemize}[leftmargin=*]
-  \item \emph{Channel-2 / 3-SAT Sierpi\'nski--Post octant sponge ($K = 2$):} $N_{\mathrm{sub}} = 2^3 - 1 = 7 < 8 = 2^3$, yielding $D_H = \ln 7/\ln 2 \approx 2.807355$;
-  \item \emph{Cuboctahedral causal cluster $\mathcal{C}_{13}$ inside the $3\times 3\times 3$ Moore cube ($K = d = 3$):} single-tick causality retains $N_{\mathrm{sub}} = N_\varphi(3) = 13 < 27 = 3^3$ nodes, yielding $D_H = \ln 13/\ln 3 \approx 2.334718$;
-  \item \emph{Hierarchical clustering of bound matter on the fine-structure ladder ($K = \lfloor\alpha_{\mathrm{fs}}^{-1}\rfloor = 137$):} coherent shell closures $N_{\mathrm{sub}}\in\{13, 42, 147\} \ll 137^3$ occupy a porous fractal subset ($D_H = \ln N_{\mathrm{sub}}/\ln 137 \in [0.522, 0.999] < 3$);
-  \item \emph{Biological vascular and bronchial branching networks (\texttt{allometryExponentRatioOp}):} $4$-fold cuboctahedral square-face branching $k = d_{\mathrm{in}}(\square) = 4$ in $3$ spatial dimensions yields Kleiber's $3/4$ metabolic fractal scaling exponent $(d_{\mathrm{in}}(\square)-\mu_{\mathrm{vac}})/d_{\mathrm{in}}(\square) = 3/4$.
-  \end{itemize}
-\item \textbf{$\mathbb{Z}_{4Q}$ logarithm $\log_a(b)$, rational power/root operator $a^{p/q}$, and Moran--Hausdorff inversion $K^{D_H} = N_{\mathrm{sub}}$ (\texttt{rotatorLog2HomogQOp}, \texttt{rotatorLogBaseRatQOp}, \texttt{rotatorPowRatQOp}):}
-  for any quarter-period $Q\ge 1$ on $\mathbb{Z}_{4Q}$, decomposing $x = 2^k + m$ into octave characteristic $k = \lfloor\log_2 x\rfloor$ and first-quadrant mantissa phase $\mu = \lfloor m Q/2^k\rfloor\in[0,Q]$ ($\mathcal{C}_Q(\mu)=Q-\mu$, $\mathcal{S}_Q(\mu)=\mu$) defines the homogeneous base-2 logarithm numerator
-  \begin{equation}
-    \label{eq:log2-homog-q}
-    \operatorname{Log2}_{d,Q}(k,\mu) \;:=\; \bigl(d_{\mathrm{in}}(\square)\,N_{\mathrm{tri}}(d)\bigr)Q^2\bigl(k Q + \mathcal{S}_Q(\mu)\bigr) + \mathcal{C}_Q(\mu)\mathcal{S}_Q(\mu)\Bigl(\bigl(|V_{O_2}(d)|-\mu_{\mathrm{vac}}(d)\bigr)Q + d\bigl(\mathcal{C}_Q(\mu)-\mathcal{S}_Q(\mu)\bigr)\Bigr)
-  \end{equation}
-  and its inverse mantissa numerator
-  \begin{equation}
-    \label{eq:exp2-homog-q}
-    \operatorname{Exp2Mant}_{d,Q}(r) \;:=\; \bigl(d_{\mathrm{in}}(\square)\,N_{\mathrm{tri}}(d)\bigr)Q^2\mathcal{S}_Q(r) - \mathcal{C}_Q(r)\mathcal{S}_Q(r)\Bigl(\bigl(|V_{O_2}(d)|-\mu_{\mathrm{vac}}(d)\bigr)Q - d\bigl(\mathcal{C}_Q(r)-\mathcal{S}_Q(r)\bigr)\Bigr),
-  \end{equation}
-  satisfying exact cubic homogeneity $\operatorname{Log2}_{d,KQ}(k,K\mu) \equiv K^3\,\operatorname{Log2}_{d,Q}(k,\mu)$ and $\operatorname{Exp2Mant}_{d,KQ}(K r) \equiv K^3\,\operatorname{Exp2Mant}_{d,Q}(r)$. Consequently, $Q^3$ cancels identically in $\operatorname{LogBaseRat}_{d,Q}(a,b) = \operatorname{reduceRat}\bigl(\operatorname{Log2Rot}_{d,Q}(b),\,\operatorname{Log2Rot}_{d,Q}(a)\bigr)$, while composing $\operatorname{Exp2Scaled}_{d,Q}(y) = \bigl(Q + \operatorname{Exp2Mant}_{d,Q}(y\bmod Q)\bigr)\,2^{\lfloor y/Q\rfloor}$ at integer argument $y = \operatorname{round}\bigl(p\,\operatorname{Log2Rot}_{d,Q}(a)/q\bigr)$ defines the arbitrary rational power/root operator $\operatorname{PowRat}_{d,Q}(a,p,q) \approx a^{p/q}$. At $d=3$ and $Q=128$, these operators evaluate $\log_2(8)=(3,1)$, $\log_3(9)=\log_{10}(100)=(2,1)$, $\log_2(3)=(203,128)$, $\log_2(7)=(359,128)$, $\log_3(13)=(474,203)$, $\log_{10}(2)=(128,425)$, exact powers/roots $2^3=(8,1)$, $3^3=9^{3/2}=(27,1)$, $\sqrt{4}=\sqrt[3]{8}=(2,1)$, $\sqrt{9}=\sqrt[3]{27}=(3,1)$, $\sqrt{16}=8^{2/3}=(4,1)$, Kleiber $16^{3/4}=(8,1)$, Pell convergent $\sqrt{2}=2^{1/2}=(181,128)$, $\sqrt{3}=3^{1/2}=(111,64)$, and invert $K^{D_H} = N_{\mathrm{sub}}$: $2^{203/128}=(3,1)$, $\operatorname{round}(2^{359/128})=7$, and $3^{474/203}=(13,1)$.
+\item \textbf{Exact \gls{symb:auto:m2820b253} cancellation in Newton's Second Law and action invariance \gls{symb:auto:m2a0cc21c}:}
+ under floor rescaling \gls{symb:auto:me0370f1c} and \gls{symb:auto:m2e0a51ae}, both the torque numerator and the inertia denominator in \gls{symb:auto:mf9b43915} are homogeneous of degree~2 in~\gls{symb:Kscale}:
+ \begin{equation}
+ \label{eq:scale-k2-cancel}
+ N_{\mathrm{torque}}^{(K)}\cdot D^{(1)} \;\equiv\; N_{\mathrm{torque}}^{(1)}\cdot D^{(K)},
+ \end{equation}
+ while the conjugate momentum step \gls{symb:auto:m779bb90b} preserves the elementary action quantum \gls{symb:auto:m2e4f439f} and the 9-bit ring \gls{symb:Z512} across all scale floors \gls{symb:Kscale}.
+\item \textbf{Space-filling Voronoi self-similarity of the vacuum carrier (\gls{symb:auto:m6272fefc}):}
+ a macro Wigner--Seitz rhombic dodecahedron of edge \gls{symb:auto:me0d9f311} contains \gls{symb:auto:mdb011d8c} elementary cells, satisfying exact multiplicative self-similarity \gls{symb:auto:m0f25ab03} with integer Moran and Hausdorff similarity dimension \gls{symb:auto:m76e29131}, preserving Gauss's law and \gls{symb:auto:m6a965132} force laws in vacuum.
+\item \textbf{Origin of natural fractals as sub-cubic selection sub-cascades (\gls{symb:auto:m066da73a}):}
+ whenever local automaton rules restrict active sub-nodes at scale factor~\gls{symb:Kscale} to \gls{symb:auto:m940d6fd0} (leaving a non-empty excised void complement \gls{symb:auto:m1b86cb5b}), iterated nesting across \gls{symb:Mmass} floors yields a porous discrete fractal with \gls{symb:auto:me067fb8c} active nodes and fractional Moran and Hausdorff dimension \gls{symb:auto:mc0141547}:
+ \begin{itemize}[leftmargin=*]
+ \item \emph{Channel-2 / 3-SAT Sierpi\'nski--Post octant sponge (\gls{symb:auto:m7c41ad61}):} \gls{symb:auto:m02b56792}, yielding \gls{symb:auto:me313ca32};
+ \item \emph{Cuboctahedral causal cluster \gls{symb:C13} inside the \gls{symb:auto:mba8c538a} Moore cube (\gls{symb:auto:mce19d12a}):} single-tick causality retains \gls{symb:auto:m834649a9} nodes, yielding \gls{symb:auto:m41b4b80d};
+ \item \emph{Hierarchical clustering of bound matter on the fine-structure ladder (\gls{symb:auto:m7d5560a4}):} coherent shell closures \gls{symb:auto:md40d2bbe} occupy a porous fractal subset (\gls{symb:auto:mf61fd6aa});
+ \item \emph{Biological vascular and bronchial branching networks (\texttt{allometryExponentRatioOp}):} 4-fold cuboctahedral square-face branching \gls{symb:auto:mde46d007} in 3 spatial dimensions yields Kleiber's \gls{symb:auto:mcc80df1f} metabolic fractal scaling exponent \gls{symb:auto:m41a42d0b}.
+ \end{itemize}
+\item \textbf{\gls{symb:Z4Q} logarithm \gls{symb:auto:m3b628599}, rational power/root operator \gls{symb:auto:m657c5d1b}, and Moran and Hausdorff inversion \gls{symb:auto:m483b1ee3} (\texttt{rotatorLog2HomogQOp}, \texttt{rotatorLogBaseRatQOp}, \texttt{rotatorPowRatQOp}):}
+ for any quarter-period \gls{symb:auto:m1fb06a99} on \gls{symb:Z4Q}, decomposing \gls{symb:auto:m18db4534} into octave characteristic \gls{symb:auto:md1f3c0fa} and first-quadrant mantissa phase \gls{symb:auto:m04f69398} (\gls{symb:auto:mc57a0e5d}, \gls{symb:auto:m1d2282b4}) defines the homogeneous base-2 logarithm numerator
+ \begin{equation}
+ \label{eq:log2-homog-q}
+ \operatorname{Log2}_{d,Q}(k,\mu) \;:=\; \bigl(d_{\mathrm{in}}(\square)\,N_{\mathrm{tri}}(d)\bigr)Q^2\bigl(k Q + \mathcal{S}_Q(\mu)\bigr) + \mathcal{C}_Q(\mu)\mathcal{S}_Q(\mu)\Bigl(\bigl(|V_{O_2}(d)|-\mu_{\mathrm{vac}}(d)\bigr)Q + d\bigl(\mathcal{C}_Q(\mu)-\mathcal{S}_Q(\mu)\bigr)\Bigr)
+ \end{equation}
+ and its inverse mantissa numerator
+ \begin{equation}
+ \label{eq:exp2-homog-q}
+ \operatorname{Exp2Mant}_{d,Q}(r) \;:=\; \bigl(d_{\mathrm{in}}(\square)\,N_{\mathrm{tri}}(d)\bigr)Q^2\mathcal{S}_Q(r) - \mathcal{C}_Q(r)\mathcal{S}_Q(r)\Bigl(\bigl(|V_{O_2}(d)|-\mu_{\mathrm{vac}}(d)\bigr)Q - d\bigl(\mathcal{C}_Q(r)-\mathcal{S}_Q(r)\bigr)\Bigr),
+ \end{equation}
+ satisfying exact cubic homogeneity \gls{symb:auto:m22152bee} and \gls{symb:auto:mca939df1}. Consequently, \gls{symb:auto:m47409f92} cancels identically in \gls{symb:auto:m536f4891}, while composing \gls{symb:auto:mfb5a64be} at integer argument \gls{symb:auto:m4f4aa792} defines the arbitrary rational power/root operator \gls{symb:auto:m7d0efd45}. At \gls{symb:auto:m6e65bd21} and \gls{symb:auto:md4cf8bb2}, these operators evaluate \gls{symb:auto:m86940b9b}, \gls{symb:auto:me55037c5}, \gls{symb:auto:m03f78d0f}, \gls{symb:auto:m233468c6}, \gls{symb:auto:m0648c1aa}, \gls{symb:auto:mf340edda}, exact powers/roots \gls{symb:auto:m66fe0646}, \gls{symb:auto:ma130f904}, \gls{symb:auto:m72dd821d}, \gls{symb:auto:me5564a73}, \gls{symb:auto:m9065ac4e}, Kleiber \gls{symb:auto:mdd42997e}, Pell convergent \gls{symb:auto:m288a7826}, \gls{symb:auto:m77c801f9}, and invert \gls{symb:auto:m483b1ee3}: \gls{symb:auto:m988c1150}, \gls{symb:auto:m837aee6b}, and \gls{symb:auto:maecc7e6d}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In item~(1), rescaling $\mu \mapsto K\mu$ multiplies every quadratic amplitude form by $K^2$, so $N_{\mathrm{torque}}^{(K)} = K^2 N_{\mathrm{torque}}^{(1)}$ and $D^{(K)} = K^2 D^{(1)}$, proving~\eqref{eq:scale-k2-cancel}. In item~(2), the volume of a rhombic dodecahedron of edge $K h_L$ is $K^3 V_{\mathrm{WS}}(h_L)$, giving $N_{\mathrm{pack}}(d, K_1 K_2) = (K_1 K_2)^d = K_1^d K_2^d$. In item~(4), under $(Q, \mu) \mapsto (KQ, K\mu)$ we have $\mathcal{C}_{KQ}(K\mu) = K\mathcal{C}_Q(\mu)$ and $\mathcal{S}_{KQ}(K\mu) = K\mathcal{S}_Q(\mu)$, so every term in~\eqref{eq:log2-homog-q} and~\eqref{eq:exp2-homog-q} is homogeneous of degree~$3$ in $(Q, \mathcal{C}_Q, \mathcal{S}_Q)$ and acquires a common factor $K^3$, which cancels in the ratio $\operatorname{Log2Rot}_{d,Q}(b)/\operatorname{Log2Rot}_{d,Q}(a)$.
+In item~(1), rescaling \gls{symb:auto:m5c7b9919} multiplies every quadratic amplitude form by \gls{symb:auto:m2820b253}, so \gls{symb:auto:m386bf1a3} and \gls{symb:auto:m62b3dbc5}, proving~\eqref{eq:scale-k2-cancel}. In item~(2), the volume of a rhombic dodecahedron of edge \gls{symb:auto:me90154c9} is \gls{symb:auto:m65446aab}, giving \gls{symb:auto:m809366ed}. In item~(4), under \gls{symb:auto:me29c765a} we have \gls{symb:auto:m75ee66be} and \gls{symb:auto:mce35a340}, so every term in~\eqref{eq:log2-homog-q} and~\eqref{eq:exp2-homog-q} is homogeneous of degree~3 in \gls{symb:auto:mb8120a81} and acquires a common factor \gls{symb:auto:m4673943f}, which cancels in the ratio \gls{symb:auto:m8f95a54a}.
 \end{proof}
 
 \section{Formal Verification in Lean~4}

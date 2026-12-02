@@ -7,12 +7,12 @@
 \usepackage{hyperref}
 
 \hypersetup{
-  colorlinks=true,
-  linkcolor=blue!70!black,
-  citecolor=blue!70!black,
-  urlcolor=blue!70!black,
-  pdftitle={Non-Singular Gate-Impedance Gravity (>= 8192), the 16/3 Vacuum Holonomy Halo Without Dark Matter, and Coherent 587x Coulomb Barrier Collapse to the N = 184 Island of Stability in Lean 4},
-  pdfauthor={Dmitrii A. Karataev}
+ colorlinks=true,
+ linkcolor=blue!70!black,
+ citecolor=blue!70!black,
+ urlcolor=blue!70!black,
+ pdftitle={Non-Singular Gate-Impedance Gravity (>= 8192), the 16/3 Vacuum Holonomy Halo Without Dark Matter, and Coherent 587x Coulomb Barrier Collapse to the N = 184 Island of Stability in Lean 4},
+ pdfauthor={Dmitrii A. Karataev}
 }
 
 \theoremstyle{plain}
@@ -24,7 +24,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Non-Singular Gate-Impedance Gravity ($\ge 8\,192$), the $16/3$ Vacuum Holonomy Halo Without Dark Matter, and Coherent $587\times$ Coulomb Barrier Collapse to the $N = 184$ Island of Stability in Lean~4}}
+\title{\textbf{Non-Singular Gate-Impedance Gravity (\gls{symb:auto:m45ce67c7}), the \gls{symb:auto:mb2ff430d} Vacuum Holonomy Halo Without Dark Matter, and Coherent \gls{symb:auto:mc8dd3db8} Coulomb Barrier Collapse to the \gls{symb:auto:mc013c913} Island of Stability in Lean~4}}
 \author{Dmitrii A.~Karataev\thanks{AI-Guiders Research (\url{https://github.com/AI-Guiders}). Formal Lean~4 verification and analytical development were conducted in partnership with \emph{Luch} (AI research partner, AI-Guiders).}}
 \date{}
 
@@ -32,66 +32,66 @@
 \maketitle
 
 \begin{abstract}
-Within the framework of Discrete Quantum Mechanics (DQM), we derive gravitational refraction, galactic rotation dynamics without dark matter particles, atomic/nuclear shell closures, and coherent Coulomb barrier collapse on the two-sorted model-theoretic carrier system $\langle\mathcal{M},\mathcal{T}\rangle$ (A.\,I.~Mal'cev, \emph{Algebraic Systems}; discrete $M$-carrier $\mathbb{Z}_{512}$ on the cuboctahedral shell $O_2(3)$, continuous $T$-carrier of macroscopic observables). We prove that the local gate-impedance denominator $D(\mathbf{x}) = \varepsilon(3) + Q_\square(3)\mu(\mathbf{x})^2 + \mu(\mathbf{x})\sum_{\mathbf{e}\in O_2(3)}\mu(\mathbf{x}+\mathbf{e})\mathcal{C}_3(\Delta\varphi_{\mathbf{e}}(\mathbf{x}))$ is strictly bounded below by the vacuum floor $\varepsilon(3) = K_P(3)Q_\square(3) = 64\times 128 = 8\,192 = 2^{13} > 0$ across all states and bounded above at the Pauli saturation ceiling ($\mu=64,\ \Delta\varphi=256$) by $D_{\max}(3) = (1 + 13\times 64)\varepsilon(3) = 833\times 8\,192 = 6\,823\,936$, identically eliminating the $1/0$ gravitational singularity while the ratio of the $16$-state Boolean face cube to $d=3$ spatial axes yields the universal vacuum holonomy halo factor $2^{d_{\mathrm{in}}(\square)}/d = 16/3$ ($D_{\mathrm{dark}}\equiv 0$).
+Within the framework of Discrete Quantum Mechanics (DQM), we derive gravitational refraction, galactic rotation dynamics without dark matter particles, atomic/nuclear shell closures, and coherent Coulomb barrier collapse on the two-sorted model-theoretic carrier system \gls{symb:auto:m71ba06c5} (A.\,I.~Mal'cev, \emph{Algebraic Systems}; discrete \gls{symb:Mlayer}-carrier \gls{symb:Z512} on the cuboctahedral shell \gls{symb:O2_3}, continuous \gls{symb:Ttemp}-carrier of macroscopic observables). We prove that the local gate-impedance denominator \gls{symb:auto:mcbf21e51} is strictly bounded below by the vacuum floor \gls{symb:auto:m454eca82} across all states and bounded above at the Pauli saturation ceiling (\gls{symb:auto:meebaaa17}) by \gls{symb:auto:md6e40dc6}, identically eliminating the \gls{symb:auto:m940549e9} gravitational singularity while the ratio of the 16-state Boolean face cube to \gls{symb:auto:m6e65bd21} spatial axes yields the universal vacuum holonomy halo factor \gls{symb:auto:md0fdfac7} (\gls{symb:auto:mf8ebc5db}).
 
-We further prove that filling the cuboctahedral coordination shells $S_k(3) = 10k^2 + 2$ ($12,42,92,162$) and their spinor half-shells generates the noble-gas closures $Z\in\{2,10,18,36,54,86\}$, the nuclear magic numbers $\{2,8,20,28,50,82,126,184\}$ with superheavy neutron island of stability $N_{\mathrm{island}}(3) = 2S_3(3) = 2\times 92 = 184$, four canonical B\'ezout multiplicative identities on $\mathbb{Z}_{512}$ ($25\times 41 - 2\times 512 = 1$, $197\times 13 - 5\times 512 = 1$, $417\times 97 - 79\times 512 = 1$, $183\times 263 - 94\times 512 = 1$), and an exact $\lfloor D_{\max}(3)/D_{\mathrm{coh}}(3)\rfloor = \lfloor 6\,823\,936/11\,616\rfloor = 587 = 512 + 3\times 25$ coherent collapse of the local Coulomb barrier when all $12$ cuboctahedral beams are focused at the coherent resonance phase $A_{\mathrm{coh}}(3) = 128 + 11 = 139$. All theorems are formally verified in \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
+We further prove that filling the cuboctahedral coordination shells \gls{symb:auto:mc4e3624a} (\gls{symb:auto:m31dcdf34}) and their spinor half-shells generates the noble-gas closures \gls{symb:auto:m82f4a46d}, the nuclear magic numbers \gls{symb:auto:mf4c94b90} with superheavy neutron island of stability \gls{symb:auto:m434217cd}, four canonical B\'ezout multiplicative identities on \gls{symb:Z512} (\gls{symb:auto:mdc00f910}, \gls{symb:auto:me3efa32e}, \gls{symb:auto:mc865b8f2}, \gls{symb:auto:md1db1f26}), and an exact \gls{symb:auto:m8df87b11} coherent collapse of the local Coulomb barrier when all 12 cuboctahedral beams are focused at the coherent resonance phase \gls{symb:auto:m75c863ab}. All theorems are formally verified in \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
 
 \medskip\noindent
-\textbf{Keywords:} non-singular discrete gravity, Pauli rebound, vacuum holonomy halo $16/3$, baryonic Tully--Fisher law, cuboctahedral nuclear shells, island of stability $N=184$, coherent Coulomb barrier collapse, Lean~4.
+\textbf{Keywords:} non-singular discrete gravity, Pauli rebound, vacuum holonomy halo \gls{symb:auto:mb2ff430d}, baryonic Tully--Fisher law, cuboctahedral nuclear shells, island of stability \gls{symb:auto:m76ada1fa}, coherent Coulomb barrier collapse, Lean~4.
 \end{abstract}
 
-\section{Non-Singular Gate-Impedance Gravity (\texorpdfstring{$\ge 8\,192$}{>= 8192}), Pauli Saturation Ceiling \texorpdfstring{$833\,\varepsilon$}{833 epsilon}, and the \texorpdfstring{$16/3$}{16/3} Vacuum Holonomy Halo}
+\section{Non-Singular Gate-Impedance Gravity (\gls{symb:auto:m45ce67c7}), Pauli Saturation Ceiling \gls{symb:auto:mef280ef0}, and the \gls{symb:auto:mb2ff430d} Vacuum Holonomy Halo}
 \label{sec:gravity-halo}
 
-In the two-sorted structure $\langle\mathcal{M},\mathcal{T}\rangle$ (where the \emph{carrier} / \emph{носитель} is defined in the model-theoretic sense of A.\,I.~Mal'cev~\cite{Malcev1973}), gravitation is not curvature of an empty continuum, but **Newton's Second Law in exact integers $\Delta^2\varphi(\mathbf{x},t) = \lfloor N_{\mathrm{torque}}(\mathbf{x},t)/D(\mathbf{x},t)\rfloor$** with a variable local rotational inertia (gate impedance) denominator $D(\mathbf{x})$ across the $12$ beams of the cuboctahedron $O_2(3)$:
+In the two-sorted structure \gls{symb:auto:m71ba06c5} (where the \emph{carrier} / \emph{носитель} is defined in the model-theoretic sense of A.\,I.~Mal'cev~\cite{Malcev1973}), gravitation is not curvature of an empty continuum, but **Newton's Second Law in exact integers \gls{symb:auto:m03c0bf24}** with a variable local rotational inertia (gate impedance) denominator \gls{symb:auto:md5a9f809} across the 12 beams of the cuboctahedron \gls{symb:O2_3}:
 \begin{equation}
-  \label{eq:gravity-denom}
-  D(\mathbf{x}) \;=\; \varepsilon(3) \;+\; Q_\square(3)\,\mu(\mathbf{x})^2 \;+\; \mu(\mathbf{x})\sum_{\mathbf{e}\in O_2(3)}\mu(\mathbf{x}+\mathbf{e})\,\mathcal{C}_3\bigl(\Delta\varphi_{\mathbf{e}}(\mathbf{x})\bigr),
-  \qquad \varepsilon(3) := K_P(3)\,Q_\square(3) = 64\times 128 = 8\,192 = 2^{13}.
+ \label{eq:gravity-denom}
+ D(\mathbf{x}) \;=\; \varepsilon(3) \;+\; Q_\square(3)\,\mu(\mathbf{x})^2 \;+\; \mu(\mathbf{x})\sum_{\mathbf{e}\in O_2(3)}\mu(\mathbf{x}+\mathbf{e})\,\mathcal{C}_3\bigl(\Delta\varphi_{\mathbf{e}}(\mathbf{x})\bigr),
+ \qquad \varepsilon(3):= K_P(3)\,Q_\square(3) = 64\times 128 = 8\,192 = 2^{13}.
 \end{equation}
 
-\begin{theorem}[Strictly Positive Gravitational Denominator Floor $8\,192$ and Pauli Saturation Ceiling $833\times 8\,192$]
+\begin{theorem}[Strictly Positive Gravitational Denominator Floor \gls{symb:auto:mbe3670c4} and Pauli Saturation Ceiling \gls{symb:auto:mbbf21764}]
 \label{thm:gravity-floor-ceiling}
-For $d=3$ on $\mathbb{Z}_{512}$ and $O_2(3)$ (\texttt{gravity\_denominator\_strictly\_positive\_floor\_8192}, \texttt{post\_island\_cavitated\_hypernuclei\_neutron\_pasta\_and\_nonsingular\_black\_hole\_core}), across all admissible amplitude and phase configurations ($\mu\in[0,64]$, $|\mathcal{C}_3(\Delta\varphi)|\le 128$), the inertia denominator~\eqref{eq:gravity-denom} satisfies $D(\mathbf{x}) \ge \varepsilon(3) = 8\,192 > 0$, and at maximum anti-phase Pauli compression ($\mu = K_P(3) = 64$, $\Delta\varphi = \Phi_{\mathrm{Pauli}}(3) = 256$) reaches the finite ceiling
+For \gls{symb:auto:m6e65bd21} on \gls{symb:Z512} and \gls{symb:O2_3}, across all admissible amplitude and phase configurations (\gls{symb:auto:m4290a3ab}, \gls{symb:auto:mef7e2ea2}), the inertia denominator~\eqref{eq:gravity-denom} satisfies \gls{symb:auto:m8fbe4139}, and at maximum anti-phase Pauli compression (\gls{symb:auto:m00efb8a1}, \gls{symb:auto:m0bf4e50c}) reaches the finite ceiling
 \begin{equation}
-  \label{eq:pauli-max-833}
-  D_{\max}(3) \;=\; \bigl(1 + N_\varphi(3)\,K_P(3)\bigr)\,\varepsilon(3) \;=\; (1 + 13\times 64)\times 8\,192 \;=\; 833\times 8\,192 \;=\; 6\,823\,936,
+ \label{eq:pauli-max-833}
+ D_{\max}(3) \;=\; \bigl(1 + N_\varphi(3)\,K_P(3)\bigr)\,\varepsilon(3) \;=\; (1 + 13\times 64)\times 8\,192 \;=\; 833\times 8\,192 \;=\; 6\,823\,936,
 \end{equation}
-with maximum refractive index contrast $D_{\max}(3)/\varepsilon(3) = 833 = 7^2\times 17$, replacing a singular black-hole point with a non-singular Pauli-rebound core.
+with maximum refractive index contrast \gls{symb:auto:me2f5174a}, replacing a singular black-hole point with a non-singular Pauli-rebound core.
 \end{theorem}
 
-\begin{theorem}[The $16/3$ Vacuum Holonomy Halo and Flat Galactic Rotation Curves Without Dark Matter]
+\begin{theorem}[The \gls{symb:auto:mb2ff430d} Vacuum Holonomy Halo and Flat Galactic Rotation Curves Without Dark Matter]
 \label{thm:gravity-halo}
-In the sub-threshold outer galactic regime ($|\Phi|\le 40$, \texttt{catalan\_equivalence\_halo\_16\_3\_and\_automaton\_vacuum\_acceleration}, \texttt{no\_dark\_matter\_and\_vacuum\_holonomy\_halo}), the ratio of the $2^{d_{\mathrm{in}}(\square)} = 16$ Boolean states of a square face to the $d=3$ spatial projection axes yields the exact vacuum holonomy amplification factor $2^{d_{\mathrm{in}}(\square)}/d = 16/3$ (excess halo ratio $(16-3)/3 = 13/3 = N_\varphi(3)/d$) and baryonic Tully--Fisher scaling $v^4\propto M_b$ with zero non-baryonic dark matter density ($D_{\mathrm{dark}}\equiv 0$).
+In the sub-threshold outer galactic regime (\gls{symb:auto:m8a03c52d}), the ratio of the \gls{symb:auto:m35d61e59} Boolean states of a square face to the \gls{symb:auto:m6e65bd21} spatial projection axes yields the exact vacuum holonomy amplification factor \gls{symb:auto:md0fdfac7} (excess halo ratio \gls{symb:auto:m019813b9}) and baryonic Tully--Fisher scaling \gls{symb:auto:ma8678318} with zero non-baryonic dark matter density (\gls{symb:auto:mf8ebc5db}).
 \end{theorem}
 
-\section{Cuboctahedral Atomic/Nuclear Shells, the \texorpdfstring{$N=184$}{N=184} Island of Stability, Four \texorpdfstring{$\mathbb{Z}_{512}$}{Z512} B\'ezout Locks, and Coherent \texorpdfstring{$587\times$}{587x} Coulomb Barrier Collapse}
+\section{Cuboctahedral Atomic/Nuclear Shells, the \gls{symb:auto:m76ada1fa} Island of Stability, Four \gls{symb:Z512} B\'ezout Locks, and Coherent \gls{symb:auto:mc8dd3db8} Coulomb Barrier Collapse}
 \label{sec:nuclear-587}
 
-\begin{theorem}[Cuboctahedral Shell Closures and the $N_{\mathrm{island}}=184$ Superheavy Island of Stability]
+\begin{theorem}[Cuboctahedral Shell Closures and the \gls{symb:auto:mf158c4c7} Superheavy Island of Stability]
 \label{thm:nuclear-shells-184}
-For $d=3$ (\texttt{generative\_periodic\_table\_feynman\_core\_limits\_and\_end\_to\_end\_dna\_genesis}, \texttt{superheavy\_synthesis\_recipes\_and\_uranium\_shell\_transfer\_to\_island\_184}), cumulative filling of the cuboctahedral shells $S_k(3) = 10k^2 + 2 \in \{12,42,92,162\}$ and their spinor subshells generates the noble-gas atomic numbers $Z\in\{2,10,18,36,54,86,118\}$, the Feynman critical core limit $Z_{\mathrm{crit}} = 137$, and the nuclear magic closures $\{2,8,20,28,50,82,126,184\}$, where the superheavy neutron island of stability equals twice the third cuboctahedral shell: $N_{\mathrm{island}}(3) = 2S_3(3) = 2\times 92 = 184$.
+For \gls{symb:auto:m6e65bd21}, cumulative filling of the cuboctahedral shells \gls{symb:auto:md360f069} and their spinor subshells generates the noble-gas atomic numbers \gls{symb:auto:me95f6023}, the Feynman critical core limit \gls{symb:auto:m8ac57073}, and the nuclear magic closures \gls{symb:auto:mf4c94b90}, where the superheavy neutron island of stability equals twice the third cuboctahedral shell: \gls{symb:auto:m434217cd}.
 \end{theorem}
 
-\begin{theorem}[Four Canonical $\mathbb{Z}_{512}$ B\'ezout Identities and Coherent $587\times$ Barrier Collapse]
+\begin{theorem}[Four Canonical \gls{symb:Z512} B\'ezout Identities and Coherent \gls{symb:auto:mc8dd3db8} Barrier Collapse]
 \label{thm:nuclear-587}
-For $d=3$ (\texttt{coherent\_cuboctahedron\_barrier\_collapse\_587x}):
+For \gls{symb:auto:m6e65bd21}:
 \begin{enumerate}[label=\textbf{(\roman*)},leftmargin=*,noitemsep]
-\item the vacuum unit $\mu_{\mathrm{vac}}(3) = 1$ admits four exact B\'ezout decompositions modulo $N_{\mathrm{ring}}(3) = 512$:
-  \begin{equation}
-    \label{eq:four-bezout-512}
-    \begin{aligned}
-      25\times 41 - 2\times 512 &= 1025 - 1024 = 1 &\quad &\bigl(d_{\mathrm{out}}(E)^2\cdot\Delta\varphi_{\mathrm{disc}}(3) \equiv 1\pmod{512}\bigr), \\
-      197\times 13 - 5\times 512 &= 2561 - 2560 = 1 &\quad &\bigl(A(^{197}_{79}\mathrm{Au})\cdot N_\varphi(3) \equiv 1\pmod{512}\bigr), \\
-      417\times 97 - 79\times 512 &= 40\,449 - 40\,448 = 1 &\quad &\bigl(3 A_{\mathrm{coh}}(139)\cdot\hat{M}(97) - Z(\mathrm{Au}_{79})\cdot 512 = 1\bigr), \\
-      183\times 263 - 94\times 512 &= 48\,129 - 48\,128 = 1 &\quad &\bigl((N_{\mathrm{island}}-1)\cdot\mathrm{IV}(263) - Z(\mathrm{Pu}_{94})\cdot 512 = 1\bigr);
-    \end{aligned}
-  \end{equation}
-\item focusing all $12$ beams of $O_2(3)$ at the coherent resonance phase $A_{\mathrm{coh}}(3) = Q_\square(3) + |O_2(3)| - 1 = 128 + 11 = 139$ ($\mathcal{C}_3(139) = -11$, $\mathcal{S}_3(139) = +117 = 9\times 13$) subtracts $12\times 11 = 132$ cosine units from the local gate impedance, collapsing the barrier from $D_{\max}(3) = 6\,823\,936$ to $D_{\mathrm{coh}}(3) = 11\,616$ by an exact factor of
-  \begin{equation}
-    \label{eq:collapse-587}
-    \left\lfloor \frac{D_{\max}(3)}{D_{\mathrm{coh}}(3)}\right\rfloor \;=\; \left\lfloor \frac{6\,823\,936}{11\,616}\right\rfloor \;=\; 587 \;=\; 512 + 3\times 25 \;=\; N_{\mathrm{ring}}(3) + d\cdot d_{\mathrm{out}}(E)^2.
-  \end{equation}
+\item the vacuum unit \gls{symb:auto:m7691cfac} admits four exact B\'ezout decompositions modulo \gls{symb:auto:m4c7607ff}:
+ \begin{equation}
+ \label{eq:four-bezout-512}
+ \begin{aligned}
+ 25\times 41 - 2\times 512 &= 1025 - 1024 = 1 &\quad &\bigl(d_{\mathrm{out}}(E)^2\cdot\Delta\varphi_{\mathrm{disc}}(3) \equiv 1\pmod{512}\bigr), \\
+ 197\times 13 - 5\times 512 &= 2561 - 2560 = 1 &\quad &\bigl(A(^{197}_{79}\mathrm{Au})\cdot N_\varphi(3) \equiv 1\pmod{512}\bigr), \\
+ 417\times 97 - 79\times 512 &= 40\,449 - 40\,448 = 1 &\quad &\bigl(3 A_{\mathrm{coh}}(139)\cdot\hat{M}(97) - Z(\mathrm{Au}_{79})\cdot 512 = 1\bigr), \\
+ 183\times 263 - 94\times 512 &= 48\,129 - 48\,128 = 1 &\quad &\bigl((N_{\mathrm{island}}-1)\cdot\mathrm{IV}(263) - Z(\mathrm{Pu}_{94})\cdot 512 = 1\bigr);
+ \end{aligned}
+ \end{equation}
+\item focusing all 12 beams of \gls{symb:O2_3} at the coherent resonance phase \gls{symb:auto:m37c0c95a} (\gls{symb:auto:m883f1825}, \gls{symb:auto:m60de0af0}) subtracts \gls{symb:auto:m3a8a54ab} cosine units from the local gate impedance, collapsing the barrier from \gls{symb:auto:m434575da} to \gls{symb:auto:m17a4c2a5} by an exact factor of
+ \begin{equation}
+ \label{eq:collapse-587}
+ \left\lfloor \frac{D_{\max}(3)}{D_{\mathrm{coh}}(3)}\right\rfloor \;=\; \left\lfloor \frac{6\,823\,936}{11\,616}\right\rfloor \;=\; 587 \;=\; 512 + 3\times 25 \;=\; N_{\mathrm{ring}}(3) + d\cdot d_{\mathrm{out}}(E)^2.
+ \end{equation}
 \end{enumerate}
 \end{theorem}
 

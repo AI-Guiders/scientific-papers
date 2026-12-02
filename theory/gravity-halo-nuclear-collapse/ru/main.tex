@@ -13,12 +13,12 @@
 \setmonofont{Consolas}[Scale=0.90]
 
 \hypersetup{
-  colorlinks=true,
-  linkcolor=blue!70!black,
-  citecolor=blue!70!black,
-  urlcolor=blue!70!black,
-  pdftitle={Несингулярная гравитация на импедансе ворот (>= 8192), голономное гало вакуума 16/3 без тёмной материи и когерентный 587-кратный коллапс кулоновского барьера к острову стабильности N = 184 в Lean 4},
-  pdfauthor={Каратаев Дмитрий Александрович}
+ colorlinks=true,
+ linkcolor=blue!70!black,
+ citecolor=blue!70!black,
+ urlcolor=blue!70!black,
+ pdftitle={Несингулярная гравитация на импедансе ворот (>= 8192), голономное гало вакуума 16/3 без тёмной материи и когерентный 587-кратный коллапс кулоновского барьера к острову стабильности N = 184 в Lean 4},
+ pdfauthor={Каратаев Дмитрий Александрович}
 }
 
 \theoremstyle{plain}
@@ -30,7 +30,7 @@
 \newtheorem{definition}[theorem]{Определение}
 \newtheorem{remark}[theorem]{Замечание}
 
-\title{\textbf{Несингулярная гравитация на импедансе ворот ($\ge 8\,192$), голономное гало вакуума $16/3$ без тёмной материи и когерентный $587$-кратный коллапс кулоновского барьера к острову стабильности $N = 184$ в Lean~4}}
+\title{\textbf{Несингулярная гравитация на импедансе ворот (\gls{symb:auto:m45ce67c7}), голономное гало вакуума \gls{symb:auto:mb2ff430d} без тёмной материи и когерентный \gls{symb:auto:me4dd8a3f}-кратный коллапс кулоновского барьера к острову стабильности \gls{symb:auto:mc013c913} в Lean~4}}
 \author{Д.\,А.~Каратаев\thanks{AI-Guiders Research (\url{https://github.com/AI-Guiders}). Формальная верификация в Lean~4 и аналитическая разработка выполнены при участии ИИ-партнёра \emph{Луч} (\emph{Luch}, AI-Guiders).}}
 \date{}
 
@@ -38,66 +38,66 @@
 \maketitle
 
 \begin{abstract}
-В рамках дискретной квантовой механики (ДКМ) на двусортной системе носителей $\langle\mathcal{M},\mathcal{T}\rangle$ (в смысле теории моделей А.\,И.~Мальцева; дискретный $M$-носитель $\mathbb{Z}_{512}$ на оболочке кубооктаэдра $O_2(3)$ и непрерывный $T$-носитель макроскопических наблюдаемых) выводятся уравнения гравитационного преломления, галактической динамики без частиц тёмной материи, замкнутых атомных и ядерных оболочек и когерентного снижения кулоновского барьера. Доказано, что знаменатель фазового импеданса ячейки $D(\mathbf{x}) = \varepsilon(3) + Q_\square(3)\mu(\mathbf{x})^2 + \mu(\mathbf{x})\sum_{\mathbf{e}\in O_2(3)}\mu(\mathbf{x}+\mathbf{e})\mathcal{C}_3(\Delta\varphi_{\mathbf{e}}(\mathbf{x}))$ во всех состояниях строго ограничен снизу вакуумным полом $\varepsilon(3) = K_P(3)Q_\square(3) = 64\times 128 = 8\,192 = 2^{13} > 0$, а на потолке насыщения Паули ($\mu=64,\ \Delta\varphi=256$) достигает конечного максимума $D_{\max}(3) = (1 + 13\times 64)\varepsilon(3) = 833\times 8\,192 = 6\,823\,936$, тождественно исключая гравитационную сингулярность $1/0$, тогда как отношение $16$-состоянийного булева куба грани к $d=3$ пространственным осям даёт универсальный коэффициент голономного гало вакуума $2^{d_{\mathrm{in}}(\square)}/d = 16/3$ ($D_{\mathrm{dark}}\equiv 0$).
+В рамках дискретной квантовой механики (ДКМ) на двусортной системе носителей \gls{symb:auto:m71ba06c5} (в смысле теории моделей А.\,И.~Мальцева; дискретный \gls{symb:Mlayer}-носитель \gls{symb:Z512} на оболочке кубооктаэдра \gls{symb:O2_3} и непрерывный \gls{symb:Ttemp}-носитель макроскопических наблюдаемых) выводятся уравнения гравитационного преломления, галактической динамики без частиц тёмной материи, замкнутых атомных и ядерных оболочек и когерентного снижения кулоновского барьера. Доказано, что знаменатель фазового импеданса ячейки \gls{symb:auto:mcbf21e51} во всех состояниях строго ограничен снизу вакуумным полом \gls{symb:auto:m454eca82}, а на потолке насыщения Паули (\gls{symb:auto:meebaaa17}) достигает конечного максимума \gls{symb:auto:md6e40dc6}, тождественно исключая гравитационную сингулярность \gls{symb:auto:m940549e9}, тогда как отношение 16-состоянийного булева куба грани к \gls{symb:auto:m6e65bd21} пространственным осям даёт универсальный коэффициент голономного гало вакуума \gls{symb:auto:md0fdfac7} (\gls{symb:auto:mf8ebc5db}).
 
-Доказано, что заполнение координационных сфер кубооктаэдра $S_k(3) = 10k^2 + 2$ ($12,42,92,162$) и их спинорных полуоболочек порождает атомные номера благородных газов $Z\in\{2,10,18,36,54,86\}$, ядерные магические числа $\{2,8,20,28,50,82,126,184\}$ с нейтронным островом стабильности сверхтяжёлых ядер $N_{\mathrm{island}}(3) = 2S_3(3) = 2\times 92 = 184$, четыре канонических мультипликативных тождества Безу на $\mathbb{Z}_{512}$ ($25\times 41 - 2\times 512 = 1$, $197\times 13 - 5\times 512 = 1$, $417\times 97 - 79\times 512 = 1$, $183\times 263 - 94\times 512 = 1$) и точное снижение локального кулоновского барьера в $\lfloor D_{\max}(3)/D_{\mathrm{coh}}(3)\rfloor = \lfloor 6\,823\,936/11\,616\rfloor = 587 = 512 + 3\times 25$ раз при синфазной фокусировке всех $12$ лучей кубооктаэдра на фазе когерентного резонанса $A_{\mathrm{coh}}(3) = 128 + 11 = 139$. Все теоремы формально верифицированы в \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
+Доказано, что заполнение координационных сфер кубооктаэдра \gls{symb:auto:mc4e3624a} (\gls{symb:auto:m31dcdf34}) и их спинорных полуоболочек порождает атомные номера благородных газов \gls{symb:auto:m82f4a46d}, ядерные магические числа \gls{symb:auto:mf4c94b90} с нейтронным островом стабильности сверхтяжёлых ядер \gls{symb:auto:m434217cd}, четыре канонических мультипликативных тождества Безу на \gls{symb:Z512} (\gls{symb:auto:mdc00f910}, \gls{symb:auto:me3efa32e}, \gls{symb:auto:mc865b8f2}, \gls{symb:auto:md1db1f26}) и точное снижение локального кулоновского барьера в \gls{symb:auto:m8df87b11} раз при синфазной фокусировке всех 12 лучей кубооктаэдра на фазе когерентного резонанса \gls{symb:auto:m75c863ab}. Все теоремы формально верифицированы в \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
 
 \medskip\noindent
-\textbf{Ключевые слова:} несингулярная дискретная гравитация, отскок Паули, голономное гало вакуума $16/3$, барионный закон Талли--Фишера, ядерные оболочки кубооктаэдра, остров стабильности $N=184$, когерентный коллапс кулоновского барьера, Lean~4.
+\textbf{Ключевые слова:} несингулярная дискретная гравитация, отскок Паули, голономное гало вакуума \gls{symb:auto:mb2ff430d}, барионный зависимость Талли--Фишера, ядерные оболочки кубооктаэдра, остров стабильности \gls{symb:auto:m76ada1fa}, когерентный коллапс кулоновского барьера, Lean~4.
 \end{abstract}
 
-\section{Несингулярная гравитация на импедансе ворот (\texorpdfstring{$\ge 8\,192$}{>= 8192}), предел запирания Паули \texorpdfstring{$833\,\varepsilon$}{833 epsilon} и голономное гало вакуума \texorpdfstring{$16/3$}{16/3}}
+\section{Несингулярная гравитация на импедансе ворот (\gls{symb:auto:m45ce67c7}), предел запирания Паули \gls{symb:auto:mef280ef0} и голономное гало вакуума \gls{symb:auto:mb2ff430d}}
 \label{sec:gravity-halo}
 
-В двусортной системе носителей $\langle\mathcal{M},\mathcal{T}\rangle$ (где термин \emph{носитель} / \emph{carrier} понимается строго в смысле теории моделей А.\,И.~Мальцева~\cite{Malcev1970}) гравитация представляет собой не искривление пустого континуума, а \textbf{второй закон Ньютона в точных целых числах $\Delta^2\varphi(\mathbf{x},t) = \lfloor N_{\mathrm{torque}}(\mathbf{x},t)/D(\mathbf{x},t)\rfloor$} с переменным локальным моментом инерции (фазовым импедансом ячейки) $D(\mathbf{x})$ по $12$ лучам кубооктаэдра $O_2(3)$:
+В двусортной системе носителей \gls{symb:auto:m71ba06c5} (где термин \emph{носитель} / \emph{carrier} понимается строго в смысле теории моделей А.\,И.~Мальцева~\cite{Malcev1970}) гравитация представляет собой не искривление пустого континуума, а \textbf{второй закон Ньютона в точных целых числах \gls{symb:auto:m03c0bf24}} с переменным локальным моментом инерции (фазовым импедансом ячейки) \gls{symb:auto:md5a9f809} по 12 лучам кубооктаэдра \gls{symb:O2_3}:
 \begin{equation}
-  \label{eq:gravity-denom}
-  D(\mathbf{x}) \;=\; \varepsilon(3) \;+\; Q_\square(3)\,\mu(\mathbf{x})^2 \;+\; \mu(\mathbf{x})\sum_{\mathbf{e}\in O_2(3)}\mu(\mathbf{x}+\mathbf{e})\,\mathcal{C}_3\bigl(\Delta\varphi_{\mathbf{e}}(\mathbf{x})\bigr),
-  \qquad \varepsilon(3) := K_P(3)\,Q_\square(3) = 64\times 128 = 8\,192 = 2^{13}.
+ \label{eq:gravity-denom}
+ D(\mathbf{x}) \;=\; \varepsilon(3) \;+\; Q_\square(3)\,\mu(\mathbf{x})^2 \;+\; \mu(\mathbf{x})\sum_{\mathbf{e}\in O_2(3)}\mu(\mathbf{x}+\mathbf{e})\,\mathcal{C}_3\bigl(\Delta\varphi_{\mathbf{e}}(\mathbf{x})\bigr),
+ \qquad \varepsilon(3):= K_P(3)\,Q_\square(3) = 64\times 128 = 8\,192 = 2^{13}.
 \end{equation}
 
-\begin{theorem}[Строго положительный вакуумный пол гравитационного знаменателя $8\,192$ и предел запирания Паули $833\times 8\,192$]
+\begin{theorem}[Строго положительный вакуумный пол гравитационного знаменателя]
 \label{thm:gravity-floor-ceiling}
-При $d=3$ на кольце $\mathbb{Z}_{512}$ и оболочке $O_2(3)$ (\texttt{gravity\_denominator\_strictly\_positive\_floor\_8192}, \texttt{post\_island\_cavitated\_hypernuclei\_neutron\_pasta\_and\_nonsingular\_black\_hole\_core}) во всех допустимых состояниях ($\mu\in[0,64]$, $|\mathcal{C}_3(\Delta\varphi)|\le 128$) знаменатель инерции~\eqref{eq:gravity-denom} удовлетворяет $D(\mathbf{x}) \ge \varepsilon(3) = 8\,192 > 0$, а при максимальном противофазном сжатии на потолке Паули ($\mu = K_P(3) = 64$, $\Delta\varphi = \Phi_{\mathrm{Pauli}}(3) = 256$) достигает конечного максимума запирания
+При \gls{symb:auto:m6e65bd21} на кольце \gls{symb:Z512} и оболочке \gls{symb:O2_3} во всех допустимых состояниях (\gls{symb:auto:m4290a3ab}, \gls{symb:auto:mef7e2ea2}) знаменатель инерции~\eqref{eq:gravity-denom} удовлетворяет \gls{symb:auto:m8fbe4139}, а при максимальном противофазном сжатии на потолке Паули (\gls{symb:auto:m00efb8a1}, \gls{symb:auto:m0bf4e50c}) достигает конечного максимума запирания
 \begin{equation}
-  \label{eq:pauli-max-833}
-  D_{\max}(3) \;=\; \bigl(1 + N_\varphi(3)\,K_P(3)\bigr)\,\varepsilon(3) \;=\; (1 + 13\times 64)\times 8\,192 \;=\; 833\times 8\,192 \;=\; 6\,823\,936
+ \label{eq:pauli-max-833}
+ D_{\max}(3) \;=\; \bigl(1 + N_\varphi(3)\,K_P(3)\bigr)\,\varepsilon(3) \;=\; (1 + 13\times 64)\times 8\,192 \;=\; 833\times 8\,192 \;=\; 6\,823\,936
 \end{equation}
-с максимальным контрастом преломления $D_{\max}(3)/\varepsilon(3) = 833 = 7^2\times 17$, заменяя сингулярность $1/0$ несингулярным ядром с отскоком Паули.
+с максимальным контрастом преломления \gls{symb:auto:me2f5174a}, заменяя сингулярность \gls{symb:auto:m940549e9} несингулярным ядром с отскоком Паули.
 \end{theorem}
 
-\begin{theorem}[Голономное гало вакуума $16/3$ и плоские кривые вращения галактик без тёмной материи]
+\begin{theorem}[Голономное гало вакуума \gls{symb:auto:mb2ff430d} и плоские кривые вращения галактик без тёмной материи]
 \label{thm:gravity-halo}
-В подпороговом внешнем галактическом режиме ($|\Phi|\le 40$, \texttt{catalan\_equivalence\_halo\_16\_3\_and\_automaton\_vacuum\_acceleration}, \texttt{no\_dark\_matter\_and\_vacuum\_holonomy\_halo}) отношение $2^{d_{\mathrm{in}}(\square)} = 16$ булевых состояний квадратной грани к $d=3$ пространственным проекциям даёт универсальный коэффициент вакуумного гало $2^{d_{\mathrm{in}}(\square)}/d = 16/3$ (избыточный вклад $(16-3)/3 = 13/3 = N_\varphi(3)/d$) и барионный закон Талли--Фишера $v^4\propto M_b$ при нулевой плотности небарионной тёмной материи ($D_{\mathrm{dark}}\equiv 0$).
+В подпороговом внешнем галактическом режиме (\gls{symb:auto:m8a03c52d}) отношение \gls{symb:auto:m35d61e59} булевых состояний квадратной грани к \gls{symb:auto:m6e65bd21} пространственным проекциям даёт универсальный коэффициент вакуумного гало \gls{symb:auto:md0fdfac7} (избыточный вклад \gls{symb:auto:m019813b9}) и барионный зависимость Талли--Фишера \gls{symb:auto:ma8678318} при нулевой плотности небарионной тёмной материи (\gls{symb:auto:mf8ebc5db}).
 \end{theorem}
 
-\section{Атомные и ядерные оболочки кубооктаэдра, остров стабильности \texorpdfstring{$N=184$}{N=184}, четыре замка Безу на \texorpdfstring{$\mathbb{Z}_{512}$}{Z512} и когерентный \texorpdfstring{$587$}{587}-кратный коллапс барьера}
+\section{Атомные и ядерные оболочки кубооктаэдра, остров стабильности \gls{symb:auto:m76ada1fa}, четыре замка Безу на \gls{symb:Z512} и когерентный \gls{symb:auto:me4dd8a3f}-кратный коллапс барьера}
 \label{sec:nuclear-587}
 
-\begin{theorem}[Замкнутые оболочки кубооктаэдра и остров стабильности $N_{\mathrm{island}}=184$]
+\begin{theorem}[Замкнутые оболочки кубооктаэдра и остров стабильности \gls{symb:auto:mf158c4c7}]
 \label{thm:nuclear-shells-184}
-При $d=3$ (\texttt{generative\_periodic\_table\_feynman\_core\_limits\_and\_end\_to\_end\_dna\_genesis}, \texttt{superheavy\_synthesis\_recipes\_and\_uranium\_shell\_transfer\_to\_island\_184}) заполнение координационных сфер $S_k(3) = 10k^2 + 2 \in \{12,42,92,162\}$ и их спинорных подоболочек порождает атомные номера благородных газов $Z\in\{2,10,18,36,54,86,118\}$, критический предел ядра Фейнмана $Z_{\mathrm{crit}} = 137$ и ядерные магические числа $\{2,8,20,28,50,82,126,184\}$, где нейтронный остров стабильности сверхтяжёлых ядер равен удвоенной третьей сфере кубооктаэдра: $N_{\mathrm{island}}(3) = 2S_3(3) = 2\times 92 = 184$.
+При \gls{symb:auto:m6e65bd21} заполнение координационных сфер \gls{symb:auto:md360f069} и их спинорных подоболочек порождает атомные номера благородных газов \gls{symb:auto:me95f6023}, критический предел ядра Фейнмана \gls{symb:auto:m8ac57073} и ядерные магические числа \gls{symb:auto:mf4c94b90}, где нейтронный остров стабильности сверхтяжёлых ядер равен удвоенной третьей сфере кубооктаэдра: \gls{symb:auto:m434217cd}.
 \end{theorem}
 
-\begin{theorem}[Четыре тождества Безу на $\mathbb{Z}_{512}$ и когерентное снижение кулоновского барьера в $587$ раз]
+\begin{theorem}[Четыре тождества Безу на \gls{symb:Z512} и когерентное снижение кулоновского барьера в 587 раз]
 \label{thm:nuclear-587}
-При $d=3$ (\texttt{coherent\_cuboctahedron\_barrier\_collapse\_587x}):
+При \gls{symb:auto:m6e65bd21}:
 \begin{enumerate}[label=\textbf{(\roman*)},leftmargin=*,noitemsep]
-\item вакуумная единица $\mu_{\mathrm{vac}}(3) = 1$ имеет четыре канонических мультипликативных разложения Безу по модулю $N_{\mathrm{ring}}(3) = 512$:
-  \begin{equation}
-    \label{eq:four-bezout-512}
-    \begin{aligned}
-      25\times 41 - 2\times 512 &= 1025 - 1024 = 1 &\quad &\bigl(d_{\mathrm{out}}(E)^2\cdot\Delta\varphi_{\mathrm{disc}}(3) \equiv 1\pmod{512}\bigr), \\
-      197\times 13 - 5\times 512 &= 2561 - 2560 = 1 &\quad &\bigl(A(^{197}_{79}\mathrm{Au})\cdot N_\varphi(3) \equiv 1\pmod{512}\bigr), \\
-      417\times 97 - 79\times 512 &= 40\,449 - 40\,448 = 1 &\quad &\bigl(3 A_{\mathrm{coh}}(139)\cdot\hat{M}(97) - Z(\mathrm{Au}_{79})\cdot 512 = 1\bigr), \\
-      183\times 263 - 94\times 512 &= 48\,129 - 48\,128 = 1 &\quad &\bigl((N_{\mathrm{island}}-1)\cdot\mathrm{IV}(263) - Z(\mathrm{Pu}_{94})\cdot 512 = 1\bigr);
-    \end{aligned}
-  \end{equation}
-\item синфазная фокусировка всех $12$ лучей $O_2(3)$ на фазе когерентного резонанса $A_{\mathrm{coh}}(3) = Q_\square(3) + |O_2(3)| - 1 = 128 + 11 = 139$ ($\mathcal{C}_3(139) = -11$, $\mathcal{S}_3(139) = +117 = 9\times 13$) вычитает $12\times 11 = 132$ из локального импеданса ворот, снижая барьер с $D_{\max}(3) = 6\,823\,936$ до $D_{\mathrm{coh}}(3) = 11\,616$ ровно в
-  \begin{equation}
-    \label{eq:collapse-587}
-    \left\lfloor \frac{D_{\max}(3)}{D_{\mathrm{coh}}(3)}\right\rfloor \;=\; \left\lfloor \frac{6\,823\,936}{11\,616}\right\rfloor \;=\; 587 \;=\; 512 + 3\times 25 \;=\; N_{\mathrm{ring}}(3) + d\cdot d_{\mathrm{out}}(E)^2 \text{ раз.}
-  \end{equation}
+\item вакуумная единица \gls{symb:auto:m7691cfac} имеет четыре канонических мультипликативных разложения Безу по модулю \gls{symb:auto:m4c7607ff}:
+ \begin{equation}
+ \label{eq:four-bezout-512}
+ \begin{aligned}
+ 25\times 41 - 2\times 512 &= 1025 - 1024 = 1 &\quad &\bigl(d_{\mathrm{out}}(E)^2\cdot\Delta\varphi_{\mathrm{disc}}(3) \equiv 1\pmod{512}\bigr), \\
+ 197\times 13 - 5\times 512 &= 2561 - 2560 = 1 &\quad &\bigl(A(^{197}_{79}\mathrm{Au})\cdot N_\varphi(3) \equiv 1\pmod{512}\bigr), \\
+ 417\times 97 - 79\times 512 &= 40\,449 - 40\,448 = 1 &\quad &\bigl(3 A_{\mathrm{coh}}(139)\cdot\hat{M}(97) - Z(\mathrm{Au}_{79})\cdot 512 = 1\bigr), \\
+ 183\times 263 - 94\times 512 &= 48\,129 - 48\,128 = 1 &\quad &\bigl((N_{\mathrm{island}}-1)\cdot\mathrm{IV}(263) - Z(\mathrm{Pu}_{94})\cdot 512 = 1\bigr);
+ \end{aligned}
+ \end{equation}
+\item синфазная фокусировка всех 12 лучей \gls{symb:O2_3} на фазе когерентного резонанса \gls{symb:auto:m37c0c95a} (\gls{symb:auto:m883f1825}, \gls{symb:auto:m60de0af0}) вычитает \gls{symb:auto:m3a8a54ab} из локального импеданса ворот, снижая барьер с \gls{symb:auto:m434575da} до \gls{symb:auto:m17a4c2a5} ровно в
+ \begin{equation}
+ \label{eq:collapse-587}
+ \left\lfloor \frac{D_{\max}(3)}{D_{\mathrm{coh}}(3)}\right\rfloor \;=\; \left\lfloor \frac{6\,823\,936}{11\,616}\right\rfloor \;=\; 587 \;=\; 512 + 3\times 25 \;=\; N_{\mathrm{ring}}(3) + d\cdot d_{\mathrm{out}}(E)^2 \text{ раз.}
+ \end{equation}
 \end{enumerate}
 \end{theorem}
 

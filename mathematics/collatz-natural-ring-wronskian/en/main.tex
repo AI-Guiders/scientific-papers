@@ -17,7 +17,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Integer Kinematics of Two-Screw Planetary Gear Cascades on $\mathbb{Z}_{P}$, $\mathbb{Z}_{Q}$, and $\mathbb{Z}_{P - Q}$:\\ Counter-Rotating Gear Splice, Willis Differential Balance, and Symmetric Group $S_b$ Stage-Permutation Squeeze in Lean~4}}
+\title{\textbf{Integer Kinematics of Two-Screw Planetary Gear Cascades on \gls{symb:auto:m3586e633}, \gls{symb:auto:mb158a236}, and \gls{symb:auto:m71e281f1}:\\ Counter-Rotating Gear Splice, Willis Differential Balance, and Symmetric Group \gls{symb:auto:m56827493} Stage-Permutation Squeeze in Lean~4}}
 \author{Dmitrii A.~Karataev\thanks{AI-Guiders Research (\url{https://github.com/AI-Guiders}). Formal Lean~4 verification and analytical development were conducted in partnership with \emph{Luch} (AI research partner, AI-Guiders).}}
 \date{2026}
 
@@ -25,221 +25,221 @@
 \maketitle
 
 \begin{abstract}
-We formulate the Collatz $3n+1$ problem as a discrete trajectory dynamics problem on the two-sorted algebraic carrier structure $\langle\mathcal{M},\mathcal{T}\rangle$ (in the model-theoretic sense of A.\,I.~Mal'cev) over the natural modular rings $\mathbb{Z}_{2^a}$, $\mathbb{Z}_{3^b}$, and the Pillai gap ring $\mathbb{Z}_{C_{a,b}}$ ($C_{a,b} = 2^a - 3^b$). First, we establish two-arc trajectory composition and the $2\times 2$ Wronskian cycle chord law (\texttt{thm18}), the unimodular $\mathrm{SL}_2(\mathbb{Z})$ Catalan exponent-basis decomposition ($u = 2a - 3b \ge 1,\ v = 2b - a \ge 1$) with its sign-free positive cycle Wronskian sum (\texttt{thm19}), and the dual residual-drift tower (\texttt{thm20}). Second, viewing each odd step $3 n_k + 1 = 2^{\alpha_k} n_{k+1}$ as an orthogonal link of the planetary differential frame $\mathcal{F}_3$ with unique stationary root $n^* = 1$ at $2^{\alpha^*} = 4$ (\texttt{thm21}) and constructive Fermat infinite-descent reduction (\texttt{thm22}), we split the trajectory into two counter-rotating planetary gear cascades: a clockwise forward rotor in $\mathbb{Z}_{2^{a_1}}$ and a counter-clockwise backward rotor from the root $4\text{--}2\text{--}1$ in $\mathbb{Z}_{3^{b_2}}^\times$. We prove that the backward rotor has zero modulo-$3$ dead ends (\texttt{thm23}), splices coaxially with the forward rotor via a strictly positive pure-ternary Sikorsky determinant $3^{b_1+b_2}(n_{\mathrm{start}} - n_{\mathrm{mid}})$ (\texttt{thm24}), and exhibits automatic $2$-adic / $3$-adic gear-tooth meshing (\texttt{thm25}). Finally, from the single-step Wronskian excess identity (\texttt{thm26}), we derive the $3$-free pure-binary balance law and dual-drift conservation $D_{a,b} + \mathcal{E}_{a,b} \equiv (4^b - 3^b) n_0$ (\texttt{thm27}), the finite centered $(2,3)$-radix expansion and Plus--Minus rotor duality $S_+ + S_d \equiv 2^a - 3^b$ (\texttt{thm28}), and the double $\mathrm{SL}_2(\mathbb{Z})$ Bézout lock and unconditional $r_0 = 0$ descent for the odd cores $q_m = (n^{(m)} + 1)/2^{r_m + 1}$ (\texttt{thm29}, verified in \texttt{CollatzPlanetarySplice.lean} with \texttt{0 sorryAx} and \texttt{0 Classical.choice}).
+We formulate the Collatz \gls{symb:auto:ma4373b73} problem as a discrete trajectory dynamics problem on the two-sorted algebraic carrier structure \gls{symb:auto:m71ba06c5} (in the model-theoretic sense of A.\,I.~Mal'cev) over the natural modular rings \gls{symb:auto:m21ed9b9b}, \gls{symb:auto:m8c5179fe}, and the Pillai gap ring \gls{symb:auto:m18070e91} (\gls{symb:auto:mfe0a4b3e}). First, we establish two-arc trajectory composition and the \gls{symb:auto:md357164a} Wronskian cycle chord law (\texttt{thm18}), the unimodular \gls{symb:SL2Z} Catalan exponent-basis decomposition (\gls{symb:auto:m0c90f27b}) with its sign-free positive cycle Wronskian sum (\texttt{thm19}), and the dual residual-drift tower (\texttt{thm20}). Second, viewing each odd step \gls{symb:auto:m2e2230e9} as an orthogonal link of the planetary differential frame \gls{symb:F3frame} with unique stationary root \gls{symb:auto:m3352ab3d} at \gls{symb:auto:me95b7b8f} (\texttt{thm21}) and constructive Fermat infinite-descent reduction (\texttt{thm22}), we split the trajectory into two counter-rotating planetary gear cascades: a clockwise forward rotor in \gls{symb:auto:m4fa542b2} and a counter-clockwise backward rotor from the root \gls{symb:auto:m79ba51ff} in \gls{symb:auto:m2a186af0}. We prove that the backward rotor has zero modulo-3 dead ends (\texttt{thm23}), splices coaxially with the forward rotor via a strictly positive pure-ternary Sikorsky determinant \gls{symb:auto:mf940cafe} (\texttt{thm24}), and exhibits automatic 2-adic / 3-adic gear-tooth meshing (\texttt{thm25}). Finally, from the single-step Wronskian excess identity (\texttt{thm26}), we derive the 3-free pure-binary balance law and dual-drift conservation \gls{symb:auto:m2e25015e} (\texttt{thm27}), the finite centered \gls{symb:auto:m8798a9e7}-radix expansion and Plus--Minus rotor duality \gls{symb:auto:ma74c31fa} (\texttt{thm28}), and the double \gls{symb:SL2Z} Bézout lock and unconditional \gls{symb:auto:md6fc90bf} descent for the odd cores \gls{symb:auto:mf6926ed5} (\texttt{thm29}, verified in with \texttt{0 sorryAx} and \texttt{0 Classical.choice}).
 \end{abstract}
 
-\section{Equation of Motion on $\mathbb{Z}_{2^a}$, $\mathbb{Z}_{3^b}$, and $\mathbb{Z}_{2^a - 3^b}$ and Two-Arc Wronskian}
+\section{Equation of Motion on \gls{symb:auto:m21ed9b9b}, \gls{symb:auto:m8c5179fe}, and \gls{symb:auto:m7b03c56d} and Two-Arc Wronskian}
 \label{sec:two-arc-wronskian}
 
-Throughout this paper, we follow A.\,I.~Mal'cev~\cite{Malcev1973} in defining a \emph{carrier} (\emph{nositel'}) as the underlying domain set of a sort in a two-sorted algebraic structure $\langle\mathcal{M},\mathcal{T}\rangle$. Over $a \ge 1$ binary steps of the compressed Collatz operator $T(x) = x/2$ ($x$ even), $T(x) = (3x+1)/2$ ($x$ odd) involving $b \in \{0,\dots,a\}$ odd steps at cumulative binary exponents $0 = s_0 < s_1 < \dots < s_{b-1} < s_b = a$ ($\alpha_k = s_{k+1} - s_k \ge 1$), the trajectory from $n_0 = n_{\mathrm{start}}$ to $n_b = n_{\mathrm{final}} = T^{(a)}(n_0)$ satisfies
+Throughout this paper, we follow A.\,I.~Mal'cev~\cite{Malcev1973} in defining a \emph{carrier} (\emph{nositel'}) as the underlying domain set of a sort in a two-sorted algebraic structure \gls{symb:auto:m71ba06c5}. Over \gls{symb:auto:m23fbf5ae} binary steps of the compressed Collatz operator \gls{symb:auto:m35ee167f} (\gls{symb:auto:m11f6ad8e} even), \gls{symb:auto:m56788ef2} (\gls{symb:auto:m11f6ad8e} odd) involving \gls{symb:auto:mb4ee3b22} odd steps at cumulative binary exponents \gls{symb:auto:m9c2f07c5} (\gls{symb:auto:mc8b06841}), the trajectory from \gls{symb:auto:m86a49c0d} to \gls{symb:auto:m7c096ea8} satisfies
 \begin{equation}
-  \label{eq:collatz-equation-of-motion}
-  2^a \cdot n_b \;-\; 3^b \cdot n_0 \;=\; D_{a,b}, \qquad
-  D_{a,b} \;:=\; \sum_{k=0}^{b-1} 3^{b-1-k}\,2^{s_k}, \qquad
-  3^b - 2^b \;\le\; D_{a,b} \;\le\; 2^{a-b}\bigl(3^b - 2^b\bigr).
+ \label{eq:collatz-equation-of-motion}
+ 2^a \cdot n_b \;-\; 3^b \cdot n_0 \;=\; D_{a,b}, \qquad
+ D_{a,b} \;:=\; \sum_{k=0}^{b-1} 3^{b-1-k}\,2^{s_k}, \qquad
+ 3^b - 2^b \;\le\; D_{a,b} \;\le\; 2^{a-b}\bigl(3^b - 2^b\bigr).
 \end{equation}
 
-\begin{theorem}[Two-arc trajectory composition and $2\times 2$ Wronskian chord law, \texttt{thm18}]
+\begin{theorem}[Two-arc trajectory composition and \gls{symb:auto:md357164a} Wronskian chord law]
 \label{thm:two-arc-wronskian}
-Given two consecutive trajectory arcs $P_1 n_{\mathrm{mid}} - Q_1 n_{\mathrm{start}} = D_1$ and $P_2 n_{\mathrm{final}} - Q_2 n_{\mathrm{mid}} = D_2$ ($C_i = P_i - Q_i$, $C_{\mathrm{tot}} = P_1 P_2 - Q_1 Q_2 = Q_2 C_1 + P_1 C_2$, $D_{\mathrm{tot}} = Q_2 D_1 + P_1 D_2$), the composite displacement satisfies $(P_1 P_2)(n_{\mathrm{final}} - n_{\mathrm{start}}) + C_{\mathrm{tot}} n_{\mathrm{start}} \equiv D_{\mathrm{tot}}$. On any closed cycle ($n_{\mathrm{final}} = n_{\mathrm{start}}$), the chord displacement equals the $2\times 2$ Wronskian determinant:
+Given two consecutive trajectory arcs \gls{symb:auto:m4c748e5e} and \gls{symb:auto:ma7048aae} (\gls{symb:auto:mb47999bf}, \gls{symb:auto:m1a723790}, \gls{symb:auto:m7f6de5c1}), the composite displacement satisfies \gls{symb:auto:m73c2435a}. On any closed cycle (\gls{symb:auto:m2f3383fd}), the chord displacement equals the \gls{symb:auto:md357164a} Wronskian determinant:
 \begin{equation}
-  \label{eq:cycle-wronskian-chord}
-  C_{\mathrm{tot}}\,n_{\mathrm{start}} = Q_2 D_1 + P_1 D_2, \qquad
-  C_{\mathrm{tot}}\,n_{\mathrm{mid}} = P_2 D_1 + Q_1 D_2, \qquad
-  C_{\mathrm{tot}}\,\bigl(n_{\mathrm{mid}} - n_{\mathrm{start}}\bigr) \;\equiv\; C_2 D_1 - C_1 D_2.
+ \label{eq:cycle-wronskian-chord}
+ C_{\mathrm{tot}}\,n_{\mathrm{start}} = Q_2 D_1 + P_1 D_2, \qquad
+ C_{\mathrm{tot}}\,n_{\mathrm{mid}} = P_2 D_1 + Q_1 D_2, \qquad
+ C_{\mathrm{tot}}\,\bigl(n_{\mathrm{mid}} - n_{\mathrm{start}}\bigr) \;\equiv\; C_2 D_1 - C_1 D_2.
 \end{equation}
 \end{theorem}
 
-\begin{theorem}[Unimodular $\mathrm{SL}_2(\mathbb{Z})$ Catalan exponent-basis and sign-free positive cycle Wronskian sum, \texttt{thm19}]
+\begin{theorem}[Unimodular \gls{symb:SL2Z} Catalan exponent-basis and sign-free positive cycle Wronskian sum]
 \label{thm:catalan-sl2-basis}
 The unimodular matrix $\mathcal{B}_{2,3} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$ ($\det\mathcal{B}_{2,3} = +1$) decomposes every exponent pair $(a,b)\in\mathbb{Z}^2$ uniquely into $u = 2a - 3b$ and $v = 2b - a$ ($2u + 3v = a,\ u + 2v = b$). For every contracting cycle ($\frac{3}{2} < \frac{a}{b} < 2$), both coordinates are strictly positive ($u \ge 1,\ v \ge 1$), factoring $2^a = 4^u\cdot 8^v$ and $3^b = 3^u\cdot 9^v$ and converting~\eqref{eq:cycle-wronskian-chord} between the $(4^u,3^u)$ and $(8^v,9^v)$ blocks into a sign-free sum of two strictly positive terms:
 \begin{equation}
-  \label{eq:positive-wronskian-sum}
-  \bigl(2^a - 3^b\bigr)\cdot\bigl(n_{\mathrm{start}} - n_{\mathrm{mid}}\bigr) \;\equiv\; \underbrace{\bigl(9^v - 8^v\bigr)\,D_1}_{> 0} \;+\; \underbrace{\bigl(4^u - 3^u\bigr)\,D_2}_{> 0} \;>\; 0.
+ \label{eq:positive-wronskian-sum}
+ \bigl(2^a - 3^b\bigr)\cdot\bigl(n_{\mathrm{start}} - n_{\mathrm{mid}}\bigr) \;\equiv\; \underbrace{\bigl(9^v - 8^v\bigr)\,D_1}_{> 0} \;+\; \underbrace{\bigl(4^u - 3^u\bigr)\,D_2}_{> 0} \;>\; 0.
 \end{equation}
 \end{theorem}
 
-\begin{theorem}[Cyclic drift shift law in $\mathbb{Z}_{2^a - 3^b}$ and dual residual-drift transition, \texttt{thm20}]
+\begin{theorem}[Cyclic drift shift law in \gls{symb:auto:m7b03c56d} and dual residual-drift transition]
 \label{thm:dual-drift-tower}
-At any step $k$ along a trajectory of total powers $(2^a, 3^b)$ ($C_{\mathrm{tot}} = 2^a - 3^b$), the total drift polynomials of consecutive cyclic shifts $D_{\mathrm{tot}}^{(k)} = 3^{b-1} + 2^{\alpha_k} D_2^{(k)}$ and $D_{\mathrm{tot}}^{(k+1)} = 2^{a - \alpha_k} + 3 D_2^{(k)} = 3^{b-1} + 2^{\alpha_{k+1}} D_2^{(k+1)}$ satisfy
+At any step \gls{symb:auto:m13fbd79c} along a trajectory of total powers \gls{symb:auto:md4fef640} (\gls{symb:auto:mac1b2c90}), the total drift polynomials of consecutive cyclic shifts \gls{symb:auto:m22e5a9ce} and \gls{symb:auto:md7c788f3} satisfy
 \begin{equation}
-  \label{eq:cyclic-drift-shift}
-  2^{\alpha_k}\,D_{\mathrm{tot}}^{(k+1)} \;-\; 3\,D_{\mathrm{tot}}^{(k)} \;\equiv\; 2^a - 3^b \;=\; C_{\mathrm{tot}}, \qquad
-  2^{\alpha_{k+1}}\,D_2^{(k+1)} \;-\; 3\,D_2^{(k)} \;\equiv\; 2^{a - \alpha_k} \;-\; 3^{b-1},
+ \label{eq:cyclic-drift-shift}
+ 2^{\alpha_k}\,D_{\mathrm{tot}}^{(k+1)} \;-\; 3\,D_{\mathrm{tot}}^{(k)} \;\equiv\; 2^a - 3^b \;=\; C_{\mathrm{tot}}, \qquad
+ 2^{\alpha_{k+1}}\,D_2^{(k+1)} \;-\; 3\,D_2^{(k)} \;\equiv\; 2^{a - \alpha_k} \;-\; 3^{b-1},
 \end{equation}
-propagating divisibility $C_{\mathrm{tot}} \mid D_{\mathrm{tot}}^{(k)}$ invariantly across all $b$ cyclic shifts ($\gcd(6, C_{\mathrm{tot}}) = 1$) and enforcing $(2^a - 3^b) n_k \ge 3^{b-1} + 2^{\alpha_k}(3^{b-1} - 2^{b-1})$ at every cycle vertex $n_k$.
+propagating divisibility \gls{symb:auto:m553183b7} invariantly across all \gls{symb:auto:me9d71f5e} cyclic shifts (\gls{symb:auto:m03a66903}) and enforcing \gls{symb:auto:ma02018b6} at every cycle vertex \gls{symb:auto:mb1d70855}.
 \end{theorem}
 
-\section{Counter-Rotating Planetary Gear Splice in $\mathbb{Z}_{2^{a_1}} \times \mathbb{Z}_{3^{b_2}}^\times$ and Automatic Tooth Meshing}
+\section{Counter-Rotating Planetary Gear Splice in \gls{symb:auto:m9bd497bc} and Automatic Tooth Meshing}
 \label{sec:planetary-splice}
 
-\begin{theorem}[Unique planetary gear stationary root $n^* = 1$ and differential closure $3^b n_0 + D_{a,b} = 2^a$, \texttt{thm21}]
+\begin{theorem}[Unique planetary gear stationary root \gls{symb:auto:m3352ab3d} and differential closure \gls{symb:auto:m9a0e8da8}]
 \label{thm:planetary-stationary-point}
-Each odd Collatz step is an orthogonal link $\mathbf{r}_k \cdot \mathbf{\omega}_k = 3 n_k + 1 - 2^{\alpha_k} n_{k+1} = 0$ of the planetary differential frame $\mathcal{F}_3$ ($\mathbf{r}_k = (3, 1, 2^{\alpha_k})$, $\mathbf{\omega}_k = (n_k, 1, -n_{k+1})$). Its stationary equation $(2^{\alpha_k} - 3) n^* = 1$ ($n^* \ge 1$) has the unique positive integer solution $2^{\alpha^*} = 4$ ($\alpha^* = 2$) and $n^* = 1$, and a $b$-step cascade reaches $n_b = 1$ if and only if $3^b n_0 + D_{a,b} = 2^a$.
+Each odd Collatz step is an orthogonal link \gls{symb:auto:md06f2608} of the planetary differential frame \gls{symb:F3frame} (\gls{symb:auto:m6739d370}, \gls{symb:auto:ma01fa0ec}). Its stationary equation \gls{symb:auto:m71625c4a} (\gls{symb:auto:m427830a6}) has the unique positive integer solution \gls{symb:auto:me95b7b8f} (\gls{symb:auto:m8c5366d3}) and \gls{symb:auto:m3352ab3d}, and a \gls{symb:auto:me9d71f5e}-step cascade reaches \gls{symb:auto:mad6e10b2} if and only if \gls{symb:auto:m9a0e8da8}.
 \end{theorem}
 
-\begin{theorem}[Constructive Fermat infinite-descent reduction on arbitrary stages $(2^a, 3^b)$, \texttt{thm22}]
+\begin{theorem}[Constructive Fermat infinite-descent reduction on arbitrary stages \gls{symb:auto:md4fef640}]
 \label{thm:fermat-descent-reduction}
-Along any $a$-step trajectory $2^a n_b - 3^b n_0 = D_{a,b}$, the descent step satisfies $2^a(n_0 - n_b) \equiv (2^a - 3^b) n_0 - D_{a,b}$, so strict descent $n_b < n_0$ holds if and only if $(2^a - 3^b) n_0 > D_{a,b}$. By constructive well-founded induction on $\mathbb{N}$ (\texttt{collatz\_global\_convergence\_from\_local\_descent}, \texttt{0 Classical.choice}), local descent for every $n_0 > 1$ constructively implies global convergence to $n^* = 1$ for every $n_0 \ge 1$.
+Along any \gls{symb:a}-step trajectory \gls{symb:auto:m7f0792d0}, the descent step satisfies \gls{symb:auto:m7c86cf09}, so strict descent \gls{symb:auto:m092b2992} holds if and only if \gls{symb:auto:md949eae6}. By constructive well-founded induction on \gls{symb:Nset} (\texttt{0 Classical.choice}), local descent for every \gls{symb:auto:m2ef9c83d} constructively implies global convergence to \gls{symb:auto:m3352ab3d} for every \gls{symb:auto:m992c298f}.
 \end{theorem}
 
-\begin{theorem}[Dead-end-free ternary prefix decomposition in $\mathbb{Z}_{3^b}^\times$ and $2^{a+1}$ construction modulus, \texttt{thm23}]
+\begin{theorem}[Dead-end-free ternary prefix decomposition in \gls{symb:auto:m8c5456ba} and \gls{symb:auto:m3a73ac05} construction modulus]
 \label{thm:ternary-prefix-closure}
-For any prefix of $b - 1$ gear steps $0 = s_0 < s_1 < \dots < s_{b-1}$ with prefix drift $D_{b-1}$ and final gear ratio $2^{\alpha_{b-1}}$ ($a = s_{b-1} + \alpha_{b-1}$), the total drift splits as $D_{a,b} = 2^{s_{b-1}} + 3 D_{b-1} \equiv 2^{s_{b-1}} \not\equiv 0 \pmod 3$ ($\gcd(D_{a,b}, 3^b) = 1$, zero modulo-$3$ dead ends), and stationary closure $3^b n_0 + D_{a,b} = 2^a$ is equivalent to $2^{s_{b-1}}(2^{\alpha_{b-1}} - 1) = 3(3^{b-1} n_0 + D_{b-1})$. Conversely, any two starting integers $n_0, n'_0$ sharing the same $b$-step gear vector with odd outputs $n_b = 2 k_b + 1,\ n'_b = 2 k'_b + 1$ are locked modulo $2^{a+1}$ by $3^b(n_0 - n'_0) = 2^{a+1}(k_b - k'_b)$.
+For any prefix of \gls{symb:auto:m9bef102f} gear steps \gls{symb:auto:mb5759e1c} with prefix drift \gls{symb:auto:m2aa555f5} and final gear ratio \gls{symb:auto:m7d766704} (\gls{symb:auto:m27ef4fc0}), the total drift splits as \gls{symb:auto:m425ae204} (\gls{symb:auto:m35ec0e78}, zero modulo-3 dead ends), and stationary closure \gls{symb:auto:m9a0e8da8} is equivalent to \gls{symb:auto:m3cd5f181}. Conversely, any two starting integers \gls{symb:auto:m3dcfd8de} sharing the same \gls{symb:auto:me9d71f5e}-step gear vector with odd outputs \gls{symb:auto:mdbc8ad73} are locked modulo \gls{symb:auto:m3a73ac05} by \gls{symb:auto:mfc5b2870}.
 \end{theorem}
 
-\begin{theorem}[Counter-rotating forward--backward planetary gear splice in $\mathbb{Z}_{2^{a_1}} \times \mathbb{Z}_{3^{b_2}}^\times$, \texttt{thm24}]
+\begin{theorem}[Counter-rotating forward--backward planetary gear splice in \gls{symb:auto:m9bd497bc}]
 \label{thm:counter-rotating-splice}
-Splitting a path from $n_{\mathrm{start}}$ to the root $n^* = 1$ at an intermediate meeting point $n_{\mathrm{mid}}$ into a clockwise forward rotor $2^{a_1} n_{\mathrm{mid}} = 3^{b_1} n_{\mathrm{start}} + D_1$ in $\mathbb{Z}_{2^{a_1}}$ and a counter-clockwise backward rotor $3^{b_2} n_{\mathrm{mid}} = 2^{a_2} - D_2$ in $\mathbb{Z}_{3^{b_2}}^\times$ decouples their modular conditions via
+Splitting a path from \gls{symb:auto:mc49a693f} to the root \gls{symb:auto:m3352ab3d} at an intermediate meeting point \gls{symb:auto:m5a47d758} into a clockwise forward rotor \gls{symb:auto:m21386efb} in \gls{symb:auto:m4fa542b2} and a counter-clockwise backward rotor \gls{symb:auto:m6fd1bc42} in \gls{symb:auto:m2a186af0} decouples their modular conditions via
 \begin{equation}
-  \label{eq:counter-rotating-splice}
-  3^{b_2}\bigl(3^{b_1} n_{\mathrm{start}} + D_1\bigr) \;=\; 2^{a_1}\bigl(2^{a_2} - D_2\bigr), \qquad
-  n_{\mathrm{mid}} \;=\; v\,\bigl(3^{b_1} n_{\mathrm{start}} + D_1\bigr) \;-\; u\,\bigl(2^{a_2} - D_2\bigr)
+ \label{eq:counter-rotating-splice}
+ 3^{b_2}\bigl(3^{b_1} n_{\mathrm{start}} + D_1\bigr) \;=\; 2^{a_1}\bigl(2^{a_2} - D_2\bigr), \qquad
+ n_{\mathrm{mid}} \;=\; v\,\bigl(3^{b_1} n_{\mathrm{start}} + D_1\bigr) \;-\; u\,\bigl(2^{a_2} - D_2\bigr)
 \end{equation}
-($2^{a_1} v - 3^{b_2} u = 1$), and replaces the sign-changing Pillai gap denominator $2^a - 3^b$ by the strictly positive pure-ternary Sikorsky determinant $3^{b_1 + b_2} > 0$:
+(\gls{symb:auto:mc91a492e}), and replaces the sign-changing Pillai gap denominator \gls{symb:auto:m49dff33c} by the strictly positive pure-ternary Sikorsky determinant \gls{symb:auto:mb575bdc4}:
 \begin{equation}
-  \label{eq:pure-ternary-chord-law}
-  3^{b_1 + b_2}\,\bigl(n_{\mathrm{start}} - n_{\mathrm{mid}}\bigr) \;\equiv\; \det\begin{pmatrix} 2^{a_1} - 3^{b_1} & D_1 \\ 3^{b_2} & 2^{a_2} - D_2 \end{pmatrix} \;=\; \bigl(2^{a_1} - 3^{b_1}\bigr)\,\bigl(2^{a_2} - D_2\bigr) \;-\; 3^{b_2}\,D_1.
+ \label{eq:pure-ternary-chord-law}
+ 3^{b_1 + b_2}\,\bigl(n_{\mathrm{start}} - n_{\mathrm{mid}}\bigr) \;\equiv\; \det\begin{pmatrix} 2^{a_1} - 3^{b_1} & D_1 \\ 3^{b_2} & 2^{a_2} - D_2 \end{pmatrix} \;=\; \bigl(2^{a_1} - 3^{b_1}\bigr)\,\bigl(2^{a_2} - D_2\bigr) \;-\; 3^{b_2}\,D_1.
 \end{equation}
 \end{theorem}
 
-\begin{theorem}[Automatic $2$-adic / $3$-adic gear-tooth meshing and inductive step-peeling law, \texttt{thm25}]
+\begin{theorem}[Automatic 2-adic / 3-adic gear-tooth meshing and inductive step-peeling law]
 \label{thm:gear-tooth-meshing}
-Writing the backward-rotor drift as $D_{\mathrm{tot}} = 3^{b-1} + 2^{\alpha_0} D_{\mathrm{rem}}$ ($a > \alpha_0 \ge 1$), the single $3$-adic closure equation $3^b n_0 + D_{\mathrm{tot}} = 2^a$ is identically equivalent to $3^{b-1}(3 n_0 + 1) = 2^{\alpha_0}(2^{a - \alpha_0} - D_{\mathrm{rem}})$. Since $2^{a - \alpha_0}$ is even and $D_{\mathrm{rem}} \equiv 3^{b-2} \equiv 1 \pmod 2$ is odd, the cofactor $2^{a - \alpha_0} - D_{\mathrm{rem}}$ is strictly odd, so the forward Collatz step automatically engages the exact gear ratio $\nu_2(3 n_0 + 1) = \alpha_0$ ($3 n_0 + 1 = 2^{\alpha_0} n_1$) and peels off the first link into $3^{b-1} n_1 + D_{\mathrm{rem}} = 2^{a - \alpha_0}$.
+Writing the backward-rotor drift as \gls{symb:auto:m3ce9757a} (\gls{symb:auto:m1ebd396f}), the single 3-adic closure equation \gls{symb:auto:mc96b88c2} is identically equivalent to \gls{symb:auto:m51591b30}. Since \gls{symb:auto:mdc12fbe6} is even and \gls{symb:auto:m199411d6} is odd, the cofactor \gls{symb:auto:m0df2760e} is strictly odd, so the forward Collatz step automatically engages the exact gear ratio \gls{symb:auto:m1e7d09f3} (\gls{symb:auto:mee1f09da}) and peels off the first link into \gls{symb:auto:m5bc4c588}.
 \end{theorem}
 
 \section{Pure-Binary Dual-Drift Conservation, Plus--Minus Rotor Duality, and Odd-Core Dynamics}
 \label{sec:dual-drift-and-odd-cores}
 
-\begin{theorem}[Single-step planetary Wronskian excess identity and $2^a$-free Bernoulli--Euler drift bound, \texttt{thm26}]
+\begin{theorem}[Single-step planetary Wronskian excess identity and]
 \label{thm:bernoulli-euler-drift-bound}
-For any affine planetary gear step $p_k n_{k+1} = q_{\mathrm{gear}} n_k + c_{\mathrm{tooth}}$ ($q_{\mathrm{gear}},c_{\mathrm{tooth}}\in\mathbb{Z}$) and any reference height $n_{\mathrm{ref}} \in \mathbb{Z}$, the step Wronskian cancels $q_{\mathrm{gear}}$ identically:
+For any affine planetary gear step \gls{symb:auto:m49beb5a2} (\gls{symb:auto:md8043e2f}) and any reference height \gls{symb:auto:mfd41dd70}, the step Wronskian cancels \gls{symb:auto:m35cb76d9} identically:
 \[
-  (q_{\mathrm{gear}} n_{\mathrm{ref}} + c_{\mathrm{tooth}})\, n_k \;-\; p_k\, n_{\mathrm{ref}}\, n_{k+1} \;\equiv\; c_{\mathrm{tooth}}\,(n_k - n_{\mathrm{ref}}).
+ (q_{\mathrm{gear}} n_{\mathrm{ref}} + c_{\mathrm{tooth}})\, n_k \;-\; p_k\, n_{\mathrm{ref}}\, n_{k+1} \;\equiv\; c_{\mathrm{tooth}}\,(n_k - n_{\mathrm{ref}}).
 \]
-In particular, for $q_{\mathrm{gear}}=3,\ c_{\mathrm{tooth}}=1$, along any $b$-step non-descending arc ($n_k \ge n_0$ for $0 \le k < b$, so $2^a n_0^{b-1} n_b \le (3 n_0 + 1)^b$), the drift polynomial $D_{a,b}$ is bounded from above independently of $2^a$:
+In particular, for \gls{symb:auto:m59efb1a8}, along any \gls{symb:auto:me9d71f5e}-step non-descending arc (\gls{symb:auto:m1ba53c12} for \gls{symb:auto:m4c3f0278}, so \gls{symb:auto:mfb2f89f0}), the drift polynomial \gls{symb:auto:m246036eb} is bounded from above independently of \gls{symb:auto:m9860f578}:
 \begin{equation}
-  \label{eq:bernoulli-euler-drift-bound}
-  n_0^{b-1}\,D_{a,b} \;\le\; \bigl(3\,n_0 + 1\bigr)^b \;-\; \bigl(3\,n_0\bigr)^b, \qquad
-  2^a\,n_0^{b-1}\,\bigl(n_0 - n_b\bigr) \;\ge\; 2^a\,n_0^b \;-\; \bigl(3\,n_0 + 1\bigr)^b.
+ \label{eq:bernoulli-euler-drift-bound}
+ n_0^{b-1}\,D_{a,b} \;\le\; \bigl(3\,n_0 + 1\bigr)^b \;-\; \bigl(3\,n_0\bigr)^b, \qquad
+ 2^a\,n_0^{b-1}\,\bigl(n_0 - n_b\bigr) \;\ge\; 2^a\,n_0^b \;-\; \bigl(3\,n_0 + 1\bigr)^b.
 \end{equation}
 \end{theorem}
 
-\begin{theorem}[Pure-binary $3$-free balance over $n^* = 1$, dual-drift conservation, and $F_{a,b}$ ceiling, \texttt{thm27}]
+\begin{theorem}[Pure-binary 3-free balance over \gls{symb:auto:m3352ab3d}, dual-drift conservation, and \gls{symb:auto:m46638f51} ceiling]
 \label{thm:pure-binary-dual-drift}
-Specializing Theorem~\ref{thm:bernoulli-euler-drift-bound} to the stationary root $n_{\mathrm{ref}} = n^* = 1$ ($3 n^* + 1 = 4 = 2^2$) eliminates the ternary base $3$ ($4 n_k - 2^{\alpha_k} n_{k+1} \equiv n_k - 1 \ge 0$) and telescopes over $b$ steps into $4^b n_0 - 2^a n_b = \mathcal{E}_{a,b} := \sum_{k=0}^{b-1} 4^{b-1-k} 2^{s_k}(n_k - 1) \ge 0$. Summing with $2^a n_b - 3^b n_0 = D_{a,b} > 0$ cancels $2^a n_b$ identically, yielding the path-independent dual-drift conservation law
+Specializing Theorem~\ref{thm:bernoulli-euler-drift-bound} to the stationary root \gls{symb:auto:mebf4fb4c} (\gls{symb:auto:mfc86ed46}) eliminates the ternary base 3 (\gls{symb:auto:m6c61ce6b}) and telescopes over \gls{symb:auto:me9d71f5e} steps into \gls{symb:auto:m5479422c}. Summing with \gls{symb:auto:m683380db} cancels \gls{symb:auto:m07550d6f} identically, yielding the path-independent dual-drift conservation law
 \begin{equation}
-  \label{eq:dual-drift-conservation}
-  D_{a,b} \;+\; \mathcal{E}_{a,b} \;\equiv\; \bigl(4^b - 3^b\bigr)\cdot n_0, \qquad
-  2^a\bigl(n_0 - n_b\bigr) \;\equiv\; \bigl(F_{a,b} - (4^b - 2^a)\bigr) n_0 \;-\; F_{a,b} \;+\; \Delta\mathcal{E}_{a,b},
+ \label{eq:dual-drift-conservation}
+ D_{a,b} \;+\; \mathcal{E}_{a,b} \;\equiv\; \bigl(4^b - 3^b\bigr)\cdot n_0, \qquad
+ 2^a\bigl(n_0 - n_b\bigr) \;\equiv\; \bigl(F_{a,b} - (4^b - 2^a)\bigr) n_0 \;-\; F_{a,b} \;+\; \Delta\mathcal{E}_{a,b},
 \end{equation}
-where $F_{a,b} = \sum_{k=0}^{b-1} 4^{b-1-k} 2^{s_k}$ and $\Delta\mathcal{E}_{a,b} = \sum_{k=0}^{b-1} 4^{b-1-k} 2^{s_k}(n_k - n_0)$, constraining $(F_{a,b} - (4^b - 2^a)) n_0 + \Delta\mathcal{E}_{a,b} \le F_{a,b}$ on any non-descending arc.
+where \gls{symb:auto:m4bc8cd8c} and \gls{symb:auto:m7da1247e}, constraining \gls{symb:auto:md0606253} on any non-descending arc.
 \end{theorem}
 
-\begin{theorem}[Willis planetary carrier balance, centered coordinate for odd gear $q_{\mathrm{gear}}=2q_{\mathrm{half}}+1$, and Plus--Minus rotor duality $S_+ + S_d \equiv P_{\mathrm{tot}} - Q_{\mathrm{tot}}$, \texttt{thm28}]
+\begin{theorem}[Willis planetary carrier balance, centered coordinate for odd gear \gls{symb:auto:m203e805a}]
 \label{thm:plus-minus-rotor-duality}
-In the Theory of Machines and Mechanisms, Willis's kinematic equation for a planetary differential with sun gear teeth $z_1$, ring gear teeth $z_2$, and carrier angular velocity $\omega_H$ satisfies $z_1(\omega_1 - \omega_H) + z_2(\omega_2 - \omega_H) \equiv (z_1\omega_1 + z_2\omega_2) - (z_1+z_2)\omega_H$. In the centered coordinate $m_k = (n_k - 1)/2 \ge 0$ ($n_k = 2 m_k + 1$, shifting the root $n^* = 1$ to $m^* = 0$), any odd gear step $p_k n_{k+1} = q_{\mathrm{gear}} n_k + 1$ ($p_k = 2p_{\mathrm{half}},\ q_{\mathrm{gear}} = 2q_{\mathrm{half}}+1$) reduces to $p_k m_{k+1} - q_{\mathrm{gear}} m_k = (q_{\mathrm{half}}+1) - p_{\mathrm{half}}$, vanishing identically at the neutral stationary gear $p_{\mathrm{half}} = q_{\mathrm{half}}+1$ ($p_k = q_{\mathrm{gear}}+1 = 4$ at $q_{\mathrm{gear}}=3$). Defining the Minus-Rotor digit sum $S_d := Q_{\mathrm{tot}} m_0 - P_{\mathrm{tot}} m_b$ and the Plus-Rotor macro-sum $S_+ := P_{\mathrm{tot}}(m_b + 1) - Q_{\mathrm{tot}}(m_0 + 1)$ for any $P_{\mathrm{tot}},Q_{\mathrm{tot}}\in\mathbb{Z}$ ($P_{\mathrm{tot}}=2^a,\ Q_{\mathrm{tot}}=3^b$) yields the two-axle differential balance:
+In the Theory of Machines and Mechanisms, Willis's kinematic equation for a planetary differential with sun gear teeth \gls{symb:auto:me454a1a4}, ring gear teeth \gls{symb:auto:m71f0e21b}, and carrier angular velocity \gls{symb:auto:m6391b505} satisfies \gls{symb:auto:m7b69ecbe}. In the centered coordinate \gls{symb:auto:m25f82d1d} (\gls{symb:auto:m22ceea89}, shifting the root \gls{symb:auto:m3352ab3d} to \gls{symb:auto:m5484adca}), any odd gear step \gls{symb:auto:m8dd7b828} (\gls{symb:auto:m5f9ce33e}) reduces to \gls{symb:auto:m0c50d4d0}, vanishing identically at the neutral stationary gear \gls{symb:auto:mf4dc177d} (\gls{symb:auto:m5ba566f6} at \gls{symb:auto:m3bbd7ad1}). Defining the Minus-Rotor digit sum \gls{symb:auto:m5eaf5323} and the Plus-Rotor macro-sum \gls{symb:auto:m31fe3887} for any \gls{symb:auto:m57b3ad3f} (\gls{symb:auto:m31737ea5}) yields the two-axle differential balance:
 \begin{equation}
-  \label{eq:plus-minus-rotor-duality}
-  S_+ \;+\; S_d \;\equiv\; P_{\mathrm{tot}} - Q_{\mathrm{tot}}, \qquad
-  S_+ \;-\; S_d \;\equiv\; D_{a,b}, \qquad
-  \Delta_b \;:=\; m_0 - \frac{S_d}{3^b} \;=\; \frac{2^a}{3^b}\,m_b \;\ge\; 0,
+ \label{eq:plus-minus-rotor-duality}
+ S_+ \;+\; S_d \;\equiv\; P_{\mathrm{tot}} - Q_{\mathrm{tot}}, \qquad
+ S_+ \;-\; S_d \;\equiv\; D_{a,b}, \qquad
+ \Delta_b \;:=\; m_0 - \frac{S_d}{3^b} \;=\; \frac{2^a}{3^b}\,m_b \;\ge\; 0,
 \end{equation}
-trapping the backward radix sum $S_d/3^b \le m_0$ with $\Delta_b = 0 \iff m_b = 0$ ($n_b = 1$), and factoring out the initial trailing-ones power $m_0 + 1 = 2^{r_0} q_0$ ($S_+ = 2^{r_0} S_{+,\mathrm{red}}$) into $2^{a - r_0}(m_0 - m_b) \equiv (2^a - 3^b) q_0 - S_{+,\mathrm{red}}$.
+trapping the backward radix sum \gls{symb:auto:mc2664157} with \gls{symb:auto:m1d206dd5} (\gls{symb:auto:mad6e10b2}), and factoring out the initial trailing-ones power \gls{symb:auto:m30d1d6d5} (\gls{symb:auto:m893855a8}) into \gls{symb:auto:m8567565f}.
 \end{theorem}
 
-\begin{theorem}[Macro-stage double $\mathrm{SL}_2(\mathbb{Z})$ Bézout lock, core-free gap jump, Plus/Minus-Screw cascade engagement, and arbitrary-horizon stage-exponent telescoping, \texttt{thm29}]
+\begin{theorem}[Macro-stage double \gls{symb:SL2Z} Bézout lock, core-free gap jump]
 \label{thm:odd-core-dynamics}
-Across any multi-stage planetary cascade engaging $r_0 \ge 0$ step ratios from $n_0 + 1 = 2^{r_0 + 1} q_0$ ($m_0 = 2^{r_0} q_0 - 1$) and shifting via $2^{\beta_0} n_1 + 1 = 3^{r_0 + 1} q_0$ ($\beta_0 \ge 1$) to $n_1 + 1 = 2^{r_1 + 1} q_1$:
+Across any multi-stage planetary cascade engaging \gls{symb:auto:m7b036698} step ratios from \gls{symb:auto:m3f952fdb} (\gls{symb:auto:mb09a3add}) and shifting via \gls{symb:auto:m0e393e35} (\gls{symb:auto:mfacc5d27}) to \gls{symb:auto:m822d4b76}:
 \begin{enumerate}[label=\textbf{(\roman*)},leftmargin=*,noitemsep]
-\item \textbf{Double $\mathrm{SL}_2(\mathbb{Z})$ Bézout lock and Plus/Minus-Screw cascade laws:} $2^{r_0 + 1} q_0 - n_0 = 1 = 3^{r_0 + 1} q_0 - 2^{\beta_0} n_1$, $2^{\beta_0} n_1 - n_0 = (3^{r_0 + 1} - 2^{r_0 + 1}) q_0$, and $2^{r_0 + 1 + \beta_0} n_1 - 3^{r_0 + 1} n_0 = 3^{r_0 + 1} - 2^{r_0 + 1}$, while on the Minus-Screw ($F_k(n_k - 1) = Q_k(n_0 - 1)$ with $F_k > Q_k > 0$) $F_k n_k - Q_k n_0 = F_k - Q_k$ yields strict contraction $n_k < n_0$;
-\item \textbf{Core-free macro-stage gap jump:} $q_0$ cancels identically from $3^{r_0 + 1} m_0 - 2^{r_0 + 1 + \beta_0} m_1 \equiv 2^{r_0}(2^{\beta_0} + 1) - 3^{r_0 + 1}$;
-\item \textbf{Shaft-core transition and single-stage contraction criterion:} $2^{\beta_0 + r_1 + 1} q_1 - 3^{r_0 + 1} q_0 = 2^{\beta_0} - 1$, so $(2^{\beta_0 + r_1 + 1} - 3^{r_0 + 1}) q_0 > 2^{\beta_0} - 1 \iff q_1 < q_0$ (always satisfied for $r_0 = 0,\ q_0 > 1$);
-\item \textbf{Arbitrary-horizon $M$-stage exponent telescoping ($q_0 \mapsto q_1 \mapsto \dots \mapsto q_M$):} across any chain of $M$ macro-stages with cumulative binary exponent $A_M = \sum_{m=0}^{M-1}(\beta_m + r_{m+1} + 1)$ and cumulative ternary exponent $B_M = \sum_{m=0}^{M-1}(r_m + 1)$, all intermediate stage exponents $r_1,\dots,r_{M-1}$ cancel identically by telescoping:
-  \[
-    A_M - B_M \;\equiv\; \Bigl(\sum_{m=0}^{M-1}\beta_m\Bigr) + r_M - r_0, \qquad
-    2 A_M - 3 B_M \;\equiv\; \sum_{m=0}^{M-1}\bigl(2\beta_m - 1 - r_m\bigr) + 2 r_M - 2 r_0,
-  \]
-  and in the $\mathbb{Z}_{4Q}$ rotator logarithm coordinates ($128 A_M - 203 B_M \equiv 53(2 A_M - 3 B_M) - 22(2 B_M - A_M) \equiv 128(r_M - r_0) + \sum_{m=0}^{M-1}(128\beta_m - 75 R_m)$), where $\Delta u_m = 2\beta_m - 1 - r_m \ge +1$ at $r_m = 0$ and $\Delta u_m \ge 0$ at $r_m = 1$ for all $\beta_m \ge 1$.
+\item \textbf{Double \gls{symb:SL2Z} Bézout lock and Plus/Minus-Screw cascade laws:} \gls{symb:auto:m0500cb18}, \gls{symb:auto:m875f04db}, and \gls{symb:auto:m22b310d8}, while on the Minus-Screw (\gls{symb:auto:m5df9ade0} with \gls{symb:auto:m54b143f8}) \gls{symb:auto:m430ca8f9} yields strict contraction \gls{symb:auto:m6b878b12};
+\item \textbf{Core-free macro-stage gap jump:} \gls{symb:auto:m6e0974cf} cancels identically from \gls{symb:auto:m44c9b6bf};
+\item \textbf{Shaft-core transition and single-stage contraction criterion:} \gls{symb:auto:m29dfb70f}, so \gls{symb:auto:m25c0d03d} (always satisfied for \gls{symb:auto:m736aa4ed});
+\item \textbf{Arbitrary-horizon \gls{symb:Mlayer}-stage exponent telescoping (\gls{symb:auto:md8937d6a}):} across any chain of \gls{symb:Mlayer} macro-stages with cumulative binary exponent \gls{symb:auto:m000f6940} and cumulative ternary exponent \gls{symb:auto:m01d5d8a5}, all intermediate stage exponents \gls{symb:auto:m2684672c} cancel identically by telescoping:
+ \[
+ A_M - B_M \;\equiv\; \Bigl(\sum_{m=0}^{M-1}\beta_m\Bigr) + r_M - r_0, \qquad
+ 2 A_M - 3 B_M \;\equiv\; \sum_{m=0}^{M-1}\bigl(2\beta_m - 1 - r_m\bigr) + 2 r_M - 2 r_0,
+ \]
+ and in the \gls{symb:Z4Q} rotator logarithm coordinates (\gls{symb:auto:mad71d3b2}), where \gls{symb:auto:md66c5cb5} at \gls{symb:auto:m5d18f093} and \gls{symb:auto:m9462c467} at \gls{symb:auto:m58538418} for all \gls{symb:auto:m4c0ba20b}.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Arbitrary-length $M$-screw cascade monoid homomorphism, exclusion of the $2$-adic boundary fixed point $n_\infty = -1 \notin \mathbb{N}$, and global convergence under a countable family of contracting screw cascades, \texttt{thm29} \& \texttt{collatz\_global\_convergence\_from\_local\_descent}]
+\begin{theorem}[Arbitrary-length \gls{symb:Mlayer}-screw cascade monoid homomorphism]
 \label{thm:countable-multi-screw-cascade}
-For any two multi-screw cascades $\mathcal{L}_1,\mathcal{L}_2$ of arbitrary lengths (\texttt{multiScrewP}, \texttt{multiScrewQ}, \texttt{multiScrewC}, \texttt{multiScrewD} on $\mathrm{List}(\mathbb{Z}\times\mathbb{Z}\times\mathbb{Z})$):
+For any two multi-screw cascades \gls{symb:auto:m1ff06f4b} of arbitrary lengths (\texttt{multiScrewP}, \texttt{multiScrewQ}, \texttt{multiScrewC}, \texttt{multiScrewD} on \gls{symb:auto:mf56a640a}):
 \begin{enumerate}[label=\textbf{(\roman*)},leftmargin=*,noitemsep]
-\item \textbf{$M$-screw monoid composition and Fermat descent criterion:}
-  appending $\mathcal{L}_1\mathbin{++}\mathcal{L}_2$ satisfies $P_{\mathrm{tot}}(\mathcal{L}_1\mathbin{++}\mathcal{L}_2) = P_{\mathrm{tot}}(\mathcal{L}_1)P_{\mathrm{tot}}(\mathcal{L}_2)$, $Q_{\mathrm{tot}}(\mathcal{L}_1\mathbin{++}\mathcal{L}_2) = Q_{\mathrm{tot}}(\mathcal{L}_1)Q_{\mathrm{tot}}(\mathcal{L}_2)$, $D_{\mathrm{tot}}(\mathcal{L}_1\mathbin{++}\mathcal{L}_2) = Q_{\mathrm{tot}}(\mathcal{L}_2)D_{\mathrm{tot}}(\mathcal{L}_1) + P_{\mathrm{tot}}(\mathcal{L}_1)D_{\mathrm{tot}}(\mathcal{L}_2)$, and $C_{\mathrm{tot}}(\mathcal{L}_1\mathbin{++}\mathcal{L}_2) = P_{\mathrm{tot}}(\mathcal{L}_2)C_{\mathrm{tot}}(\mathcal{L}_1) + Q_{\mathrm{tot}}(\mathcal{L}_1)C_{\mathrm{tot}}(\mathcal{L}_2)$. Along any composite trajectory $P_{\mathrm{tot}}(\mathcal{L})n_{\mathrm{final}} - Q_{\mathrm{tot}}(\mathcal{L})n_0 = D_{\mathrm{tot}}(\mathcal{L})$ ($P_{\mathrm{tot}}(\mathcal{L}) > 0$), $P_{\mathrm{tot}}(\mathcal{L})(n_0 - n_{\mathrm{final}}) \equiv C_{\mathrm{tot}}(\mathcal{L})n_0 - D_{\mathrm{tot}}(\mathcal{L})$ and $C_{\mathrm{tot}}(\mathcal{L})n_0 > D_{\mathrm{tot}}(\mathcal{L}) \iff n_{\mathrm{final}} < n_0$. Every macro-screw $\mathcal{W}_{R,\beta} = (2^{R+\beta},3^R,3^R-2^R)$ in the countable family is generated in the \texttt{multiScrew} monoid by just two elementary gears---the odd Plus-tooth $\mathcal{G}_{\mathrm{odd}}=(2,3,1)$ (preserving $D_{\mathrm{tot}}=Q_{\mathrm{tot}}-P_{\mathrm{tot}}$ under $(2,3,1)::\mathcal{L}_1$) and the even Minus-tooth $\mathcal{G}_{\mathrm{even}}=(2,1,0)$ ($D_{\mathrm{tot}}((p_\beta,1,0)::\mathcal{L}_1)=p_\beta D_{\mathrm{tot}}(\mathcal{L}_1)$ and $D_{\mathrm{tot}}(\mathcal{L}_1\mathbin{++}[(p_\beta,1,0)])=D_{\mathrm{tot}}(\mathcal{L}_1)$)---and obeys the gear-block commutator law
-  \[
-    D_{\mathrm{tot}}\bigl(\mathcal{L}_1\mathbin{++}[(p_\beta,1,0),(P_R,Q_R,Q_R-P_R)]\mathbin{++}\mathcal{L}_2\bigr) - D_{\mathrm{tot}}\bigl(\mathcal{L}_1\mathbin{++}[(P_R,Q_R,Q_R-P_R),(p_\beta,1,0)]\mathbin{++}\mathcal{L}_2\bigr) \;\equiv\; P_{\mathrm{tot}}(\mathcal{L}_1)\cdot(p_\beta-1)(Q_R-P_R)\cdot Q_{\mathrm{tot}}(\mathcal{L}_2);
-  \]
-\item \textbf{Why a finite screw box leaves a boundary progression uncovered whereas the countable screw family partitions $\mathbb{N}_{\mathrm{odd}}$ ($n_\infty = -1 \notin \mathbb{N}$):}
-  any finite family of screws bounded by binary exponent $R$ covers only $\sum_{r=1}^R 2^{-r} = 1 - 2^{-R} < 1$, leaving uncovered the boundary progression $n_0 = P_R q_0 - 1$ ($P_R = 2^R \ne 3^R = Q_R$) whose $2$-adic limit $n_\infty = \lim_{R\to\infty}(2^R - 1) = -1 \in \mathbb{Z}_2\setminus\mathbb{N}$ is the unique fixed point of the updraft screw $(P_R - Q_R)n_\infty = Q_R - P_R \iff n_\infty = -1 < 0$ (strictly excluded from $\mathbb{N}_{\ge 1}$: $\forall n_0 \ge 1,\ (P_R - Q_R)n_0 \ne Q_R - P_R$). By contrast, every odd natural number $n_0 \in \mathbb{N}_{\mathrm{odd}}$ has a finite $2$-adic valuation $r = \nu_2(n_0 + 1) \in \mathbb{N}_{\ge 1}$ ($n_0 + 1 = P_r q_0$) and is captured by the $(r,\beta)$-th member $\mathcal{W}_{r,\beta}$ of the \textbf{countable} screw partition $\mathbb{N}_{\mathrm{odd}} = \bigsqcup_{r=1}^\infty\bigsqcup_{\beta=1}^\infty \mathcal{W}_{r,\beta}$ ($\sum_{r,\beta\ge 1} 2^{-(r+\beta)} = 1$), satisfying $(P_r p_\beta)(n_0 - n_1) \equiv P_r\bigl((P_r p_\beta - Q_r)q_0 - (p_\beta - 1)\bigr)$ and $(P_r p_\beta - Q_r)q_0 > p_\beta - 1 \iff n_1 < n_0$;
-\item \textbf{Odd-core seesaw law, closed-form solution of the $M$-step odd-core recurrence, and Dual-Core Drift Conservation $\mathcal{D}_{\mathrm{core}}^{(M)} + \mathcal{E}_{\mathrm{core}}^{(M)} \equiv (U_M - 3^{B_M})q_0$:}
-  in the odd-core recurrence $(p_{\beta_m} P_{R_{m+1}}) q_{m+1} = Q_{R_m} q_m + (p_{\beta_m} - 1)$ ($p_{\beta_m} = 2^{\beta_m}\ge 2,\ P_{R_{m+1}} = 2^{R_{m+1}}\ge 2,\ Q_{R_m} = 3^{R_m},\ q_m\ge 1$), whenever $p_{\beta_m} P_{R_{m+1}} \ge Q_{R_m}$, we have $q_{m+1} < q_m + 2$ ($q_{m+1} \le q_m$ for odd cores), while $q_{m+1} \ge q_m + 2 \implies p_{\beta_m} P_{R_{m+1}} < Q_{R_m}$. Moreover, subtracting from the upper-envelope factor $u_m := Q_{R_m} + p_{\beta_m} - 1$ yields the non-negative single-step dual identity $u_m q_m - (p_{\beta_m} P_{R_{m+1}}) q_{m+1} \equiv (p_{\beta_m} - 1)(q_m - 1) \ge 0$ with factor balance $P_{R_m} p_{\beta_m} - u_m \equiv (P_{R_m} - 1)p_{\beta_m} - (Q_{R_m} - 1)$. Solving both recurrences across $M$ macro-stages ($2^{\widetilde{A}_M} q_M - 3^{B_M} q_0 = \mathcal{D}_{\mathrm{core}}^{(M)}$ and $U_M q_0 - 2^{\widetilde{A}_M} q_M = \mathcal{E}_{\mathrm{core}}^{(M)} \ge 0$, where $U_M := \prod_{m=0}^{M-1}(3^{R_m} + 2^{\beta_m} - 1)$ and $\widetilde{A}_M = A_M - R_0 + R_M$) eliminates $2^{\widetilde{A}_M} q_M$ and cancels $2^{R_0}$ from the Fermat descent equation:
-  \[
-    \mathcal{D}_{\mathrm{core}}^{(M)} + \mathcal{E}_{\mathrm{core}}^{(M)} \;\equiv\; \bigl(U_M - 3^{B_M}\bigr) q_0, \qquad
-    2^{A_M - R_0}(n_0 - n_M) \;\equiv\; \bigl(2^{A_M} - 3^{B_M}\bigr) q_0 - \mathcal{D}_{\mathrm{core}}^{(M)} \;\equiv\; \bigl(2^{A_M} - U_M\bigr) q_0 + \mathcal{E}_{\mathrm{core}}^{(M)},
-  \]
-  so the purely multiplicative inequality $2^{A_M} > U_M$ unconditionally forces $(2^{A_M} - 3^{B_M}) n_0 > D_{\mathrm{tot}}$ and $n_M < n_0$ for all $q_0 \ge 1$. Furthermore, for any closed cycle $n_M = n_0$ ($q_M = q_0 \ge 1,\ R_M = R_0$), $(2^{A_M} - 3^{B_M}) q_0 = \mathcal{D}_{\mathrm{core}}^{(M)} > 0$ and $(U_M - 2^{A_M}) q_0 = \mathcal{E}_{\mathrm{core}}^{(M)} \ge 0$ eliminate $q_0$ via $(U_M - 2^{A_M})\mathcal{D}_{\mathrm{core}}^{(M)} \equiv (2^{A_M} - 3^{B_M})\mathcal{E}_{\mathrm{core}}^{(M)}$ and trap the cycle exponents inside the multiplicative envelope gap $3^{B_M} < 2^{A_M} \le U_M$, with $2^{A_M} = U_M \iff \mathcal{E}_{\mathrm{core}}^{(M)} = 0$ ($q_0 = \dots = q_{M-1} = 1$, the trivial root $n_0 = 1$);
+\item \textbf{\gls{symb:Mlayer}-screw monoid composition and Fermat descent criterion:}
+ appending \gls{symb:auto:m852f23d4} satisfies \gls{symb:auto:mfb7d936e}, \gls{symb:auto:m34fde9e4}, \gls{symb:auto:m7f8129da}, and \gls{symb:auto:m74e5953d}. Along any composite trajectory \gls{symb:auto:m4927afde} (\gls{symb:auto:me9f9a11e}), \gls{symb:auto:mb7e0d572} and \gls{symb:auto:m148ffd74}. Every macro-screw \gls{symb:auto:m9a37c5c4} in the countable family is generated in the \texttt{multiScrew} monoid by just two elementary gears---the odd Plus-tooth \gls{symb:auto:mb3d04dd0} (preserving \gls{symb:auto:m331a7ea0} under \gls{symb:auto:m49c8a6df}) and the even Minus-tooth \gls{symb:auto:mab97b8d5} (\gls{symb:auto:m86ce38fb} and \gls{symb:auto:m99aeadee})---and obeys the gear-block commutator law
+ \[
+ D_{\mathrm{tot}}\bigl(\mathcal{L}_1\mathbin{++}[(p_\beta,1,0),(P_R,Q_R,Q_R-P_R)]\mathbin{++}\mathcal{L}_2\bigr) - D_{\mathrm{tot}}\bigl(\mathcal{L}_1\mathbin{++}[(P_R,Q_R,Q_R-P_R),(p_\beta,1,0)]\mathbin{++}\mathcal{L}_2\bigr) \;\equiv\; P_{\mathrm{tot}}(\mathcal{L}_1)\cdot(p_\beta-1)(Q_R-P_R)\cdot Q_{\mathrm{tot}}(\mathcal{L}_2);
+ \]
+\item \textbf{Why a finite screw box leaves a boundary progression uncovered whereas the countable screw family partitions \gls{symb:auto:ma1cec7c3} (\gls{symb:auto:md35de581}):}
+ any finite family of screws bounded by binary exponent \gls{symb:auto:m06576556} covers only \gls{symb:auto:mf3e806ea}, leaving uncovered the boundary progression \gls{symb:auto:m1c59d38d} (\gls{symb:auto:m0e97553c}) whose 2-adic limit \gls{symb:auto:m3e727055} is the unique fixed point of the updraft screw \gls{symb:auto:m7631d67f} (strictly excluded from \gls{symb:auto:m6211029b}: \gls{symb:auto:m33c34a1c}). By contrast, every odd natural number \gls{symb:auto:m920e7e9c} has a finite 2-adic valuation \gls{symb:auto:m292c7403} (\gls{symb:auto:m05428234}) and is captured by the \gls{symb:auto:ma19a99d8}-th member \gls{symb:auto:m3451d474} of the \textbf{countable} screw partition \gls{symb:auto:mcfbc2fdc} (\gls{symb:auto:m82933ce4}), satisfying \gls{symb:auto:maab54c6a} and \gls{symb:auto:m6df48898};
+\item \textbf{Odd-core seesaw law, closed-form solution of the \gls{symb:Mlayer}-step odd-core recurrence, and Dual-Core Drift Conservation \gls{symb:auto:m58ffb20d}:}
+ in the odd-core recurrence \gls{symb:auto:m95f38600} (\gls{symb:auto:mddf72553}), whenever \gls{symb:auto:m38c88db6}, we have \gls{symb:auto:ma023101a} (\gls{symb:auto:m78365305} for odd cores), while \gls{symb:auto:mcea8996b}. Moreover, subtracting from the upper-envelope factor \gls{symb:auto:m0eef5afc} yields the non-negative single-step dual identity \gls{symb:auto:m2632fbb5} with factor balance \gls{symb:auto:mb1dee50b}. Solving both recurrences across \gls{symb:Mlayer} macro-stages (\gls{symb:auto:mf3e5b5fd} and \gls{symb:auto:m02cadb5d}, where \gls{symb:auto:mbbdbcdd5} and \gls{symb:auto:m6582dc8b}) eliminates \gls{symb:auto:me2a77352} and cancels \gls{symb:auto:ma0de987c} from the Fermat descent equation:
+ \[
+ \mathcal{D}_{\mathrm{core}}^{(M)} + \mathcal{E}_{\mathrm{core}}^{(M)} \;\equiv\; \bigl(U_M - 3^{B_M}\bigr) q_0, \qquad
+ 2^{A_M - R_0}(n_0 - n_M) \;\equiv\; \bigl(2^{A_M} - 3^{B_M}\bigr) q_0 - \mathcal{D}_{\mathrm{core}}^{(M)} \;\equiv\; \bigl(2^{A_M} - U_M\bigr) q_0 + \mathcal{E}_{\mathrm{core}}^{(M)},
+ \]
+ so the purely multiplicative inequality \gls{symb:auto:m00b32f2c} unconditionally forces \gls{symb:auto:m41c773a9} and \gls{symb:auto:mee49543b} for all \gls{symb:auto:mcf0b94a6}. Furthermore, for any closed cycle \gls{symb:auto:mdf28b578} (\gls{symb:auto:med6b7ad0}), \gls{symb:auto:m792771ca} and \gls{symb:auto:m3b8d4373} eliminate \gls{symb:auto:m6e0974cf} via \gls{symb:auto:m591e7970} and trap the cycle exponents inside the multiplicative envelope gap \gls{symb:auto:ma400b023}, with \gls{symb:auto:m309d25f8} (\gls{symb:auto:m1df5ff10}, the trivial root \gls{symb:auto:med6e42d8});
 \item \textbf{Constructive global convergence under a countable contracting screw cover (\texttt{0 Classical.choice}):}
-  whenever a countable family of multi-screw cascades $\mathcal{F}_{\mathrm{desc}} \subset (\mathbb{N}_{\ge 1}^2)^{<\infty}$ covers $\mathbb{N}_{>1}$ by assigning to every $n > 1$ a finite contracting screw word $\mathbf{w}(n)$ of length $k = M(n) \ge 1$ ($C_{\mathrm{tot}}(\mathbf{w}(n))n > D_{\mathrm{tot}}(\mathbf{w}(n))$ with $1 \le \mathrm{iter}\,k\,n < n$), constructive Fermat induction guarantees $\forall n \ge 1,\ \exists K,\ \mathrm{iter}\,K\,n = 1$.
+ whenever a countable family of multi-screw cascades \gls{symb:auto:m85d0474e} covers \gls{symb:auto:m30d562f3} by assigning to every \gls{symb:auto:mf9291d0f} a finite contracting screw word \gls{symb:auto:m5eace9a1} of length \gls{symb:auto:md8b06d99} (\gls{symb:auto:me050e636} with \gls{symb:auto:m0a4171b4}), constructive Fermat induction guarantees \gls{symb:auto:m620678e2}.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Binary gear-word monoid extremal drift envelope $3^B - 2^B \le R_w \le 2^{A-B}(3^B - 2^B)$ and permutation-free cycle squeeze across $w \in \mathrm{List}\ \mathrm{Bool}$, \texttt{thm31\_collatz\_binary\_gear\_word\_extremal\_drift\_envelope\_and\_cycle\_squeeze}]
+\begin{theorem}[Binary gear-word monoid extremal drift envelope \gls{symb:auto:m1b1adcb2} and]
 \label{thm:binary-gear-word-extremal-envelope}
-Let $\mathcal{L}(w) := \texttt{collatzWordScrews}\ w$ map any binary gear word $w \in \mathrm{List}\ \mathrm{Bool}$ to the multi-screw cascade generated by $\texttt{true} \mapsto \mathcal{G}_{\mathrm{odd}}=(2,3,1)$ and $\texttt{false} \mapsto \mathcal{G}_{\mathrm{even}}=(2,1,0)$, with total binary denominator $P_w = P_{\mathrm{tot}}(\mathcal{L}(w)) = 2^A$, ternary numerator $Q_w = Q_{\mathrm{tot}}(\mathcal{L}(w)) = 3^B$, screw drift $R_w = D_{\mathrm{tot}}(\mathcal{L}(w))$, odd-step binary factor $P_{\mathrm{odd}}(w) = 2^B$ (\texttt{collatzWordPOdd}), and even-step binary factor $P_{\mathrm{even}}(w) = 2^{A-B}$ (\texttt{collatzWordPEven}). Then for every word $w \in \mathrm{List}\ \mathrm{Bool}$ and every $n_0 \in \mathbb{Z}$:
+Let \gls{symb:auto:m79e865af} map any binary gear word \gls{symb:auto:m317c6125} to the multi-screw cascade generated by \gls{symb:auto:mcda3a90f} and \gls{symb:auto:mb512dd78}, with total binary denominator \gls{symb:auto:m8b48f089}, ternary numerator \gls{symb:auto:m8a3596a3}, screw drift \gls{symb:auto:m771815a8}, odd-step binary factor \gls{symb:auto:m8f904ce1} (\texttt{collatzWordPOdd}), and even-step binary factor \gls{symb:auto:mb0a2588d} (\texttt{collatzWordPEven}). Then for every word \gls{symb:auto:m317c6125} and every \gls{symb:auto:mafcc654d}:
 \begin{enumerate}[label=\textbf{(\roman*)},leftmargin=*,noitemsep]
 \item \textbf{Monoid factorization and ordering:}
-  $\mathcal{L}(w_1\mathbin{++}w_2) = \mathcal{L}(w_1)\mathbin{++}\mathcal{L}(w_2)$, $P_{\mathrm{odd}}(w_1\mathbin{++}w_2) = P_{\mathrm{odd}}(w_1)P_{\mathrm{odd}}(w_2)$, $P_{\mathrm{even}}(w_1\mathbin{++}w_2) = P_{\mathrm{even}}(w_1)P_{\mathrm{even}}(w_2)$, $1 \le P_{\mathrm{odd}}(w) \le Q_w$, $1 \le P_{\mathrm{even}}(w)$, $P_{\mathrm{odd}}(w) P_{\mathrm{even}}(w) = P_w$, and $0 \le R_w$;
+ \gls{symb:auto:m0581e8d8}, \gls{symb:auto:m2c116a88}, \gls{symb:auto:m84007a36}, \gls{symb:auto:m2d747727}, \gls{symb:auto:m04c13b5d}, \gls{symb:auto:m9ea4b13e}, and \gls{symb:auto:m66421ac2};
 \item \textbf{Extremal drift envelope independent of internal gear permutation:}
-  regardless of the order in which odd and even gears appear inside $w$,
-  \begin{equation}
-    \label{eq:binary-gear-word-extremal-bracket}
-    Q_w - P_{\mathrm{odd}}(w) \;\le\; R_w \;\le\; P_{\mathrm{even}}(w)\,\bigl(Q_w - P_{\mathrm{odd}}(w)\bigr) \;=\; P_{\mathrm{even}}(w)\,Q_w - P_w;
-  \end{equation}
+ regardless of the order in which odd and even gears appear inside \gls{symb:auto:maff024fe},
+ \begin{equation}
+ \label{eq:binary-gear-word-extremal-bracket}
+ Q_w - P_{\mathrm{odd}}(w) \;\le\; R_w \;\le\; P_{\mathrm{even}}(w)\,\bigl(Q_w - P_{\mathrm{odd}}(w)\bigr) \;=\; P_{\mathrm{even}}(w)\,Q_w - P_w;
+ \end{equation}
 \item \textbf{Permutation-free cycle squeeze law:}
-  on any closed cycle $(P_w - Q_w) n_0 = R_w$,
-  \begin{equation}
-    \label{eq:binary-gear-word-cycle-squeeze}
-    Q_w\,(n_0 + 1) \;\le\; P_w\,n_0 + P_{\mathrm{odd}}(w), \qquad
-    P_w\,(n_0 + 1) \;\le\; Q_w\,\bigl(n_0 + P_{\mathrm{even}}(w)\bigr),
-  \end{equation}
-  and in the centered coordinate $u(n_0) = 2 n_0 + 1$,
-  \[
-    P_w + Q_w - 2 P_{\mathrm{odd}}(w) \;\le\; (P_w - Q_w)\,(2 n_0 + 1) \;\le\; \bigl(2 P_{\mathrm{even}}(w) - 1\bigr)\,Q_w - P_w.
-  \]
-  Whenever $w$ contains at least one odd gear ($P_{\mathrm{odd}}(w) < Q_w$) and $n_0 \ge 1$, we have $R_w \ge 1$ and $Q_w < P_w$ ($3^B < 2^A$); at $(P_w, Q_w, P_{\mathrm{odd}}(w), P_{\mathrm{even}}(w)) = (4, 3, 2, 2)$ ($A=2, B=1$), any odd cycle start ($n_0 \bmod 2 = 1$) is uniquely $n_0 = 1$.
+ on any closed cycle \gls{symb:auto:m2888fb5d},
+ \begin{equation}
+ \label{eq:binary-gear-word-cycle-squeeze}
+ Q_w\,(n_0 + 1) \;\le\; P_w\,n_0 + P_{\mathrm{odd}}(w), \qquad
+ P_w\,(n_0 + 1) \;\le\; Q_w\,\bigl(n_0 + P_{\mathrm{even}}(w)\bigr),
+ \end{equation}
+ and in the centered coordinate \gls{symb:auto:me6664c17},
+ \[
+ P_w + Q_w - 2 P_{\mathrm{odd}}(w) \;\le\; (P_w - Q_w)\,(2 n_0 + 1) \;\le\; \bigl(2 P_{\mathrm{even}}(w) - 1\bigr)\,Q_w - P_w.
+ \]
+ Whenever \gls{symb:auto:maff024fe} contains at least one odd gear (\gls{symb:auto:m5f825f1a}) and \gls{symb:auto:m992c298f}, we have \gls{symb:auto:md2116dea} and \gls{symb:auto:m2a1de194} (\gls{symb:auto:m2bbec779}); at \gls{symb:auto:me7fc7123} (\gls{symb:auto:ma54ad007}), any odd cycle start (\gls{symb:auto:mc1244858}) is uniquely \gls{symb:auto:med6e42d8}.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Countable odd-core macro-stage monoid, dual-core drift conservation $D_{\mathrm{core}}(L) + E_{\mathrm{core}}(L) = (U_{\mathrm{core}}(L) - Q_{\mathrm{core}}(L))q_0$, and multiplicative cycle envelope gap across $L \in \mathrm{List}(\mathbb{Z}\times\mathbb{Z}\times\mathbb{Z})$, \texttt{thm32\_collatz\_countable\_core\_stage\_monoid\_dual\_drift\_and\_cycle\_gap}]
+\begin{theorem}[Countable odd-core macro-stage monoid, dual-core drift conservation \gls{symb:auto:m4b06432c}]
 \label{thm:countable-core-stage-monoid}
-For any odd-core macro-stage lists $L,L_1,L_2 \in \mathrm{List}(\mathbb{Z}\times\mathbb{Z}\times\mathbb{Z})$ with $P_L = P_{\mathrm{tot}}(L)$, $Q_L = Q_{\mathrm{tot}}(L)$, upper envelope $U_L = \texttt{coreStageU}\ L = \prod_{(P,Q,p)\in L}(Q+p-1)$, forward core drift $D_L = \texttt{coreStageD}\ L$, and trajectory $P_L q_f - Q_L q_0 = D_L$ with dual upper-envelope defect $E_L = U_L q_0 - P_L q_f$:
+For any odd-core macro-stage lists \gls{symb:auto:m7ca525be} with \gls{symb:auto:ma2b55279}, \gls{symb:auto:mb541bbbf}, upper envelope \gls{symb:auto:m267675a4}, forward core drift \gls{symb:auto:m8fe04841}, and trajectory \gls{symb:auto:m8a3a6165} with dual upper-envelope defect \gls{symb:auto:m61bee787}:
 \begin{enumerate}[label=\textbf{(\roman*)},leftmargin=*,noitemsep]
-\item \textbf{Monoid homomorphism:} $U_{L_1\mathbin{++}L_2} = U_{L_1}U_{L_2}$ and $D_{L_1\mathbin{++}L_2} = Q_{L_2}D_{L_1} + P_{L_1}D_{L_2}$;
+\item \textbf{Monoid homomorphism:} \gls{symb:auto:maabe9d63} and \gls{symb:auto:m0c064812};
 \item \textbf{Arbitrary-horizon dual-core drift conservation and Fermat descent:}
-  $D_L + E_L = (U_L - Q_L)q_0$ and $P_L(q_0 - q_f) = (P_L - Q_L)q_0 - D_L = (P_L - U_L)q_0 + E_L$, so whenever $P_L \ge 1,\ q_0 \ge 1,\ E_L \ge 0,\ U_L < P_L$, we have $D_L < (P_L - Q_L)q_0$ and $q_f < q_0$;
-\item \textbf{Arbitrary-horizon multiplicative cycle envelope gap ($q_f = q_0$):}
-  on any closed odd-core cycle $q_f = q_0$, $(P_L - Q_L)q_0 = D_L$, $(U_L - P_L)q_0 = E_L$, and $(U_L - P_L)D_L = (P_L - Q_L)E_L$; whenever $q_0 \ge 1,\ D_L \ge 1,\ E_L \ge 0$, the cycle factors are trapped inside $Q_L < P_L \le U_L$ with $P_L = U_L \iff E_L = 0$;
-\item \textbf{Boundary fixed-point reflection $n_\infty^{(-)}=-1 \leftrightarrow n_\infty^{(+)}=0 \leftrightarrow n^*=+1$, cycle max-to-min ratio $n_{\max} \le 2^{A-B}n_{\min}$, large-$n_0$ descent threshold, and $q_{\min}$-envelope collapse (\texttt{thm33}):}
-  the lower edge $R_{\min}=3^B-2^B$ ($P_w=2^B < 3^B=Q_w$) has the unique fixed point $n_\infty^{(-)}=-1$, the pure-even edge ($Q_w=1 < P_w,\ R_w=0$) has the unique fixed point $n_\infty^{(+)}=0$, and reflecting $n_\infty^{(-)}=-1$ across $n_\infty^{(+)}=0$ gives $n^*=2\cdot 0 - (-1) = +1$; across any two elements $n_{\min},n_{\max}$ of a cycle sharing $(P_w,Q_w,P_{\mathrm{odd}},P_{\mathrm{even}})$, $(P_w-Q_w)(n_{\max}-n_{\min}) \le (P_{\mathrm{even}}-1)(Q_w-P_{\mathrm{odd}})$ and $n_{\max} \le P_{\mathrm{even}} n_{\min} = 2^{A-B}n_{\min}$; for any trajectory with $(P_w-Q_w)n_0 > P_{\mathrm{even}}(Q_w-P_{\mathrm{odd}})$, $n_f < n_0$; and on any core step $P q' = Q q + (p-1)$ with $q \ge q_{\min}$ ($p > 1$), $(q_{\min}Q+p-1)q - q_{\min}P q' = (p-1)(q-q_{\min}) \ge 0$ (vanishing iff $q = q_{\min}$);
-\item \textbf{Orbital shift derivative, automatic parity propagation, bilateral $(q_{\min},q_{\max})$ extremum sandwich, and resonant gap $(2^A-3^B)$ elimination (\texttt{thm37}):}
-  for any word $\mathrm{rest}\in\mathrm{List}\ \mathrm{Bool}$, $R(\texttt{false}::\mathrm{rest}) = 2 R(\mathrm{rest}\mathbin{++}[\texttt{false}])$ (even) and $2 R(\mathrm{rest}\mathbin{++}[\texttt{true}]) - 3 R(\texttt{true}::\mathrm{rest}) = 2^A - 3^B$ ($R(\texttt{true}::\mathrm{rest})$ odd), so divisibility $(2^A-3^B)\mid R_w$ propagates across all cyclic shifts with automatic parity matching; on every core step with $q_{\min}\le q\le q_{\max}$, both $(q_{\min}Q+p-1)q - q_{\min}P q' = (p-1)(q-q_{\min}) \ge 0$ and $q_{\max}P q' - (q_{\max}Q+p-1)q = (p-1)(q_{\max}-q) \ge 0$ hold simultaneously (summing to $(p-1)(q_{\max}-q_{\min})$); and at the cycle minimum $n_{\min}$, $3^B-2^B \le (2^A-3^B)n_{\min}$ eliminates $(2^A-3^B)$ against any upper multiplicative bound $((2^A-3^B)n_{\min})n_{\min}^{B-1} \le \mathcal{M}_{\mathrm{bound}}$ to give $(3^B-2^B)n_{\min}^{B-1} \le \mathcal{M}_{\mathrm{bound}}$.
+ \gls{symb:auto:m0ef459bb} and \gls{symb:auto:m66ddd1c5}, so whenever \gls{symb:auto:m34279fe0}, we have \gls{symb:auto:md0cdaced} and \gls{symb:auto:ma33815af};
+\item \textbf{Arbitrary-horizon multiplicative cycle envelope gap (\gls{symb:auto:m15e0bf10}):}
+ on any closed odd-core cycle \gls{symb:auto:m15e0bf10}, \gls{symb:auto:mff9a5a4f}, \gls{symb:auto:m241f2644}, and \gls{symb:auto:m7d10d43a}; whenever \gls{symb:auto:mc822b0c7}, the cycle factors are trapped inside \gls{symb:auto:ma108aabf} with \gls{symb:auto:m9787149c};
+\item \textbf{Boundary fixed-point reflection \gls{symb:auto:m38920e4c}, cycle max-to-min ratio \gls{symb:auto:m09f79221}, large-\gls{symb:auto:m6563c0d3} descent threshold, and \gls{symb:auto:ma7b646a4}-envelope collapse (\texttt{thm33}):}
+ the lower edge \gls{symb:auto:m4770ed5e} (\gls{symb:auto:me4a3bfb7}) has the unique fixed point \gls{symb:auto:m3c0c767e}, the pure-even edge (\gls{symb:auto:mc16a6049}) has the unique fixed point \gls{symb:auto:mb12db058}, and reflecting \gls{symb:auto:m3c0c767e} across \gls{symb:auto:mb12db058} gives \gls{symb:auto:m3372ad74}; across any two elements \gls{symb:auto:m92e1bf11} of a cycle sharing \gls{symb:auto:m6d1add5f}, \gls{symb:auto:m748f6656} and \gls{symb:auto:me0d56c8d}; for any trajectory with \gls{symb:auto:mcf847a12}, \gls{symb:auto:ma07ec537}; and on any core step \gls{symb:auto:m61a4cc6b} with \gls{symb:auto:m14e00906} (\gls{symb:auto:m09251ae6}), \gls{symb:auto:m215e6a91} (vanishing iff \gls{symb:auto:m9b39b526});
+\item \textbf{Orbital shift derivative, automatic parity propagation, bilateral \gls{symb:auto:md5e6ab07} extremum sandwich, and resonant gap \gls{symb:auto:m41c075aa} elimination (\texttt{thm37}):}
+ for any word \gls{symb:auto:m5499230e}, \gls{symb:auto:mdc0a4148} (even) and \gls{symb:auto:m55adeed5} (\gls{symb:auto:m571b9c5b} odd), so divisibility \gls{symb:auto:ma1d084b0} propagates across all cyclic shifts with automatic parity matching; on every core step with \gls{symb:auto:m8de991b8}, both \gls{symb:auto:m215e6a91} and \gls{symb:auto:ma42bad92} hold simultaneously (summing to \gls{symb:auto:m16cf832a}); and at the cycle minimum \gls{symb:auto:m5d36bc92}, \gls{symb:auto:m096c3987} eliminates \gls{symb:auto:m41c075aa} against any upper multiplicative bound \gls{symb:auto:m29a4844e} to give \gls{symb:auto:ma931dd73}.
 \end{enumerate}
 \end{theorem}
 
 \section{Formal Verification in Lean~4}
-Theorems~\ref{thm:two-arc-wronskian}--\ref{thm:countable-core-stage-monoid} (\texttt{thm18}--\texttt{thm29}, \texttt{thm31\_collatz\_binary\_gear\_word\_extremal\_drift\_envelope\_and\_cycle\_squeeze}, \texttt{thm32\_collatz\_countable\_core\_stage\_monoid\_dual\_drift\_and\_cycle\_gap}, \texttt{thm33\_collatz\_boundary\_fixed\_point\_reflection\_cycle\_ratio\_and\_qmin\_collapse}, \texttt{thm37\_collatz\_resonant\_gap\_elimination\_orbital\_shift\_and\_qmin\_qmax\_sandwich}, and \texttt{collatz\_global\_convergence\_from\_local\_descent}) are formally verified in the standalone module \texttt{CollatzPlanetarySplice.lean} at \url{https://github.com/AI-Guiders/scientific-papers} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
+Theorems~\ref{thm:two-arc-wronskian}--\ref{thm:countable-core-stage-monoid} (\texttt{thm18}--\texttt{thm29}, and ) are formally verified in the standalone module at \url{https://github.com/AI-Guiders/scientific-papers} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
 
 \begin{thebibliography}{9}
 \bibitem{Malcev1973}
 A.\,I.~Mal'cev, \emph{Algebraic Systems}, Die Grundlehren der mathematischen Wissenschaften, vol.~192, Springer-Verlag, 1973 (Russian original: Nauka, Moscow, 1970).
 \bibitem{KarataevRotator1}
-D.\,A.~Karataev, ``Cuboctahedral Rotator Calculus: Discrete Euler Exponential on $\mathbb{Z}_{512}$, Universal Constant Wronskian, and Closed-Form Quadrature on the Cuboctahedron $O_2(3)$ in Lean~4,'' \url{https://github.com/AI-Guiders/scientific-papers}, 2026.
+D.\,A.~Karataev, ``Cuboctahedral Rotator Calculus: Discrete Euler Exponential on \gls{symb:Z512}, Universal Constant Wronskian, and Closed-Form Quadrature on the Cuboctahedron \gls{symb:O2_3} in Lean~4,'' \url{https://github.com/AI-Guiders/scientific-papers}, 2026.
 \bibitem{Lagarias2010}
-J.\,C.~Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem}, American Mathematical Society, Providence, RI, 2010.
+J.\,C.~Lagarias (ed.), \emph{The Ultimate Challenge: The \gls{symb:auto:mf96af9d5} Problem}, American Mathematical Society, Providence, RI, 2010.
 \bibitem{Moura2021}
 L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE~28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
 \end{thebibliography}

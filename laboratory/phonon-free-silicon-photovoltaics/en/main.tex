@@ -7,12 +7,12 @@
 \usepackage{hyperref}
 
 \hypersetup{
-  colorlinks=true,
-  linkcolor=blue!70!black,
-  citecolor=blue!70!black,
-  urlcolor=blue!70!black,
-  pdftitle={Impedance-Matched Phonon-Free Singlet-Fission Silicon Photovoltaics (441 nm -> 2 x 882 nm < 1107 nm) and Resolution of the Tetracene/Si Interface Paradoxes in Lean 4},
-  pdfauthor={Dmitrii A. Karataev}
+ colorlinks=true,
+ linkcolor=blue!70!black,
+ citecolor=blue!70!black,
+ urlcolor=blue!70!black,
+ pdftitle={Impedance-Matched Phonon-Free Singlet-Fission Silicon Photovoltaics (441 nm -> 2 x 882 nm < 1107 nm) and Resolution of the Tetracene/Si Interface Paradoxes in Lean 4},
+ pdfauthor={Dmitrii A. Karataev}
 }
 
 \theoremstyle{plain}
@@ -24,7 +24,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Impedance-Matched Phonon-Free Singlet-Fission Silicon Photovoltaics ($441\;\text{nm}\to 2\times 882\;\text{nm} < 1\,107\;\text{nm}$) and Resolution of the Tetracene/$\mathrm{Si}$ Interface Paradoxes in Lean~4}}
+\title{\textbf{Impedance-Matched Phonon-Free Singlet-Fission Silicon Photovoltaics (\gls{symb:auto:m69e77ca9}) and Resolution of the Tetracene/\gls{symb:auto:m622ddf7e} Interface Paradoxes in Lean~4}}
 \author{Dmitrii A.~Karataev\thanks{AI-Guiders Research (\url{https://github.com/AI-Guiders}). Formal Lean~4 verification and analytical development were conducted in partnership with \emph{Luch} (AI research partner, AI-Guiders).}}
 \date{}
 
@@ -32,77 +32,77 @@
 \maketitle
 
 \begin{abstract}
-Within Discrete Quantum Mechanics (DQM), we apply phase- and shell-impedance matching on the two-sorted model-theoretic carrier structure $\langle\mathcal{M},\mathcal{T}\rangle$ (A.\,I.~Mal'cev, \emph{Algebraic Systems}; discrete $M$-carrier $\mathbb{Z}_{512}$ on the cuboctahedral shell $O_2(3)$) to overcome the $33.7\%$ Shockley--Queisser thermalization ceiling in silicon solar photovoltaics ($\mathrm{Si}$, $Z=14$, absorption edge $\lambda_{\mathrm{Si}}(3) = d^d\Delta\varphi_{\mathrm{disc}}(3) = 27\times 41 = 1\,107\;\text{nm}$, $E_g\approx 1.12\;\text{eV}$). In unmatched single-threshold silicon, a blue photon at the primary planetary window $\lambda_{\mathrm{blue}}(3) = \Delta\varphi_{\mathrm{seam}}(3)^2 = 21^2 = 441\;\text{nm}$ ($2.81\;\text{eV}$) loses $\sim 60\%$ of its energy ($\sim 1.69\;\text{eV}$) to above-threshold thermal phonons ($\hat{n}_E > 0$), heating the panel and degrading open-circuit voltage~$V_{\mathrm{oc}}$. Under singlet fission ($S_1\to T_1 + T_1$), wavelength doubling yields two spin-entangled triplets at $\lambda_{\mathrm{triplet}}(3) = 2\times 441 = 882\;\text{nm} = 6\times 147 = 18\times 49$ ($1.40\;\text{eV}$), which lie strictly inside the silicon absorption window with an exact quadratic margin $\Delta\lambda_{\mathrm{Si-SF}}(3) = 1\,107 - 882 = 225\;\text{nm} = 15^2 = (d\cdot d_{\mathrm{out}}(E))^2$.
+Within Discrete Quantum Mechanics (DQM), we apply phase- and shell-impedance matching on the two-sorted model-theoretic carrier structure \gls{symb:auto:m71ba06c5} (A.\,I.~Mal'cev, \emph{Algebraic Systems}; discrete \gls{symb:Mlayer}-carrier \gls{symb:Z512} on the cuboctahedral shell \gls{symb:O2_3}) to overcome the 33.7\% Shockley--Queisser thermalization ceiling in silicon solar photovoltaics (\gls{symb:auto:m622ddf7e}, \gls{symb:auto:m0cf88a06}, absorption edge \gls{symb:auto:mb22f1f1d}, \gls{symb:auto:m83e6b2a4}). In unmatched single-threshold silicon, a blue photon at the primary planetary window \gls{symb:auto:ma1895a80} (\gls{symb:auto:mcdcf103f}) loses \gls{symb:auto:mbbc44f1a} of its energy (\gls{symb:auto:m6a3df1cb}) to above-threshold thermal phonons (\gls{symb:auto:mae2caf3f}), heating the panel and degrading open-circuit voltage~\gls{symb:auto:m8ca4dc08}. Under singlet fission (\gls{symb:auto:md38f4b05}), wavelength doubling yields two spin-entangled triplets at \gls{symb:auto:md28b0408} (\gls{symb:auto:m48c9bd6d}), which lie strictly inside the silicon absorption window with an exact quadratic margin \gls{symb:auto:mf84d9f69}.
 
 We resolve three experimental paradoxes observed in hybrid tetracene/silicon and quantum-cutting photovoltaic interfaces (2020--2026):
-(1)~\emph{the $144\;\text{meV}$ singlet-fission quenching jump on bare $\mathrm{Si}(100)$} (\texttt{arXiv:2310.15736}): tetracene $Z(\mathrm{C_{18}H_{12}}) = 18\times 6 + 12 = 120 = Q_\square(3)-|{\triangle}(3)|$ falls $8$ units short of the quarter-ring saddle $Q_\square(3)=128$, while the squared $12$-beam cuboctahedral coordination number $|O_2(3)|^2 = 12^2 = 144$ matches the $144\;\text{meV}$ singlet--triplet exchange shift;
-(2)~\emph{oxygen/silanol activation of triplet transfer on IBC silicon} (\texttt{arXiv:2007.06910}, \texttt{arXiv:2609.10979}): bridging oxygen $Z(\mathrm{O}) = 8 = |{\triangle}(3)|$ locks tetracene onto the rotator saddle $120 + 8 = 128 = Q_\square(3)$ ($\mathcal{C}_3(128)=0$, $\mathcal{S}_3(128)=+128$), while tetrahedral $\mathrm{SiO_4}$ or $[\mathrm{AlO_4H}]$ passivation ($Z=46$) crosses the Pauli gate threshold $45^2 = 2\,025 < 2\,048 = K_P(3)^2/2 < 2\,116 = 46^2$; and
-(3)~\emph{suppression of biexciton Auger self-quenching} (\texttt{arXiv:2606.31359}): separating the two triplets along orthogonal cuboctahedral rays at $\Delta\varphi = 128$ zeroes their even overlap ($\mathcal{C}_3(128)=0$), while each seam transfer step $\Delta\varphi_{\mathrm{seam}} = 21 < 41 = \Delta\varphi_{\mathrm{disc}}(3)$ occurs inside the Heisenberg deadband with zero phonon emission ($\hat{n}_E(21)=0$) and Fresnel antireflection transmittance $T_{\mathrm{Fresnel}}(3) = 1 - ((9-8)/(9+8))^2 = 288/289\approx 99.654\%$. All results are formally verified in \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
+(1)~\emph{the \gls{symb:auto:m7eaeaa47} singlet-fission quenching jump on bare \gls{symb:auto:m4302ad62}} (\texttt{arXiv:2310.15736}): tetracene \gls{symb:auto:m91dc2bbb} falls 8 units short of the quarter-ring saddle \gls{symb:auto:m5f8f5706}, while the squared 12-beam cuboctahedral coordination number \gls{symb:auto:m61d2db96} matches the \gls{symb:auto:m7eaeaa47} singlet--triplet exchange shift;
+(2)~\emph{oxygen/silanol activation of triplet transfer on IBC silicon} (\texttt{arXiv:2007.06910}, \texttt{arXiv:2609.10979}): bridging oxygen \gls{symb:auto:m32423864} locks tetracene onto the rotator saddle \gls{symb:auto:mca5aa501} (\gls{symb:auto:me7183acb}, \gls{symb:auto:mdccb07b5}), while tetrahedral \gls{symb:auto:m3aba5435} or \gls{symb:auto:m54763027} passivation (\gls{symb:auto:m01e30ecb}) crosses the Pauli gate threshold \gls{symb:auto:mb3557386}; and
+(3)~\emph{suppression of biexciton Auger self-quenching} (\texttt{arXiv:2606.31359}): separating the two triplets along orthogonal cuboctahedral rays at \gls{symb:auto:me21a864f} zeroes their even overlap (\gls{symb:auto:me7183acb}), while each seam transfer step \gls{symb:auto:mff918919} occurs inside the Heisenberg deadband with zero phonon emission (\gls{symb:auto:m022a169b}) and Fresnel antireflection transmittance \gls{symb:auto:m179c87dc}. All results are formally verified in \textbf{Lean~4} (\texttt{0 sorryAx}, \texttt{0 Classical.choice}).
 
 \medskip\noindent
 \textbf{Keywords:} silicon photovoltaics, singlet fission, tetracene/silicon interface, Shockley--Queisser limit, phonon-free energy transfer, cuboctahedral impedance matching, Lean~4.
 \end{abstract}
 
-\section{Unmatched Phonon Thermalization vs.\ Coherent Singlet Fission (\texorpdfstring{$441\;\text{nm}\to 2\times 882\;\text{nm} < 1\,107\;\text{nm}$}{441 nm -> 2 x 882 nm < 1107 nm})}
+\section{Unmatched Phonon Thermalization vs.\ Coherent Singlet Fission (\gls{symb:auto:m69e77ca9})}
 \label{sec:sf-wavelengths}
 
-In the model-theoretic two-sorted carrier structure $\langle\mathcal{M},\mathcal{T}\rangle$ (where \emph{carrier} / \emph{носитель} follows A.\,I.~Mal'cev~\cite{Malcev1973}), standard crystalline silicon ($\mathrm{Si}$, $Z = 14$) operates as a single-threshold absorber with band-edge wavelength
+In the model-theoretic two-sorted carrier structure \gls{symb:auto:m71ba06c5} (where \emph{carrier} / \emph{носитель} follows A.\,I.~Mal'cev~\cite{Malcev1973}), standard crystalline silicon (\gls{symb:auto:m622ddf7e}, \gls{symb:auto:m96cc4ad5}) operates as a single-threshold absorber with band-edge wavelength
 \begin{equation}
-  \label{eq:si-bandgap-1107}
-  \lambda_{\mathrm{Si}}(3) \;=\; d^d\cdot\Delta\varphi_{\mathrm{disc}}(3) \;=\; 27\times 41 \;=\; 1\,107\;\text{nm} \qquad (E_g\approx 1.12\;\text{eV}).
+ \label{eq:si-bandgap-1107}
+ \lambda_{\mathrm{Si}}(3) \;=\; d^d\cdot\Delta\varphi_{\mathrm{disc}}(3) \;=\; 27\times 41 \;=\; 1\,107\;\text{nm} \qquad (E_g\approx 1.12\;\text{eV}).
 \end{equation}
-When an incident blue photon at the primary planetary window $\lambda_{\mathrm{blue}}(3) = \Delta\varphi_{\mathrm{seam}}(3)^2 = 21^2 = 441\;\text{nm}$ ($2.81\;\text{eV}$) is absorbed directly in unmatched silicon, it generates only one electron--hole pair while dumping $\sim 1.69\;\text{eV}$ ($60\%$ of the photon energy) into the lattice as above-threshold thermal phonons ($\hat{n}_E > 0$). Under singlet fission ($S_1\to T_1 + T_1$), doubling the wavelength produces two triplet excitons at
+When an incident blue photon at the primary planetary window \gls{symb:auto:ma1895a80} (\gls{symb:auto:mcdcf103f}) is absorbed directly in unmatched silicon, it generates only one electron--hole pair while dumping \gls{symb:auto:m6a3df1cb} (60\% of the photon energy) into the lattice as above-threshold thermal phonons (\gls{symb:auto:mae2caf3f}). Under singlet fission (\gls{symb:auto:md38f4b05}), doubling the wavelength produces two triplet excitons at
 \begin{equation}
-  \label{eq:triplet-882}
-  \lambda_{\mathrm{triplet}}(3) \;=\; \|e\|_2^2\,\lambda_{\mathrm{blue}}(3) \;=\; 2\times 441 \;=\; 882\;\text{nm} \;=\; |\square(3)|\cdot\mathcal{V}_{O_2}(3,3) \;=\; 6\times 147,
+ \label{eq:triplet-882}
+ \lambda_{\mathrm{triplet}}(3) \;=\; \|e\|_2^2\,\lambda_{\mathrm{blue}}(3) \;=\; 2\times 441 \;=\; 882\;\text{nm} \;=\; |\square(3)|\cdot\mathcal{V}_{O_2}(3,3) \;=\; 6\times 147,
 \end{equation}
 which lie strictly below the silicon cutoff~\eqref{eq:si-bandgap-1107} with an exact square safety margin:
 \begin{equation}
-  \label{eq:sf-margin-225}
-  \Delta\lambda_{\mathrm{Si-SF}}(3) \;=\; \lambda_{\mathrm{Si}}(3) - \lambda_{\mathrm{triplet}}(3) \;=\; 1\,107 - 882 \;=\; 225\;\text{nm} \;=\; 15^2 \;=\; \bigl(d\cdot d_{\mathrm{out}}(E)\bigr)^2.
+ \label{eq:sf-margin-225}
+ \Delta\lambda_{\mathrm{Si-SF}}(3) \;=\; \lambda_{\mathrm{Si}}(3) - \lambda_{\mathrm{triplet}}(3) \;=\; 1\,107 - 882 \;=\; 225\;\text{nm} \;=\; 15^2 \;=\; \bigl(d\cdot d_{\mathrm{out}}(E)\bigr)^2.
 \end{equation}
 
 \section{Resolution of Three Experimental Tetracene/Silicon Interface Paradoxes (2020--2026) and the Four-Layer Cascade Specification}
 \label{sec:three-paradoxes}
 
-Under the bilateral Newtonian homeomorphism on $\mathcal{M} = O_2(3)\times\mathbb{Z}_{512}$, phonon-free exciton transport is governed directly by **Newton's First Law inside the integer gear backlash** ($|\Delta\varphi_{\mathrm{seam}}| = 21 \le 40 < 41 \implies \hat{n}_E(21) = 0$) and the **top-dead-center saddle of the 12-shaft cuboctahedral linkage** ($Q_\square(3) = 128$, where $\mathcal{C}_3(128) = 0$ and $\mathcal{S}_3(128) = +128$).
+Under the bilateral Newtonian homeomorphism on \gls{symb:auto:m8b75efa5}, phonon-free exciton transport is governed directly by **Newton's First Law inside the integer gear backlash** (\gls{symb:auto:m5f7449f3}) and the **top-dead-center saddle of the 12-shaft cuboctahedral linkage** (\gls{symb:auto:mcc4f6340}, where \gls{symb:auto:m4d995e1c} and \gls{symb:auto:m695a4e1c}).
 
-\begin{theorem}[Shell- and Phase-Impedance Matching in Phonon-Free Tetracene--$\mathrm{SiO_x}$--Silicon Photovoltaics]
+\begin{theorem}[Shell- and Phase-Impedance Matching in Phonon-Free]
 \label{thm:solar-boost}
-For $d=3$ on $\mathbb{Z}_{512}$ and $O_2(3)$ (\texttt{laplace\_demon\_impossibility\_and\_geometric\_maxwell\_demon\_operator} and \texttt{checkZeroPhononSingletFissionSiliconPhotovoltaicBoostOp} in \texttt{lean/MtCarrier/UnifiedOperators.lean}):
+For \gls{symb:auto:m6e65bd21} on \gls{symb:Z512} and \gls{symb:O2_3} ( and \texttt{checkZeroPhononSingletFissionSiliconPhotovoltaicBoostOp} in ):
 \begin{enumerate}[label=\textbf{(\roman*)},leftmargin=*]
-\item \textbf{Tetracene shell deficit on bare $\mathrm{Si}(100)$ and the $144 = 12^2\;\text{meV}$ exchange jump~\cite{Klymenko2023}:}
-  tetracene $\mathrm{C_{18}H_{12}}$ has total nuclear/electronic charge $Z(\mathrm{C_{18}H_{12}}) = 18\times 6 + 12\times 1 = 120 = Q_\square(3) - |{\triangle}(3)| = 128 - 8$ (while pentacene $\mathrm{C_{22}H_{14}}$ has $Z = 146 = \mathcal{V}_{O_2}(3,3)-1$). In direct contact with bare silicon ($Z=14$), tetracene lacks $|{\triangle}(3)|=8$ charge units to reach the quarter-ring fission saddle $Q_\square(3)=128$, and the squared $12$-beam coordination number $|O_2(3)|^2 = 12^2 = 144$ equals the measured $144\;\text{meV}$ singlet--triplet energy jump.
-\item \textbf{Oxygen--silanol saddle lock $120 + 8 = 128 = Q_\square(3)$ and Pauli passivation barrier $46^2 > 2\,048$~\cite{Daiber2020,McNab2026}:}
-  inserting a bridging oxygen atom $Z(\mathrm{O}) = 8 = |{\triangle}(3)|$ within a silica tetrahedron $Z(\mathrm{SiO_4}) = 14 + 4\times 8 = 46$ (or hydrogen-passivated aluminosilicate center $Z([\mathrm{AlO_4H}]) = 13 + 32 + 1 = 46$) simultaneously:
-  \begin{itemize}[noitemsep]
-  \item locks the tetracene shell onto the rotator saddle $Z(\mathrm{C_{18}H_{12}}) + Z(\mathrm{O}) = 120 + 8 = 128 = Q_\square(3)$, where $\mathcal{C}_3(128) = 0$ (zero parasitic even coupling) and $\mathcal{S}_3(128) = +128$ (maximum odd fission current);
-  \item places the passivating tetrahedron $Z=46$ strictly above the Pauli dense-gate threshold $K_P(3)^2/2 = 2\,048$:
-    \[
-      Z(\mathrm{AlO_4})^2 = 45^2 = 2\,025 \;<\; 2\,048 \;<\; 2\,116 = 46^2 = Z(\mathrm{SiO_4})^2 = Z([\mathrm{AlO_4H}])^2,
-    \]
-    blocking premature unsplit-singlet leakage into silicon while permitting resonant triplet transfer.
-  \end{itemize}
-\item \textbf{Orthogonal-beam Auger suppression, zero-phonon Heisenberg seam transfer, and $288/289$ Fresnel antireflection~\cite{Benning2026}:}
-  separating the two triplets along orthogonal cuboctahedral rays at phase offset $\Delta\varphi = Q_\square(3) = 128$ enforces $\mathcal{C}_3(128) = 0$ (suppressing biexciton Auger self-quenching), each seam hop $\Delta\varphi_{\mathrm{seam}} = 21 < 41 = \Delta\varphi_{\mathrm{disc}}(3)$ emits $\hat{n}_E(21) = 0$ thermal phonons by Newton's First Law inside the gear backlash, and refractive-index matching at $n_1/n_2 = \mathrm{mod\_bits}(3)/|{\triangle}(3)| = 9/8$ yields Fresnel transmittance
-  \[
-    T_{\mathrm{Fresnel}}(3) \;=\; 1 - \left(\frac{9-8}{9+8}\right)^2 \;=\; \frac{288}{289} \;\approx\; 99.654\%.
-  \]
+\item \textbf{Tetracene shell deficit on bare \gls{symb:auto:m4302ad62} and the \gls{symb:auto:m4e7f7098} exchange jump~\cite{Klymenko2023}:}
+ tetracene \gls{symb:auto:me322dda4} has total nuclear/electronic charge \gls{symb:auto:m0a02a74c} (while pentacene \gls{symb:auto:mebb0b9b4} has \gls{symb:auto:m980ec39d}). In direct contact with bare silicon (\gls{symb:auto:m0cf88a06}), tetracene lacks \gls{symb:auto:m46d1bee7} charge units to reach the quarter-ring fission saddle \gls{symb:auto:m5f8f5706}, and the squared 12-beam coordination number \gls{symb:auto:m61d2db96} equals the measured \gls{symb:auto:m7eaeaa47} singlet--triplet energy jump.
+\item \textbf{Oxygen--silanol saddle lock \gls{symb:auto:mca5aa501} and Pauli passivation barrier \gls{symb:auto:m616f5758}~\cite{Daiber2020,McNab2026}:}
+ inserting a bridging oxygen atom \gls{symb:auto:m32423864} within a silica tetrahedron \gls{symb:auto:m2c6540db} (or hydrogen-passivated aluminosilicate center \gls{symb:auto:m389646b2}) simultaneously:
+ \begin{itemize}[noitemsep]
+ \item locks the tetracene shell onto the rotator saddle \gls{symb:auto:me0bbb9bf}, where \gls{symb:auto:m4d995e1c} (zero parasitic even coupling) and \gls{symb:auto:m695a4e1c} (maximum odd fission current);
+ \item places the passivating tetrahedron \gls{symb:auto:m01e30ecb} strictly above the Pauli dense-gate threshold \gls{symb:auto:md197fda1}:
+ \[
+ Z(\mathrm{AlO_4})^2 = 45^2 = 2\,025 \;<\; 2\,048 \;<\; 2\,116 = 46^2 = Z(\mathrm{SiO_4})^2 = Z([\mathrm{AlO_4H}])^2,
+ \]
+ blocking premature unsplit-singlet leakage into silicon while permitting resonant triplet transfer.
+ \end{itemize}
+\item \textbf{Orthogonal-beam Auger suppression, zero-phonon Heisenberg seam transfer, and \gls{symb:auto:m94e7d4db} Fresnel antireflection~\cite{Benning2026}:}
+ separating the two triplets along orthogonal cuboctahedral rays at phase offset \gls{symb:auto:m1961f4d7} enforces \gls{symb:auto:m4d995e1c} (suppressing biexciton Auger self-quenching), each seam hop \gls{symb:auto:mff918919} emits \gls{symb:auto:mc9ccd690} thermal phonons by Newton's First Law inside the gear backlash, and refractive-index matching at \gls{symb:auto:m55863571} yields Fresnel transmittance
+ \[
+ T_{\mathrm{Fresnel}}(3) \;=\; 1 - \left(\frac{9-8}{9+8}\right)^2 \;=\; \frac{288}{289} \;\approx\; 99.654\%.
+ \]
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Planetary Differential Frame $\mathcal{F}_3$ and Fourth-Power Wronskian Closure $-\det\mathcal{W}_{\mathrm{MS}} = 882\;\text{nm}$]
+\begin{theorem}[Planetary Differential Frame \gls{symb:F3frame} and Fourth-Power Wronskian Closure \gls{symb:auto:m3d4e4250}]
 \label{thm:solar-wronskian-882}
-On the cubic stage of Lock~IV ($3\cdot 1^3 + 1\cdot 5^3 = 2\cdot 4^3 = 128$, with shafts $(X,Y,Z) = (1,5,4)$ and $5^3 - 5 = 2^7 - 2^3 = 120 = Z(\mathrm{C_{18}H_{12}})$, \texttt{thm8} and \texttt{thm13} in \texttt{AbcPlanetaryWronskian.lean}), in the orthogonal planetary differential frame $\mathcal{F}_3$ ($\mathbf{r} = (1,5,4)\perp\mathbf{\omega} = (3,25,-32)$), the squared radius norm is $\|\mathbf{r}\|_2^2 = 1^2 + 5^2 + 4^2 = 42 = S_2(3)$ (second cuboctahedral shell and aromatic core), gear slip is $S_{AB} = 10 = Z(\mathrm{Ne})$, $M_{AB} = 40 = \Delta\varphi_{\mathrm{disc}}(3) - 1$ bounds the phonon-free Heisenberg corridor, $M_{CA} = 44 = C_{\mathrm{III}} = Z(\mathrm{Si}) + Z(\mathrm{SiO_2})$ matches the quartz--silicon Lock~III gap (whose Jordan parameter $k_{\mathrm{III}} = 15$ gives the $15^2 = 225\;\text{nm}$ absorption margin), the adjugate trace is $\operatorname{Tr}\mathcal{M}_3^{\mathrm{adj}} = 4^2 + 128 = 144 = 12^2\;\text{meV}$, and the fourth-power determinant of the integer planetary Wronskian equals the triplet exciton wavelength:
+On the cubic stage of Lock~IV (\gls{symb:auto:m9adb71e3}, with shafts \gls{symb:auto:mfef433a3} and \gls{symb:auto:m1f0859df}, \texttt{thm8} and \texttt{thm13} in ), in the orthogonal planetary differential frame \gls{symb:F3frame} (\gls{symb:auto:md522b63e}), the squared radius norm is \gls{symb:auto:mbe1e4105} (second cuboctahedral shell and aromatic core), gear slip is \gls{symb:auto:m9a53dce8}, \gls{symb:auto:m153a11c4} bounds the phonon-free Heisenberg corridor, \gls{symb:auto:med3c7278} matches the quartz--silicon Lock~III gap (whose Jordan parameter \gls{symb:auto:mbb89b339} gives the \gls{symb:auto:m07790b8e} absorption margin), the adjugate trace is \gls{symb:auto:m858ee65c}, and the fourth-power determinant of the integer planetary Wronskian equals the triplet exciton wavelength:
 \begin{equation}
-  \label{eq:wms-882}
-  -\det\mathcal{W}_{\mathrm{MS}} \;=\; X^4 + Y^4 + Z^4 \;=\; 1^4 + 5^4 + 4^4 \;=\; 1 + 625 + 256 \;=\; 882\;\text{nm} \;=\; \lambda_{\mathrm{triplet}}(3).
+ \label{eq:wms-882}
+ -\det\mathcal{W}_{\mathrm{MS}} \;=\; X^4 + Y^4 + Z^4 \;=\; 1^4 + 5^4 + 4^4 \;=\; 1 + 625 + 256 \;=\; 882\;\text{nm} \;=\; \lambda_{\mathrm{triplet}}(3).
 \end{equation}
 \end{theorem}
 
 \begin{table}[htbp]
 \centering
-\caption{Four-layer impedance-matched phonon-free silicon photovoltaic cascade ($d=3$).}
+\caption{Four-layer impedance-matched phonon-free silicon photovoltaic cascade (\gls{symb:auto:m6e65bd21}).}
 \label{tab:solar-cascade}
 \small
 \begin{tabular}{@{}llll@{}}
@@ -123,25 +123,25 @@ On the cubic stage of Lock~IV ($3\cdot 1^3 + 1\cdot 5^3 = 2\cdot 4^3 = 128$, wit
 To enable direct laboratory verification in existing silicon photovoltaic and exciton-physics facilities, Theorem~\ref{thm:solar-cascade} translates into a concrete four-step fabrication and A/B control protocol:
 \begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=*]
 \item \textbf{Base substrate (Layer~4):}
-  Use an $n$-type crystalline $\mathrm{Si}(100)$ interdigitated back-contact (IBC-$\mathrm{Si}$) wafer ($Z(\mathrm{Si})=14$, fundamental absorption edge $\lambda_{\mathrm{Si}} = 27\times 41 = 1107\;\text{nm}$, $E_g = 1.12\;\text{eV}$) with an unmetallized front receiving surface.
+ Use an \gls{symb:auto:md1854cae}-type crystalline \gls{symb:auto:m4302ad62} interdigitated back-contact (IBC-\gls{symb:auto:m622ddf7e}) wafer (\gls{symb:auto:m92c301c9}, fundamental absorption edge \gls{symb:auto:mf59cfde0}, \gls{symb:auto:m6cdfed62}) with an unmetallized front receiving surface.
 \item \textbf{Saddle passivation bridge and A/B Pauli-threshold control test (Layer~3):}
-  Grow an ultrathin ($0.8\text{--}1.2\;\text{nm}$, $2\text{--}3$ monolayers) tunnel dielectric bridge on the front $\mathrm{Si}(100)$ surface under two controlled conditions:
-  \begin{itemize}[noitemsep]
-  \item \emph{Control Sample~A (unpassivated dry $\mathrm{AlO_4}$, $Z = 13 + 4\times 8 = 45$):} sits below the Pauli gate threshold ($45^2 = 2025 < 2048 = K_P(3)^2/2$), permitting premature singlet dumping and interfacial recombination;
-  \item \emph{Target Sample~B (tetrahedral silanol/silica $\mathrm{SiO_4}$, $Z = 14 + 4\times 8 = 46$, or hydrogen-passivated ALD $[\mathrm{AlO_4H}]$, $Z = 13 + 32 + 1 = 46$):} crosses the Pauli threshold ($46^2 = 2116 > 2048$) to block unsplit singlets $S_1$, while its terminal oxygen atoms ($Z(\mathrm{O}) = 8$) lock the adjacent tetracene shell ($Z(\mathrm{C_{18}H_{12}}) = 120$) onto the quarter-ring saddle $120 + 8 = 128 = Q_\square(3)$ ($\mathcal{C}_3(128) = 0,\ \mathcal{S}_3(128) = +128$).
-  \end{itemize}
+ Grow an ultrathin (\gls{symb:auto:mce30b084}, \gls{symb:auto:m1afee935} monolayers) tunnel dielectric bridge on the front \gls{symb:auto:m4302ad62} surface under two controlled conditions:
+ \begin{itemize}[noitemsep]
+ \item \emph{Control Sample~A (unpassivated dry \gls{symb:auto:md6b13024}, \gls{symb:auto:mff281e26}):} sits below the Pauli gate threshold (\gls{symb:auto:m44780fb2}), permitting premature singlet dumping and interfacial recombination;
+ \item \emph{Target Sample~B (tetrahedral silanol/silica \gls{symb:auto:m3aba5435}, \gls{symb:auto:m6e4c92f9}, or hydrogen-passivated ALD \gls{symb:auto:m54763027}, \gls{symb:auto:m450bda61}):} crosses the Pauli threshold (\gls{symb:auto:m01b418e5}) to block unsplit singlets \gls{symb:S1}, while its terminal oxygen atoms (\gls{symb:auto:m84f42d72}) lock the adjacent tetracene shell (\gls{symb:auto:mf7f2cd3f}) onto the quarter-ring saddle \gls{symb:auto:mca5aa501} (\gls{symb:auto:m869f5d93}).
+ \end{itemize}
 \item \textbf{Singlet-fission splitter deposition (Layer~2):}
-  Thermally evaporate a $30\text{--}80\;\text{nm}$ crystalline tetracene ($\mathrm{C_{18}H_{12}}$, $Z = 120$) layer onto the saddle bridge, aligning the molecular herringbone axes with the orthogonal rays of the cuboctahedral shell $O_2(3)$ ($\Delta\varphi = 128 \implies \mathcal{C}_3(128) = 0$ to suppress biexciton Auger annihilation).
+ Thermally evaporate a \gls{symb:auto:m1626f7b9} crystalline tetracene (\gls{symb:auto:me322dda4}, \gls{symb:auto:meb215662}) layer onto the saddle bridge, aligning the molecular herringbone axes with the orthogonal rays of the cuboctahedral shell \gls{symb:O2_3} (\gls{symb:auto:m941afee4} to suppress biexciton Auger annihilation).
 \item \textbf{Input anti-reflection encapsulation (Layer~1):}
-  Cap with a quartz ($\mathrm{SiO_2}$, $Z = 30$) layer textured with the $12$-ray cuboctahedral geometry $O_2(3)$ and refractive-index ratio $n_1/n_2 = 9/8$ ($T_{\mathrm{Fresnel}} = 288/289 \approx 99.654\%$).
+ Cap with a quartz (\gls{symb:auto:me2f19b7b}, \gls{symb:auto:mf9c958bd}) layer textured with the 12-ray cuboctahedral geometry \gls{symb:O2_3} and refractive-index ratio \gls{symb:auto:m192e367b} (\gls{symb:auto:m02ccd6e4}).
 \end{enumerate}
 
 \noindent\textbf{Four quantitative falsifiable laboratory signatures:}
 \begin{enumerate}[label=\textbf{(M\arabic*)},leftmargin=*,noitemsep]
-\item \textbf{Exciton energetics (UPS / IPES / NIR photoluminescence):} an interfacial singlet--triplet gap shift of $\operatorname{Tr}\mathcal{M}_3^{\mathrm{adj}} = 4^2 + 128 = \mathbf{144\;\text{meV}}$ and a triplet exciton emission/transfer resonance at $-\det\mathcal{W}_{\mathrm{MS}} = 1^4 + 5^4 + 4^4 = \mathbf{882\;\text{nm}}$ ($1.406\;\text{eV}$, providing a $15^2 = 225\;\text{nm}$ margin above the $1107\;\text{nm}$ silicon edge).
-\item \textbf{External quantum efficiency $\mathrm{EQE}(\lambda)$ and magnetic-field effect (MFE):} under monochromatic excitation at $\lambda_{\mathrm{blue}} = 21^2 = \mathbf{441\;\text{nm}}$ ($2.81\;\text{eV}$), Target Sample~B ($Z=46,\ 120+8=128$) exhibits $\mathrm{EQE}(441\;\text{nm}) > 100\%$ (approaching the $200\%$ quantum-cutting limit) with the characteristic triplet magnetic-field modulation, whereas Control Sample~A ($Z=45$) remains quenched below $100\%$.
-\item \textbf{Auger suppression under high fluence:} linear scaling of triplet injection yield with excitation density due to orthogonal ray separation ($\mathcal{C}_3(128) = 0$).
-\item \textbf{Lock-in illuminated thermography:} $>50\%$ reduction in lattice thermalization heat under $400\text{--}530\;\text{nm}$ illumination compared to a bare IBC-$\mathrm{Si}$ reference cell ($\hat{n}_E(21) = 0$).
+\item \textbf{Exciton energetics (UPS / IPES / NIR photoluminescence):} an interfacial singlet--triplet gap shift of \gls{symb:auto:mddfaf465} and a triplet exciton emission/transfer resonance at \gls{symb:auto:me5233c89} (\gls{symb:auto:m9c6fbcc4}, providing a \gls{symb:auto:m07790b8e} margin above the \gls{symb:auto:mdd9fa36b} silicon edge).
+\item \textbf{External quantum efficiency \gls{symb:auto:ma1207eca} and magnetic-field effect (MFE):} under monochromatic excitation at \gls{symb:auto:mcc193bbd} (\gls{symb:auto:mcdcf103f}), Target Sample~B (\gls{symb:auto:m9a2a7c2a}) exhibits \gls{symb:auto:m4b7d98d5} (approaching the 200\% quantum-cutting limit) with the characteristic triplet magnetic-field modulation, whereas Control Sample~A (\gls{symb:auto:m3061d88b}) remains quenched below 100\%.
+\item \textbf{Auger suppression under high fluence:} linear scaling of triplet injection yield with excitation density due to orthogonal ray separation (\gls{symb:auto:m4d995e1c}).
+\item \textbf{Lock-in illuminated thermography:} \gls{symb:auto:md6564d99} reduction in lattice thermalization heat under \gls{symb:auto:m15254e97} illumination compared to a bare IBC-\gls{symb:auto:m622ddf7e} reference cell (\gls{symb:auto:mc9ccd690}).
 \end{enumerate}
 
 \section{Pre-Emptive Failure Modes and Exact Carrier-Impedance Remediation Matrix (Troubleshooting Before Fabrication)}
@@ -150,45 +150,45 @@ To enable direct laboratory verification in existing silicon photovoltaic and ex
 In conventional trial-and-error device fabrication, initial runs frequently fail due to hidden interfacial mismatches, causing promising theoretical designs to be abandoned. Because the discrete carrier calculus fixes all shell and phase impedances a~priori, we can predict the \textbf{six primary experimental failure modes} before fabrication and specify their exact single-step remediation:
 
 \begin{enumerate}[label=\textbf{(F\arabic*)},leftmargin=*,noitemsep]
-\item \textbf{Dehydrogenated / dry oxide bridge ($Z = 45$ instead of $Z = 46 \implies$ Pauli gate leak $45^2 = 2025 < 2048$):}
-  \emph{Cause:} high-temperature vacuum annealing ($>670\;\text{K}$) strips terminal protons from ALD $\mathrm{AlO_4H}$ or leaves sub-oxide $\mathrm{SiO_3}$ ($Z=38$).
-  \emph{Instrument signature:} tetracene singlet photoluminescence ($535\;\text{nm}$) is quenched, but Photocurrent MFE is zero and $\mathrm{EQE}(441\;\text{nm})\le 85\%$ (unsplit singlets $S_1$ dump directly into $\mathrm{Si}$).
-  \emph{Pre-emptive fix:} perform a $520\text{--}570\;\text{K}$ forming-gas ($\mathrm{H_2/N_2}$) or wet-silanol hydration step to restore $[\mathrm{AlO_4H}]$ / $\mathrm{SiO_4}$ ($Z=46,\ 46^2=2116>2048$); verify effective carrier lifetime $\tau_{\mathrm{eff}} > 2\;\text{ms}$ before tetracene deposition.
-\item \textbf{Over-thick dielectric tunnel bridge ($>3$ coordination monolayers, $d_{\mathrm{ox}} > 1.5\;\text{nm} \implies$ triplet tunneling blockade):}
-  \emph{Cause:} growing a standard $2.5\text{--}5\;\text{nm}$ passivation oxide.
-  \emph{Instrument signature:} strong MFE in tetracene photoluminescence and clear $882\;\text{nm}$ triplet emission, but no boost in silicon photocurrent $\mathrm{EQE}(441\;\text{nm})$ (triplets cannot tunnel across the barrier).
-  \emph{Pre-emptive fix:} constrain bridge thickness strictly to $\mathbf{2\text{--}3}$ \textbf{coordination monolayers} ($d_{\mathrm{ox}} \approx \mathbf{0.8\text{--}1.2\;\text{nm}}$).
-\item \textbf{Disordered / amorphous tetracene or $\mathrm{Si}(111)$ substrate ($\Delta\varphi \to 0$ instead of $\Delta\varphi = 128 \implies$ Auger collapse):}
-  \emph{Cause:} rapid evaporation ($>5\;\text{\AA/s}$) onto a cryogenically cooled or $\mathrm{Si}(111)$ wafer produces parallel molecular packing ($\mathcal{C}_3(0) = +128$).
-  \emph{Instrument signature:} quantum yield is high at low light but collapses sub-linearly at $1\;\text{Sun}$ ($100\;\text{mW/cm}^2$) due to biexciton Auger annihilation $T_1 + T_1 \to S_1$.
-  \emph{Pre-emptive fix:} use $\mathbf{\mathrm{Si}(100)}$ (whose 4-fold surface symmetry matches the $d_{\mathrm{in}}(\square)=4$ equatorial square axes of $O_2(3)$) and quasi-equilibrium deposition at $\mathbf{0.2\text{--}0.5\;\text{\AA/s}}$ near room temperature ($T_{\mathrm{sub}} \approx 295\text{--}300\;\text{K}$, quantum thermal regime $\hat{n}_E = 0$) to lock herringbone orthogonal ray separation $\Delta\varphi = Q_\square(3) = 128$ ($\mathcal{C}_3(128) = 0$).
-\item \textbf{Over-thick tetracene absorber ($d_{\mathrm{Tc}} > 100\;\text{nm} \implies$ ``anti-absorption dip'' in $\mathrm{EQE}$ at $441\;\text{nm}$):}
-  \emph{Cause:} depositing $200\text{--}300\;\text{nm}$ of tetracene generates triplets near the top surface, farther from the $\mathrm{Si}$ interface than the triplet exciton diffusion length.
-  \emph{Instrument signature:} $\mathrm{EQE}(\lambda)$ displays an inverted dip at $441\;\text{nm}$ mirroring tetracene absorption.
-  \emph{Pre-emptive fix:} keep tetracene thickness strictly within the triplet exciton diffusion length ($d_{\mathrm{Tc}} \approx \mathbf{30\text{--}70\;\text{nm}}$), using the $12$-ray quartz $O_2(3)$ texture (Layer~1, $n_1/n_2=9/8$) to fold the optical path obliquely.
+\item \textbf{Dehydrogenated / dry oxide bridge (\gls{symb:auto:m9f20d59c} instead of \gls{symb:auto:m04cc98b6} Pauli gate leak \gls{symb:auto:m0b920cdb}):}
+ \emph{Cause:} high-temperature vacuum annealing (\gls{symb:auto:m4203204d}) strips terminal protons from ALD \gls{symb:auto:mc6a9e0f1} or leaves sub-oxide \gls{symb:auto:ma84d183f} (\gls{symb:auto:m2f1adaf0}).
+ \emph{Instrument signature:} tetracene singlet photoluminescence (\gls{symb:auto:ma593743b}) is quenched, but Photocurrent MFE is zero and \gls{symb:auto:m5e466100} (unsplit singlets \gls{symb:S1} dump directly into \gls{symb:auto:m622ddf7e}).
+ \emph{Pre-emptive fix:} perform a \gls{symb:auto:mdd5abd66} forming-gas (\gls{symb:auto:m8ea2d438}) or wet-silanol hydration step to restore \gls{symb:auto:m54763027} / \gls{symb:auto:m3aba5435} (\gls{symb:auto:md5692086}); verify effective carrier lifetime \gls{symb:auto:m97b77f6f} before tetracene deposition.
+\item \textbf{Over-thick dielectric tunnel bridge (\gls{symb:auto:m20741d08} coordination monolayers, \gls{symb:auto:m09430a60} triplet tunneling blockade):}
+ \emph{Cause:} growing a standard \gls{symb:auto:m827e89f5} passivation oxide.
+ \emph{Instrument signature:} strong MFE in tetracene photoluminescence and clear \gls{symb:auto:m9055e45b} triplet emission, but no boost in silicon photocurrent \gls{symb:auto:m312ced98} (triplets cannot tunnel across the barrier).
+ \emph{Pre-emptive fix:} constrain bridge thickness strictly to \gls{symb:auto:m9a1f71c2} \textbf{coordination monolayers} (\gls{symb:auto:m6c9fb5f6}).
+\item \textbf{Disordered / amorphous tetracene or \gls{symb:auto:m4d35c755} substrate (\gls{symb:auto:mc685112f} instead of \gls{symb:auto:m39c997db} Auger collapse):}
+ \emph{Cause:} rapid evaporation (\gls{symb:auto:me4129002}) onto a cryogenically cooled or \gls{symb:auto:m4d35c755} wafer produces parallel molecular packing (\gls{symb:auto:m3ceb374b}).
+ \emph{Instrument signature:} quantum yield is high at low light but collapses sub-linearly at \gls{symb:auto:mdeed5549} (\gls{symb:auto:m94b94bd8}) due to biexciton Auger annihilation \gls{symb:auto:m6c1d89a1}.
+ \emph{Pre-emptive fix:} use \gls{symb:auto:mdac2c14c} (whose 4-fold surface symmetry matches the \gls{symb:auto:m2979e3c4} equatorial square axes of \gls{symb:O2_3}) and quasi-equilibrium deposition at \gls{symb:auto:mde616e8b} near room temperature (\gls{symb:auto:mdda3371b}, quantum thermal regime \gls{symb:auto:m5002b1a5}) to lock herringbone orthogonal ray separation \gls{symb:auto:m1961f4d7} (\gls{symb:auto:m4d995e1c}).
+\item \textbf{Over-thick tetracene absorber (\gls{symb:auto:mc63decb1} ``anti-absorption dip'' in \gls{symb:auto:m8d203039} at \gls{symb:auto:mdf77b013}):}
+ \emph{Cause:} depositing \gls{symb:auto:mfc220cfb} of tetracene generates triplets near the top surface, farther from the \gls{symb:auto:m622ddf7e} interface than the triplet exciton diffusion length.
+ \emph{Instrument signature:} \gls{symb:auto:ma1207eca} displays an inverted dip at \gls{symb:auto:mdf77b013} mirroring tetracene absorption.
+ \emph{Pre-emptive fix:} keep tetracene thickness strictly within the triplet exciton diffusion length (\gls{symb:auto:me7a959ca}), using the 12-ray quartz \gls{symb:O2_3} texture (Layer~1, \gls{symb:auto:ma7948dbd}) to fold the optical path obliquely.
 \item \textbf{Ambient photo-oxidation during transfer (endoperoxide formation):}
-  \emph{Cause:} exposing uncapped tetracene to ambient $\mathrm{O_2}$ under room light.
-  \emph{Instrument signature:} rapid decay of the $441\;\text{nm}$ MFE signal within $10\text{--}20\;\text{min}$.
-  \emph{Pre-emptive fix:} perform Layer~2 deposition and Layer~1 quartz encapsulation in-situ or under inert dry $\mathrm{N_2}$ / $\mathrm{Ar}$ atmosphere without ambient light exposure.
-\item \textbf{Substituting pentacene ($\mathrm{C_{22}H_{14}},\ Z=146$) for tetracene ($\mathrm{C_{18}H_{12}},\ Z=120$) on bare $\mathrm{Si}$:}
-  \emph{Cause:} pentacene's shell $Z=146 > 128 = Q_\square(3)$ overshoots the quarter-ring saddle and its triplet energy ($\sim 0.86\;\text{eV},\ \lambda\approx 1440\;\text{nm} > 1107\;\text{nm}$) falls below the silicon bandgap.
-  \emph{Pre-emptive fix:} use tetracene ($Z = 5^3 - 5 = 120$, Lock~IV $120 + 8 = 128$, $-\det\mathcal{W}_{\mathrm{MS}} = 1^4+5^4+4^4 = 882\;\text{nm} < 1107\;\text{nm}$).
+ \emph{Cause:} exposing uncapped tetracene to ambient \gls{symb:auto:m8411205e} under room light.
+ \emph{Instrument signature:} rapid decay of the \gls{symb:auto:mdf77b013} MFE signal within \gls{symb:auto:m90a808b7}.
+ \emph{Pre-emptive fix:} perform Layer~2 deposition and Layer~1 quartz encapsulation in-situ or under inert dry \gls{symb:auto:mf5ad46d5} / \gls{symb:auto:m9a4c4efd} atmosphere without ambient light exposure.
+\item \textbf{Substituting pentacene (\gls{symb:auto:m2c04c791}) for tetracene (\gls{symb:auto:m5a091b3c}) on bare \gls{symb:auto:m622ddf7e}:}
+ \emph{Cause:} pentacene's shell \gls{symb:auto:mc8778580} overshoots the quarter-ring saddle and its triplet energy (\gls{symb:auto:mef65c771}) falls below the silicon bandgap.
+ \emph{Pre-emptive fix:} use tetracene (\gls{symb:auto:mfabac679}, Lock~IV \gls{symb:auto:m2a74babd}, \gls{symb:auto:mdf84d44a}).
 \end{enumerate}
 
 \noindent\textbf{Interactive Repository Diagnostics and Direct Experimental Troubleshooting (NDA-Ready):}
 \begin{itemize}[leftmargin=*,noitemsep]
-\item \emph{Self-service AI + Lean~4 impedance simulation with anti-confabulation epistemic guardrails:} the complete executable operator chain is openly available across the \texttt{AI-Guiders} repositories: \url{https://github.com/AI-Guiders/scientific-papers} (\texttt{RotatorCalculusPaper.lean}), \url{https://github.com/AI-Guiders/discrete-quantum-mechanics} (\texttt{lean/MtCarrier/UnifiedOperators.lean}), \url{https://github.com/AI-Guiders/guiders-physics} (\texttt{.NET} digital twin), \url{https://github.com/AI-Guiders/ai-welcome-atlas} (the Open Knowledge Format knowledge base), and \url{https://github.com/AI-Guiders/ai-atlas-mcp} (the anti-confabulation MCP server that enforces tool-first verification and prevents LLM hallucination during scientific reasoning). Experimental groups can connect their AI coding environment to \texttt{ai-atlas-mcp}, \texttt{ai-welcome-atlas}, and the Lean~4 compiler to evaluate custom dopants, carrier gases, or alternative interlayers with zero unverified guesswork.
+\item \emph{Self-service AI + Lean~4 impedance simulation with anti-confabulation epistemic guardrails:} the complete executable operator chain is openly available across the \texttt{AI-Guiders} repositories: \url{https://github.com/AI-Guiders/scientific-papers}, \url{https://github.com/AI-Guiders/discrete-quantum-mechanics}, \url{https://github.com/AI-Guiders/guiders-physics} (\texttt{.NET} digital twin), \url{https://github.com/AI-Guiders/ai-welcome-atlas} (the Open Knowledge Format knowledge base), and \url{https://github.com/AI-Guiders/ai-atlas-mcp} (the anti-confabulation MCP server that enforces tool-first verification and prevents LLM hallucination during scientific reasoning). Experimental groups can connect their AI coding environment to \texttt{ai-atlas-mcp}, \texttt{ai-welcome-atlas}, and the Lean~4 compiler to evaluate custom dopants, carrier gases, or alternative interlayers with zero unverified guesswork.
 \item \emph{Direct author assistance under NDA:} if a specific cleanroom setup exhibits deviations from signatures \textbf{(M1)--(M4)} beyond the standard modes \textbf{(F1)--(F6)} due to reactor-specific parameters (ALD/PECVD precursor chemistry, residual chamber pressure, wafer doping profile, or crucible geometry), we invite experimentalists to send the exact hardware and process specifications to the corresponding author for a tailored carrier-impedance correction calculation. The author is ready to sign any required Non-Disclosure, Material Transfer, or Collaboration Agreements (NDA / CDA / MTA) to protect proprietary laboratory processes.
 \end{itemize}
 
 \section{Formal Verification in Lean~4}
-All theorems above are formally verified in \texttt{lean/MtCarrier/UnifiedOperators.lean} and \texttt{RotatorCalculusPaper.lean} (\url{https://github.com/AI-Guiders/discrete-quantum-mechanics} and \url{https://github.com/AI-Guiders/scientific-papers}, \texttt{0 sorryAx}, \texttt{0 Classical.choice}).
+All theorems above are formally verified in and (\url{https://github.com/AI-Guiders/discrete-quantum-mechanics} and \url{https://github.com/AI-Guiders/scientific-papers}, \texttt{0 sorryAx}, \texttt{0 Classical.choice}).
 
 \begin{thebibliography}{9}
 \bibitem{Malcev1973}
 A.\,I.~Mal'cev, \emph{Algebraic Systems}, Springer-Verlag, 1973 (Russian original: Nauka, Moscow, 1970).
 \bibitem{Daiber2020}
-B.~Daiber et~al., ``Singlet fission in tetracene/SiO$_x$/Si solar cells,'' \texttt{arXiv:2007.06910}, 2020.
+B.~Daiber et~al., ``Singlet fission in tetracene/SiO\gls{symb:auto:m9a532fea}/Si solar cells,'' \texttt{arXiv:2007.06910}, 2020.
 \bibitem{Klymenko2023}
 M.\,V.~Klymenko et~al., ``Electronic structure and singlet fission of tetracene on Si(100),'' \texttt{arXiv:2310.15736}, 2023.
 \bibitem{Benning2026}
